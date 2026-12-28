@@ -6,6 +6,8 @@
 #include <sstream>
 #include <string>
 
+#include "../third_party/nlohmann/json.hpp"
+#include "georesq/anomaly_guardrail.hpp"
 #include "georesq/cascade_engine.hpp"
 #include "georesq/dependency_graph.hpp"
 #include "georesq/geo_math.hpp"
@@ -210,6 +212,98 @@ void test_defense_optimizer_and_blueprints() {
     assert(blueprints.size() >= 3);
 }
 
+void test_telemetry_guard_feed_and_bypass_recovery() {
+    georesq::DependencyGraph graph;
+    assert(graph.load_from_geojson(
+        read_file_text("web/data/infrastructure_nodes.geojson"),
+        read_file_text("web/data/dependency_edges.geojson"),
+        read_file_text("web/data/flood_zones.geojson")
+    ));
+
+    georesq::AnomalyGuardrail guard(graph);
+    const nlohmann::json feed = nlohmann::json::parse(read_file_text("web/data/sample_telemetry_feed.json"));
+
+    std::vector<georesq::TelemetryPacket> packets;
+    std::vector<std::string> expected_labels;
+    for (const auto& p : feed.at("packets")) {
+        georesq::TelemetryPacket pkt;
+        pkt.packet_id = p.at("packet_id").get<std::size_t>();
+        pkt.node_id = p.at("node_id").get<std::string>();
+        pkt.city = georesq::city_from_string(p.at("city").get<std::string>());
+        pkt.reported_pos = georesq::GeoPoint{
+            p.at("reported_lat").get<double>(),
+            p.at("reported_lon").get<double>()
+        };
+        pkt.flood_depth_m = p.at("flood_depth_m").get<double>();
+        pkt.pga_g = p.at("pga_g").get<double>();
+        pkt.grid_voltage_kv = p.at("grid_voltage_kv").get<double>();
+        pkt.timestamp_sec = p.at("timestamp_sec").get<std::int64_t>();
+        packets.push_back(pkt);
+        expected_labels.push_back(p.at("expected_label").get<std::string>());
+    }
+
+    // 1. Evaluate all 30 packets with Guardrail ON
+    const auto inspections = guard.evaluate_batch(packets);
+    assert(inspections.size() == 30);
+    for (std::size_t i = 0; i < 30; ++i) {
+        const std::string& exp = expected_labels[i];
+        if (exp == "VALID") {
+            assert(inspections[i].accepted);
+        } else {
+            assert(!inspections[i].accepted);
+            assert(exp == ("QUARANTINE:" + inspections[i].reason_tag));
+        }
+    }
+    const auto stats_on = guard.get_stats();
+    assert(stats_on.quarantined_count == 6);
+    assert(guard.quarantine_vault().size() == 6);
+
+    // 2. Test Stage 1 (GeofenceBreach), Stage 5 (ZScoreSpike), Stage 6 (Physics/Slew)
+    georesq::TelemetryPacket out_of_bounds{99, "pwr-kanyapur-220", georesq::CityId::Asansol, {22.10, 88.30}, 0.1, 0.01, 220.0, 2000};
+    assert(guard.evaluate_packet(out_of_bounds).reason == georesq::QuarantineReason::GeofenceBreach);
+
+    // Build sliding window on isolated node with no flooded neighbors to test MAD Z-score
+    for (int step = 0; step < 6; ++step) {
+        georesq::TelemetryPacket clean{
+            static_cast<std::size_t>(100 + step), "pwr-jamuria-132", georesq::CityId::Jamuria,
+            {23.7110, 87.0740}, 0.08 + 0.01 * (step % 2), 0.01, 132.0, 2100 + step * 10
+        };
+        assert(guard.evaluate_packet(clean).accepted);
+    }
+    georesq::TelemetryPacket zspike{110, "pwr-jamuria-132", georesq::CityId::Jamuria, {23.7110, 87.0740}, 1.35, 0.01, 132.0, 2200};
+    assert(guard.evaluate_packet(zspike).reason == georesq::QuarantineReason::ZScoreSpike);
+
+    georesq::TelemetryPacket implausible{111, "pwr-jamuria-132", georesq::CityId::Jamuria, {23.7110, 87.0740}, 9.50, 0.01, 132.0, 2210};
+    assert(guard.evaluate_packet(implausible).reason == georesq::QuarantineReason::PhysicsImplausible);
+
+    // 3. Test Guardrail Bypass panic vs Quarantine recovery
+    guard.reset();
+    georesq::CascadeEngine engine(graph);
+    const georesq::ScenarioConfig baseline_sc{0.0, 0.0, {23.63, 87.05}, 8.0, georesq::CityId::Unknown};
+    const auto clean_base = engine.run_simulation(baseline_sc, {}, false);
+
+    // Disable Guardrail (Simulate Unprotected AI) and inject attack packets
+    guard.set_guardrail_enabled(false);
+    const auto bypass_insp = guard.evaluate_batch(packets);
+    assert(bypass_insp.size() == 30 && bypass_insp[16].bypassed && bypass_insp[21].bypassed);
+    const auto panic_sim = engine.run_simulation(baseline_sc, {}, false);
+    const auto& panic_hosp = find_outcome(panic_sim, "hlt-asansol-dh");
+    const auto& panic_rly = find_outcome(panic_sim, "rly-andal-jn");
+    assert(panic_hosp.status != georesq::NodeStatus::Operational);
+    assert(panic_rly.status == georesq::NodeStatus::Failed);
+    assert(panic_sim.corridor_resilience_index < clean_base.corridor_resilience_index - 10.0);
+
+    // Flip Guardrail back ON: poisoned overrides stripped & quarantined immediately
+    guard.set_guardrail_enabled(true);
+    const auto recovered_sim = engine.run_simulation(baseline_sc, {}, false);
+    const auto& rec_hosp = find_outcome(recovered_sim, "hlt-asansol-dh");
+    const auto& rec_rly = find_outcome(recovered_sim, "rly-andal-jn");
+    assert(rec_hosp.status == georesq::NodeStatus::Operational);
+    assert(rec_rly.status != georesq::NodeStatus::Failed && rec_rly.capacity > 0.70);
+    assert(recovered_sim.corridor_resilience_index > panic_sim.corridor_resilience_index + 10.0);
+    assert(guard.get_stats().quarantined_count == 6);
+}
+
 }  // namespace
 
 int main() {
@@ -219,6 +313,7 @@ int main() {
     test_deep_coal_mine_flood_acceleration();
     test_railway_cyber_halt_and_city_filter();
     test_defense_optimizer_and_blueprints();
-    std::cout << "[OK] All Part 1-3 GeoResQ C++20 unit tests passed.\n";
+    test_telemetry_guard_feed_and_bypass_recovery();
+    std::cout << "[OK] All Part 1-4 GeoResQ C++20 unit tests passed.\n";
     return 0;
 }
