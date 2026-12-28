@@ -1,10 +1,6 @@
-<div align="center">
-
-<img src="assets/georesq-banner.svg" width="100%" alt="GeoResQ — See the Risks, Secure the Future" />
-
-### **AI-Powered Geospatial & Cyber-Physical Resilience Platform**
-
-</div>
+<p align="center">
+  <img src="assets/georesq-banner.svg" width="100%" alt="GeoResQ — See the Risks, Secure the Future" />
+</p>
 
 - **Geo** – Geospatial intelligence and geographical risk monitoring.
 - **Res** – Resilience and response.
