@@ -11,9 +11,15 @@
 
 ## Overview
 
-**GeoResQ** is a zero-backend, client-side geospatial intelligence and cyber-physical resilience platform engineered in **C++20 (WebAssembly)**, **JavaScript (ES6+ / MapLibre GL JS)**, **HTML5**, and **CSS3** — with **strictly zero Python** anywhere in the repository.
+### GeoResQ 🌍
 
-It models how physical disasters (Damodar/Ajay river floods and seismic events) combine with cyber-physical sensor attacks (GPS coordinate poisoning, spoofed flood readings, and frozen telemetry replay) to trigger cascading failures across **8 interdependent infrastructure sectors** over a **0–24 hour** horizon, while a **6-stage C++20 Telemetry Guard** inspects and quarantines poisoned packets in microseconds.
+**AI-Powered Geospatial & Cyber-Physical Resilience Platform**
+
+**GeoResQ** is an intelligent disaster monitoring and infrastructure resilience platform designed to analyze multi-hazard scenarios and interconnected infrastructure risks across the **Asansol–Durgapur industrial corridor, West Bengal**.
+
+The platform combines geospatial intelligence, disaster simulation, cyber-physical threat detection and emergency resource optimization to visualize potential cascading failures and support informed risk assessment.
+
+*Mapping Risks. Modeling Resilience.*
 
 ### Prototype Data vs. Production Architecture
 
