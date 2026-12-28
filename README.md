@@ -1,10 +1,26 @@
 ![GeoResQ — See the Risks, Secure the Future](assets/georesq-banner.svg)
 
-![GeoResQ — Geo, Res, Q](assets/geo-res-q.svg)
+- **Geo** – Geospatial intelligence and geographical risk monitoring.
+- **Res** – Resilience and response.
+- **Q** – Quick intelligence, emergency response and technology.
 
 # Overview
 
-![GeoResQ Overview](assets/overview-section.svg)
+### GeoResQ 🌍
+
+**AI-Powered Geospatial & Cyber-Physical Resilience Platform**
+
+**GeoResQ** is an intelligent disaster monitoring and infrastructure resilience platform designed to analyze multi-hazard scenarios and interconnected infrastructure risks across the **Asansol–Durgapur industrial corridor, West Bengal**.
+
+The platform combines geospatial intelligence, disaster simulation, cyber-physical threat detection and emergency resource optimization to visualize potential cascading failures and support informed risk assessment.
+
+*Mapping Risks. Modeling Resilience.*
+
+### Prototype Data vs. Production Architecture
+
+Live utility, hospital, and industrial SCADA feeds require institutional and government clearances. Therefore:
+- **What is synthetic:** Corridor layouts, node coordinates, dependency arcs, and telemetry streams are clearly labeled **synthetic datasets** modeled on real Paschim Bardhaman geography and infrastructure corridors.
+- **What is production-architected:** The **C++20 Spatial R-Tree**, **8-sector cascading physics solver**, **6-stage Telemetry Guard**, **`₹5 Crore` defense optimizer**, **Permanent Engineering & Cyber-Security Blueprint engine**, and **pluggable Data Adapter boundary (`web/js/data_adapter.js`)** are engineered so authorized live SCADA/MQTT feeds can replace the synthetic adapter later without rewriting the core C++20 engine.
 
 ---
 
@@ -74,7 +90,16 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 
 # Tech Stack
 
-![GeoResQ Tech Stack](assets/tech-stack-table.svg)
+| Layer | Technology |
+| :--- | :--- |
+| Core engine | C++20 |
+| Browser execution | WebAssembly |
+| Compilation | Emscripten |
+| Frontend | Vanilla JavaScript |
+| Geospatial visualization | MapLibre GL JS |
+| Spatial data | GeoJSON |
+| Spatial indexing | Custom 2D R-Tree |
+| Reporting | PDF / JSON export |
 
 ---
 
