@@ -1,0 +1,21 @@
+# Local Antigravity handoff & raw planning archives (kept local-only)
+GEMINI.md
+GEORESQ_DISCUSSION_SUMMARY.md
+GEORESQ_IMPLEMENTATION_PLAN.md
+docs/CONVERSATION_ARCHIVE.md
+docs/reference_images/
+
+# Build & temporary outputs
+build/
+build-native/
+build-wasm/
+dist/.tmp/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.tmp
+.DS_Store
+Thumbs.db
