@@ -1,0 +1,361 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.855,
+            23.658
+          ],
+          [
+            86.906,
+            23.631
+          ],
+          [
+            86.96,
+            23.612
+          ],
+          [
+            87.035,
+            23.598
+          ],
+          [
+            87.112,
+            23.593
+          ],
+          [
+            87.19,
+            23.562
+          ],
+          [
+            87.255,
+            23.515
+          ],
+          [
+            87.302,
+            23.479
+          ],
+          [
+            87.375,
+            23.458
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "category": "river",
+        "id": "river-damodar",
+        "name": "Damodar River"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.86,
+            23.815
+          ],
+          [
+            86.94,
+            23.796
+          ],
+          [
+            87.02,
+            23.784
+          ],
+          [
+            87.092,
+            23.774
+          ],
+          [
+            87.175,
+            23.76
+          ],
+          [
+            87.265,
+            23.748
+          ],
+          [
+            87.35,
+            23.732
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "category": "river",
+        "id": "river-ajay",
+        "name": "Ajay River"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.865,
+            23.748
+          ],
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.974,
+            23.691
+          ],
+          [
+            87.048,
+            23.662
+          ],
+          [
+            87.12,
+            23.628
+          ],
+          [
+            87.195,
+            23.598
+          ],
+          [
+            87.272,
+            23.552
+          ],
+          [
+            87.319,
+            23.53
+          ],
+          [
+            87.385,
+            23.505
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "category": "highway",
+        "id": "highway-nh19",
+        "name": "NH-19 (Grand Trunk Road)"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              86.92,
+              23.655
+            ],
+            [
+              87.01,
+              23.655
+            ],
+            [
+              87.01,
+              23.73
+            ],
+            [
+              86.92,
+              23.73
+            ],
+            [
+              86.92,
+              23.655
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Asansol",
+        "id": "city-asansol",
+        "name": "Asansol"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              86.89,
+              23.62
+            ],
+            [
+              86.965,
+              23.62
+            ],
+            [
+              86.965,
+              23.68
+            ],
+            [
+              86.89,
+              23.68
+            ],
+            [
+              86.89,
+              23.62
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Burnpur",
+        "id": "city-burnpur",
+        "name": "Burnpur"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              87.035,
+              23.685
+            ],
+            [
+              87.115,
+              23.685
+            ],
+            [
+              87.115,
+              23.782
+            ],
+            [
+              87.035,
+              23.782
+            ],
+            [
+              87.035,
+              23.685
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Jamuria",
+        "id": "city-jamuria",
+        "name": "Jamuria"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              87.08,
+              23.585
+            ],
+            [
+              87.162,
+              23.585
+            ],
+            [
+              87.162,
+              23.652
+            ],
+            [
+              87.08,
+              23.652
+            ],
+            [
+              87.08,
+              23.585
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Raniganj",
+        "id": "city-raniganj",
+        "name": "Raniganj"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              87.165,
+              23.56
+            ],
+            [
+              87.245,
+              23.56
+            ],
+            [
+              87.245,
+              23.628
+            ],
+            [
+              87.165,
+              23.628
+            ],
+            [
+              87.165,
+              23.56
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Andal",
+        "id": "city-andal",
+        "name": "Andal"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              87.258,
+              23.468
+            ],
+            [
+              87.365,
+              23.468
+            ],
+            [
+              87.365,
+              23.572
+            ],
+            [
+              87.258,
+              23.572
+            ],
+            [
+              87.258,
+              23.468
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Durgapur",
+        "id": "city-durgapur",
+        "name": "Durgapur"
+      },
+      "type": "Feature"
+    }
+  ],
+  "name": "GeoResQ Paschim Bardhaman Corridor Context (Synthetic)",
+  "type": "FeatureCollection"
+}
