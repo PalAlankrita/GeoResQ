@@ -1,0 +1,24 @@
+# Keep GitHub's language bar focused strictly on C++, JavaScript, CSS, and HTML
+# (Zero Python, vendored libraries & generated assets excluded from stats)
+
+# Standard source languages
+*.cpp linguist-language=C++
+*.hpp linguist-language=C++
+*.js linguist-language=JavaScript
+*.mjs linguist-language=JavaScript
+*.css linguist-language=CSS
+*.html linguist-language=HTML
+
+# Binary & generated/vendored exclusions
+*.wasm binary
+*.ps1 linguist-vendored
+*.svg linguist-vendored
+*.json linguist-vendored
+*.geojson linguist-generated
+engine/CMakeLists.txt linguist-vendored
+engine/third_party/** linguist-vendored
+web/vendor/** linguist-vendored
+web/wasm/** linguist-generated
+web/data/** linguist-generated
+dist/** linguist-generated
+assets/** linguist-vendored
