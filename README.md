@@ -119,14 +119,18 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 
 ---
 
-## Tech Stack (Zero Python)
+## Tech Stack
 
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Core Compute & Security** | **C++20** (native MinGW-W64 `g++` + Emscripten WebAssembly) | `SpatialRTree`, 6-stage `TelemetryGuard`, 8-sector `CascadeEngine`, `₹5 Crore` optimizer, unit tests, and `prepare_geojson` CLI |
-| **Frontend & Tooling** | **JavaScript (ES6+ / Node.js `.mjs`)** | Dashboard controller, `HEAPF64` WASM bridge, MapLibre GL JS + Canvas2D fallback, synthetic attack simulator, JS benchmark solver, portable HTML bundler, WASM integration tests |
-| **UI & Styling** | **HTML5 & CSS3** | Dark Emergency Operations tactical dashboard and single-file portable distribution |
-| **Geospatial Data** | **GeoJSON / JSON** | Synthetic Paschim Bardhaman rivers, flood zones, NH-19 roads/bridges, 8-sector nodes, dependency arcs, and sample telemetry stream |
+| Layer | Technology |
+| :--- | :--- |
+| Core engine | C++20 |
+| Browser execution | WebAssembly |
+| Compilation | Emscripten |
+| Frontend | Vanilla JavaScript |
+| Geospatial visualization | MapLibre GL JS |
+| Spatial data | GeoJSON |
+| Spatial indexing | Custom 2D R-Tree |
+| Reporting | PDF / JSON export |
 
 ---
 
