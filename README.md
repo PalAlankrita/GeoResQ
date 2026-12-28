@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/georesq-banner.svg" width="100%" alt="GeoResQ — See the Risks, Secure the Future" />
-</p>
+![GeoResQ — See the Risks, Secure the Future](assets/georesq-banner.svg)
 
 - **Geo** – Geospatial intelligence and geographical risk monitoring.
 - **Res** – Resilience and response.
