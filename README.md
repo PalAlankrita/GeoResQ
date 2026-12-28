@@ -1,14 +1,8 @@
 <div align="center">
 
-<img src="assets/georesq-globe.svg" width="60" height="60" alt="GeoResQ Globe" />
+<img src="assets/georesq-banner.svg" width="100%" alt="GeoResQ — See the Risks, Secure the Future" />
 
-# GeoResQ
-
-**SEE THE RISK. SECURE THE FUTURE.**
-
----
-
-**AI-Powered Geospatial &<br />Cyber-Physical Resilience Platform**
+### **AI-Powered Geospatial & Cyber-Physical Resilience Platform**
 
 </div>
 
@@ -18,8 +12,6 @@
 
 > **Status:** `SYNTHETIC CORRIDOR DATA · PRODUCTION ENGINE`  
 > Modeled on the **Asansol–Burnpur–Jamuria–Raniganj–Andal–Durgapur** industrial corridor in **Paschim Bardhaman, West Bengal** (`~23.50°N–23.80°N, 86.90°E–87.35°E`).
-
----
 
 ## Overview
 
