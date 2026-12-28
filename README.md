@@ -26,15 +26,26 @@ Live utility, hospital, and industrial SCADA feeds require institutional and gov
 
 ---
 
-# System Architecture
+# Target Corridor
 
-![GeoResQ System Architecture](assets/system-architecture.svg)
+**GeoResQ** focuses on the **Asansol–Burnpur–Jamuria–Raniganj–Andal–Durgapur** industrial corridor in **Paschim Bardhaman, West Bengal**, covering a region with interconnected industrial, transportation, energy and essential public-service infrastructure.
+
+All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, `Raniganj`, `Andal`, `Durgapur`) so operators can assess **corridor-wide resilience** or isolate risks **city-by-city**.
 
 ---
 
-# Target Corridor & 8 Critical Infrastructure Sectors
+# Eight Critical Infrastructure Sectors
 
-All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, `Raniganj`, `Andal`, `Durgapur`) so operators can assess **corridor-wide resilience** or isolate risk **city-by-city**.
+**GeoResQ** integrates eight interconnected infrastructure sectors to analyze dependencies, assess potential disruptions and simulate cascading failures.
+
+1. Power Grid
+2. Water Supply
+3. Telecommunications
+4. Hospitals
+5. Hospital Oxygen Tanks
+6. Emergency Command Centres
+7. Ambulance Roads & River Bridges
+8. Railway Junctions & Deep ECL Coal Mines
 
 | # | Sector (`enum class Sector`) | Modeled Paschim Bardhaman Assets |
 | :-: | :--- | :--- |
@@ -85,8 +96,14 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 ### 4. Interactive Command Dashboard & Zero-Server Portable Demo
 - **1-Click `Guided Live Demo`** tour stepping through Flood Surge → Cascade Collapse → Cyber Spoof Panic → Guardrail Quarantine → Defense Optimization & Permanent Blueprint.
 - **`Benchmark vs. JS`** button executing an apples-to-apples 24-hour cascade + SPOF ranking in C++20 WASM vs. pure JavaScript (`web/js/js_benchmark.js`).
-- **`Export Incident Brief`** downloading a structured Markdown report (`georesq_incident_brief_*.md`) clearly stamped as synthetic simulation output.
+- **`Export Incident Brief`** downloading a structured tactical report clearly stamped as synthetic simulation output.
 - **Zero-Server `file://` Execution:** Bundles into a single double-clickable **`dist/GeoResQ_Portable.html`** (Emscripten `-s SINGLE_FILE=1` + inlined GeoJSON/CSS/JS + locally vendored MapLibre GL JS with automatic `file://`-safe Canvas2D fallback) — **no `localhost`, no Streamlit, no backend required**.
+
+---
+
+# System Architecture
+
+![GeoResQ System Architecture](assets/system-architecture.svg)
 
 ---
 
@@ -96,7 +113,31 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 
 ---
 
-# Repository Branch Plan (8 Branches Total)
+# Quick Start
+
+> *Available once the modular dashboard (`Part 6`) and zero-server portable bundle (`Part 7`) are built.*
+
+- **Zero-Server Portable Run (End Users):** Double-click `dist/GeoResQ_Portable.html` directly in Chrome or Microsoft Edge (`file://`, no backend or `localhost` server required).
+- **Modular Local Run (Optional):** Serve `web/` via `node scripts/serve.mjs` and open `web/index.html`.
+
+---
+
+# Build Workflow
+
+> *Populated across Parts 1–7.*
+
+- **Native C++20 Tests & GeoJSON Verification:**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts/build_native_tests.ps1
+  ```
+- **WebAssembly Build, Integration Tests & Portable Bundle:**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts/build_wasm.ps1
+  node tests/wasm_integration.mjs
+  node scripts/bundle_portable.mjs
+  ```
+
+### Repository Branch Plan (8 Branches Total)
 
 GeoResQ is developed cleanly across **7 feature branches** merged into `main`:
 
@@ -111,22 +152,6 @@ GeoResQ is developed cleanly across **7 feature branches** merged into `main`:
 
 ---
 
-# Quick Start & Build Workflow *(Populated Across Parts 1–7)*
-
-- **Zero-Server Portable Run (End Users):** Double-click `dist/GeoResQ_Portable.html` directly in Chrome or Microsoft Edge (`file://`, no server required).
-- **Native C++20 Tests & GeoJSON Verification:**
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File scripts/build_native_tests.ps1
-  ```
-- **WebAssembly Build & Integration Tests:**
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File scripts/build_wasm.ps1
-  node tests/wasm_integration.mjs
-  node scripts/bundle_portable.mjs
-  ```
-
----
-
 # C++20 WebAssembly vs. Pure JavaScript Benchmark
 
 > *Benchmarks will be measured and recorded here after Part 5 (`feat/wasm-bridge`) and Part 6 (`feat/maplibre-dashboard`) complete.*
@@ -134,3 +159,23 @@ GeoResQ is developed cleanly across **7 feature branches** merged into `main`:
 | Workload | C++20 WASM | Pure JavaScript | Speedup |
 | :--- | :--- | :--- | :--- |
 | Full 24h 8-Sector Cascade + All-Node SPOF Ranking | *Pending build* | *Pending build* | *Pending build* |
+
+---
+
+# Project Screenshots
+
+> *Dashboard, 0–24h Cascade Simulation, Guardrail Bypass vs. Quarantine, and Portable `file://` screenshots will be added here after Part 6 (`feat/maplibre-dashboard`) and Part 7 (`feat/portable-bundle`) are built and verified.*
+
+---
+
+# Future Enhancements
+
+- **Live SCADA / MQTT Integration:** Plug authorized utility, hospital, and municipal SCADA/MQTT feeds into `web/js/data_adapter.js` without rewriting the core C++20 engine.
+- **Cryptographic Sensor Signing (Ed25519):** Authenticate edge sensor gateways before packets reach the 6-stage Telemetry Guard.
+- **Multi-Corridor GeoJSON Profiles:** Extend corridor modeling to additional industrial belts and river basins via modular GeoJSON overlays.
+
+---
+
+# License
+
+This project does not currently include a `LICENSE` file; licensing terms will be finalized before final release.
