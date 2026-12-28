@@ -277,7 +277,7 @@ constexpr std::array<SectorPhysics, kSectorCount> kSectorPhysicsTable{{
     /* Healthcare         */ {1.45, 0.30, 1.50, 0.50},
     /* HospitalOxygenTank */ {1.35, 0.25, 1.45, 0.48},
     /* EmergencyComms     */ {1.65, 0.32, 1.30, 0.40},
-    /* TransportCorridor  */ {0.95, 0.22, 1.25, 0.62},
+    /* TransportCorridor  */ {0.95, 0.22, 1.25, 1.35},
     /* RailwayAndMine     */ {0.90, 0.24, 1.30, 0.60},
 }};
 
