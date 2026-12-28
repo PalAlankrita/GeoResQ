@@ -1,8 +1,10 @@
 ![GeoResQ — See the Risks, Secure the Future](assets/georesq-banner.svg)
 
-- **Geo** – Geospatial intelligence and geographical risk monitoring.
-- **Res** – Resilience and response.
-- **Q** – Quick intelligence, emergency response and technology.
+<h3>
+• <strong>Geo</strong> – Geospatial intelligence and geographical risk monitoring.<br />
+• <strong>Res</strong> – Resilience and response.<br />
+• <strong>Q</strong> – Quick intelligence, emergency response and technology.
+</h3>
 
 # Overview
 
