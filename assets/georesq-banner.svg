@@ -67,13 +67,6 @@
     <line x1="1032" y1="134" x2="1075" y2="188" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.45"/>
   </g>
 
-  <!-- Top-Right Subtle Capability Badge -->
-  <g transform="translate(822, 42)">
-    <rect x="0" y="0" width="332" height="32" rx="16" fill="#0B223D" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.2"/>
-    <circle cx="18" cy="16" r="4.5" fill="#22D3EE"/>
-    <text x="32" y="21" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.1" fill="#BAE6FD">C++20 · WASM · CYBER-PHYSICAL GUARD</text>
-  </g>
-
   <!-- Left Side: Glowing Blue Location Symbol + Big Creative GeoResQ -->
   <g transform="translate(48, 38)">
     <!-- Pulse Rings beneath Location Pin -->
