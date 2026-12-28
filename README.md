@@ -1,6 +1,20 @@
+<div align="center">
+
+<img src="assets/georesq-globe.svg" width="60" height="60" alt="GeoResQ Globe" />
+
 # GeoResQ
 
-**AI-Powered Disaster & Cyber-Physical Resilience Monitor**
+**SEE THE RISK. SECURE THE FUTURE.**
+
+---
+
+**AI-Powered Geospatial &<br />Cyber-Physical Resilience Platform**
+
+</div>
+
+- **Geo** – Geospatial intelligence and geographical risk monitoring.
+- **Res** – Resilience and response.
+- **Q** – Quick intelligence, emergency response and technology.
 
 > **Status:** `SYNTHETIC CORRIDOR DATA · PRODUCTION ENGINE`  
 > Modeled on the **Asansol–Burnpur–Jamuria–Raniganj–Andal–Durgapur** industrial corridor in **Paschim Bardhaman, West Bengal** (`~23.50°N–23.80°N, 86.90°E–87.35°E`).
