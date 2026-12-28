@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeoResQ — AI-Powered Disaster &amp; Cyber-Physical Resilience Monitor</title>
+    <link rel="stylesheet" href="./vendor/maplibre/maplibre-gl.css" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <div id="bypass-alert-banner" class="bypass-alert hidden">
+        ⚠ UNPROTECTED AI MODE (GUARDRAIL BYPASS ACTIVE) — Spoofed GPS, replay, and fake flood packets are mutating infrastructure state!
+    </div>
+
+    <header class="kpi-header">
+        <div class="brand-cluster">
+            <div class="brand-pin" aria-hidden="true">
+                <svg viewBox="0 0 36 42" width="28" height="32">
+                    <ellipse cx="18" cy="38" rx="12" ry="3.2" fill="none" stroke="#22c55e" stroke-width="1.6"/>
+                    <path d="M18 2 C10.27 2 4 8.27 4 16 C4 25.8 16.4 35.8 18 37.2 C19.6 35.8 32 25.8 32 16 C32 8.27 25.73 2 18 2 Z" fill="#9f1239"/>
+                    <circle cx="18" cy="15.5" r="6" fill="#071224"/>
+                    <circle cx="18" cy="15.5" r="2.8" fill="#be123c"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">Geo<span>ResQ</span></div>
+                <div class="synthetic-badge" id="adapter-mode-badge">SYNTHETIC CORRIDOR DATA · PRODUCTION ENGINE</div>
+            </div>
+            <button id="btn-guided-demo" class="btn btn-accent">▶ Guided Live Demo</button>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-card">
+                <span class="kpi-label">City Filter</span>
+                <select id="city-filter" class="city-select">
+                    <option value="All">All 6 Cities</option>
+                    <option value="Asansol">Asansol</option>
+                    <option value="Burnpur">Burnpur</option>
+                    <option value="Jamuria">Jamuria</option>
+                    <option value="Raniganj">Raniganj</option>
+                    <option value="Andal">Andal</option>
+                    <option value="Durgapur">Durgapur</option>
+                </select>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Resilience Index</span>
+                <span id="kpi-resilience" class="kpi-value">100.0</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Assets (Op / Deg / Fail)</span>
+                <span id="kpi-counts" class="kpi-value">60 / 0 / 0</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Population Impacted</span>
+                <span id="kpi-pop" class="kpi-value">0</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Quarantined</span>
+                <span id="kpi-quarantined" class="kpi-value">0</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">WASM Latency</span>
+                <span id="kpi-latency" class="kpi-value">0.0 ms</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button id="btn-benchmark" class="btn btn-secondary">⚡ Benchmark vs. JS</button>
+            <label class="guardrail-toggle" title="Toggle 6-stage C++20 Telemetry Guard">
+                <input type="checkbox" id="toggle-guardrail-bypass" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">Simulate Unprotected AI<br/><small>(Guardrail Bypass)</small></span>
+            </label>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <aside class="panel left-panel">
+            <section class="panel-block">
+                <h2>Scenario Presets</h2>
+                <div class="preset-grid">
+                    <button class="btn btn-preset" data-preset="nominal">Baseline Nominal</button>
+                    <button class="btn btn-preset" data-preset="monsoon">Damodar Monsoon Surge (4.2m) + Cyber Attack</button>
+                    <button class="btn btn-preset" data-preset="quake">5.6 Mw Damodar Valley Fault Earthquake</button>
+                    <button class="btn btn-preset" data-preset="oxygen_spoof">Coordinated Oxygen Logistics + GPS Spoof</button>
+                </div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Hazard &amp; 0–24h Controls</h2>
+                <div class="control-row">
+                    <label>Damodar/Ajay River Surge: <strong id="val-surge">0.0 m</strong></label>
+                    <input id="slider-surge" type="range" min="0" max="5.5" step="0.1" value="0" />
+                </div>
+                <div class="control-row">
+                    <label>Seismic Magnitude: <strong id="val-quake">0.0 Mw</strong></label>
+                    <input id="slider-quake" type="range" min="0" max="7.0" step="0.1" value="0" />
+                    <button id="btn-pick-epicenter" class="btn btn-small">🎯 Pick Epicenter on Map</button>
+                </div>
+                <div class="control-row">
+                    <label>Cascade Time Horizon: <strong id="val-horizon">12 h</strong></label>
+                    <div class="scrubber-row">
+                        <button id="btn-play-horizon" class="btn btn-small">▶ Play</button>
+                        <input id="slider-horizon" type="range" min="0" max="24" step="1" value="12" />
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Emergency Defense (₹5 Crore)</h2>
+                <button id="btn-optimize-defense" class="btn btn-primary full-width">🛡 Auto-Optimize Defense (₹5 Crore)</button>
+                <div id="defense-plan-box" class="defense-box hidden"></div>
+            </section>
+
+            <section class="panel-block">
+                <h2>8 Infrastructure Sectors</h2>
+                <div id="sector-toggles" class="sector-toggles"></div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Top SPOFs (Counterfactual)</h2>
+                <div id="spof-list" class="spof-list"></div>
+            </section>
+        </aside>
+
+        <section class="map-stage">
+            <div id="map-container" class="map-container"></div>
+            <div id="renderer-pill" class="floating-pill">Initializing Engine...</div>
+            <div id="benchmark-banner" class="benchmark-banner hidden"></div>
+            <div id="demo-tour-card" class="demo-tour-card hidden"></div>
+            <div class="map-legend">
+                <span><i class="dot op"></i>Operational</span>
+                <span><i class="dot deg"></i>Degraded</span>
+                <span><i class="dot fail"></i>Failed</span>
+                <span><i class="dot spoof"></i>Spoof Vector</span>
+                <span><i class="dot shield"></i>Defense Protected</span>
+            </div>
+        </section>
+
+        <aside class="panel right-panel">
+            <section class="panel-block">
+                <h2>Telemetry Simulator &amp; Attacks</h2>
+                <div class="btn-row">
+                    <button id="btn-stream-toggle" class="btn btn-small">▶ Stream Feed</button>
+                    <button id="btn-replay-30" class="btn btn-small">↻ Replay 30 Pkts</button>
+                    <label class="btn btn-small file-btn">
+                        📂 Upload JSON
+                        <input id="input-upload-feed" type="file" accept=".json,.geojson" hidden />
+                    </label>
+                </div>
+                <div class="attack-grid">
+                    <button class="btn btn-danger btn-small" data-attack="gps_poison">GPS Poisoning</button>
+                    <button class="btn btn-danger btn-small" data-attack="fake_hospital_flood">Fake Hospital Flood</button>
+                    <button class="btn btn-danger btn-small" data-attack="mine_dewatering_spoof">Mine Dewatering Spoof</button>
+                    <button class="btn btn-danger btn-small" data-attack="railway_replay">Railway Replay Attack</button>
+                </div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Telemetry Guard Quarantine Vault</h2>
+                <div id="quarantine-vault" class="vault-list"></div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Permanent Solution Blueprint</h2>
+                <div id="permanent-blueprints" class="blueprint-list"></div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Node Inspector &amp; Counterfactuals</h2>
+                <div id="node-inspector" class="inspector-box">
+                    <p class="muted">Click any infrastructure asset on the map to inspect upstream/downstream blast radius, oxygen/dewatering reserves, or test manual outages.</p>
+                </div>
+            </section>
+
+            <section class="panel-block">
+                <h2>Export Incident Brief</h2>
+                <div class="export-row">
+                    <button id="btn-export-md" class="btn btn-primary btn-small">📄 Markdown</button>
+                    <button id="btn-export-json" class="btn btn-secondary btn-small">{ } JSON</button>
+                    <button id="btn-export-pdf" class="btn btn-secondary btn-small">🖨 PDF</button>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <div id="print-brief-area" class="print-only"></div>
+
+    <script src="./vendor/maplibre/maplibre-gl.js"></script>
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
