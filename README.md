@@ -93,16 +93,7 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 
 ## Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| Core engine | C++20 |
-| Browser execution | WebAssembly |
-| Compilation | Emscripten |
-| Frontend | Vanilla JavaScript |
-| Geospatial visualization | MapLibre GL JS |
-| Spatial data | GeoJSON |
-| Spatial indexing | Custom 2D R-Tree |
-| Reporting | PDF / JSON export |
+![GeoResQ Tech Stack](assets/tech-stack-table.svg)
 
 ---
 
