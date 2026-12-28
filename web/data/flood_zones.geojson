@@ -1,0 +1,158 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              86.885,
+              23.615
+            ],
+            [
+              87.145,
+              23.575
+            ],
+            [
+              87.145,
+              23.612
+            ],
+            [
+              86.885,
+              23.652
+            ],
+            [
+              86.885,
+              23.615
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "riverine_floodplain",
+        "city": "Burnpur",
+        "id": "fz-damodar-burnpur-raniganj",
+        "max_depth_m": 3.8,
+        "name": "Maithon-Panchet Downstream Damodar Floodplain",
+        "trigger_surge_m": 1.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              87.245,
+              23.462
+            ],
+            [
+              87.345,
+              23.462
+            ],
+            [
+              87.345,
+              23.522
+            ],
+            [
+              87.245,
+              23.522
+            ],
+            [
+              87.245,
+              23.462
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "barrage_spillway",
+        "city": "Durgapur",
+        "id": "fz-durgapur-barrage-spill",
+        "max_depth_m": 4.4,
+        "name": "Durgapur Barrage Overflow & Downstream Basin",
+        "trigger_surge_m": 2.2
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              87.02,
+              23.752
+            ],
+            [
+              87.13,
+              23.748
+            ],
+            [
+              87.13,
+              23.786
+            ],
+            [
+              87.02,
+              23.79
+            ],
+            [
+              87.02,
+              23.752
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "riverine_floodplain",
+        "city": "Jamuria",
+        "id": "fz-ajay-jamuria",
+        "max_depth_m": 3.2,
+        "name": "Ajay River Northern Floodplain (Jamuria)",
+        "trigger_surge_m": 2.6
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              86.898,
+              23.636
+            ],
+            [
+              87.21,
+              23.595
+            ],
+            [
+              87.21,
+              23.645
+            ],
+            [
+              86.898,
+              23.698
+            ],
+            [
+              86.898,
+              23.636
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "mining_subsidence_basin",
+        "city": "Raniganj",
+        "id": "fz-ecl-subsidence-basin",
+        "max_depth_m": 2.9,
+        "name": "ECL Coalfield Subsidence Inundation Basin",
+        "trigger_surge_m": 1.5
+      },
+      "type": "Feature"
+    }
+  ],
+  "name": "GeoResQ Paschim Bardhaman Flood Zones (Synthetic)",
+  "type": "FeatureCollection"
+}

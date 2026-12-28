@@ -1,0 +1,2742 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.875,
+            23.765
+          ],
+          [
+            86.942,
+            23.705
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-001",
+        "redundancy_group": "grid-west",
+        "source_id": "pwr-maithon-infeed",
+        "target_id": "pwr-kanyapur-220",
+        "weight": 0.95
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.875,
+            23.765
+          ],
+          [
+            86.935,
+            23.666
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-002",
+        "redundancy_group": "grid-burnpur",
+        "source_id": "pwr-maithon-infeed",
+        "target_id": "pwr-iisco-burnpur",
+        "weight": 0.7
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.935,
+            23.666
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-003",
+        "redundancy_group": "grid-burnpur",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "pwr-iisco-burnpur",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            87.074,
+            23.711
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-004",
+        "redundancy_group": "grid-jamuria",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "pwr-jamuria-132",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            87.115,
+            23.628
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-005",
+        "redundancy_group": "grid-raniganj",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "pwr-raniganj-132",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.272,
+            23.548
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-006",
+        "redundancy_group": "grid-east",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "pwr-dtps-durgapur",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.194,
+            23.588
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-007",
+        "redundancy_group": "grid-andal",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "pwr-andal-132",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.194,
+            23.588
+          ],
+          [
+            87.115,
+            23.628
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-008",
+        "redundancy_group": "grid-raniganj",
+        "source_id": "pwr-andal-132",
+        "target_id": "pwr-raniganj-132",
+        "weight": 0.75
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.194,
+            23.588
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-009",
+        "redundancy_group": "grid-andal",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "pwr-andal-132",
+        "weight": 0.7
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.302,
+            23.479
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-010",
+        "redundancy_group": "wtr-dgp-barrage",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "wtr-durgapur-barrage",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.298,
+            23.516
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-011",
+        "redundancy_group": "wtr-dgp-wtp",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "wtr-durgapur-wtp",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.935,
+            23.638
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-012",
+        "redundancy_group": "wtr-asn",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "wtr-asansol-intake",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.924,
+            23.642
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-013",
+        "redundancy_group": "wtr-brn",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "wtr-burnpur-works",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.074,
+            23.711
+          ],
+          [
+            87.086,
+            23.768
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-014",
+        "redundancy_group": "wtr-jam",
+        "source_id": "pwr-jamuria-132",
+        "target_id": "wtr-jamuria-ajay",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.114,
+            23.601
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-015",
+        "redundancy_group": "wtr-rng",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "wtr-raniganj-wtp",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.194,
+            23.588
+          ],
+          [
+            87.188,
+            23.578
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-016",
+        "redundancy_group": "wtr-and",
+        "source_id": "pwr-andal-132",
+        "target_id": "wtr-andal-water",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.302,
+            23.479
+          ],
+          [
+            87.298,
+            23.516
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-017",
+        "redundancy_group": "wtr-barrage-chain",
+        "source_id": "wtr-durgapur-barrage",
+        "target_id": "wtr-durgapur-wtp",
+        "weight": 0.95
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.302,
+            23.479
+          ],
+          [
+            87.284,
+            23.524
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-018",
+        "redundancy_group": "cooling-dpl",
+        "source_id": "wtr-durgapur-barrage",
+        "target_id": "pwr-dpl-durgapur",
+        "weight": 0.75
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.302,
+            23.479
+          ],
+          [
+            87.272,
+            23.548
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-019",
+        "redundancy_group": "cooling-dtps",
+        "source_id": "wtr-durgapur-barrage",
+        "target_id": "pwr-dtps-durgapur",
+        "weight": 0.7
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.298,
+            23.516
+          ],
+          [
+            87.326,
+            23.537
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-020",
+        "redundancy_group": "wtr-hosp-dgp1",
+        "source_id": "wtr-durgapur-wtp",
+        "target_id": "hlt-durgapur-mission",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.298,
+            23.516
+          ],
+          [
+            87.341,
+            23.553
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-021",
+        "redundancy_group": "wtr-hosp-dgp2",
+        "source_id": "wtr-durgapur-wtp",
+        "target_id": "hlt-durgapur-iq",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.638
+          ],
+          [
+            86.976,
+            23.688
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-022",
+        "redundancy_group": "wtr-hosp-asn1",
+        "source_id": "wtr-asansol-intake",
+        "target_id": "hlt-asansol-dh",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.638
+          ],
+          [
+            86.988,
+            23.702
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-023",
+        "redundancy_group": "wtr-hosp-asn2",
+        "source_id": "wtr-asansol-intake",
+        "target_id": "hlt-kalla-central",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.924,
+            23.642
+          ],
+          [
+            86.944,
+            23.6685
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-024",
+        "redundancy_group": "wtr-hosp-brn",
+        "source_id": "wtr-burnpur-works",
+        "target_id": "hlt-burnpur-iisco",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.924,
+            23.642
+          ],
+          [
+            86.935,
+            23.666
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-025",
+        "redundancy_group": "cooling-iisco",
+        "source_id": "wtr-burnpur-works",
+        "target_id": "pwr-iisco-burnpur",
+        "weight": 0.65
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.086,
+            23.768
+          ],
+          [
+            87.076,
+            23.706
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-026",
+        "redundancy_group": "wtr-hosp-jam",
+        "source_id": "wtr-jamuria-ajay",
+        "target_id": "hlt-jamuria-bphc",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.114,
+            23.601
+          ],
+          [
+            87.126,
+            23.623
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "WaterFeed",
+        "id": "edge-027",
+        "redundancy_group": "wtr-hosp-rng",
+        "source_id": "wtr-raniganj-wtp",
+        "target_id": "hlt-raniganj-hosp",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.968,
+            23.685
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-028",
+        "redundancy_group": "tel-asn",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "tel-asansol-bsnl",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.941,
+            23.664
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-029",
+        "redundancy_group": "tel-brn",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "tel-burnpur-node",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.074,
+            23.711
+          ],
+          [
+            87.078,
+            23.714
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-030",
+        "redundancy_group": "tel-jam",
+        "source_id": "pwr-jamuria-132",
+        "target_id": "tel-jamuria-relay",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.122,
+            23.621
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-031",
+        "redundancy_group": "tel-rng",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "tel-raniganj-hub",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.194,
+            23.588
+          ],
+          [
+            87.212,
+            23.599
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-032",
+        "redundancy_group": "tel-and",
+        "source_id": "pwr-andal-132",
+        "target_id": "tel-andal-gateway",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.314,
+            23.542
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-033",
+        "redundancy_group": "tel-dgp-core",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "tel-durgapur-core",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.306,
+            23.486
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-034",
+        "redundancy_group": "tel-dgp-mw",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "tel-durgapur-mw",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.964,
+            23.691
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-035",
+        "redundancy_group": "eoc-asn",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "eoc-asansol-district",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.938,
+            23.665
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-036",
+        "redundancy_group": "eoc-brn",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "eoc-burnpur-plant",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.074,
+            23.711
+          ],
+          [
+            87.072,
+            23.708
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-037",
+        "redundancy_group": "eoc-jam",
+        "source_id": "pwr-jamuria-132",
+        "target_id": "eoc-jamuria-post",
+        "weight": 0.86
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.118,
+            23.626
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-038",
+        "redundancy_group": "eoc-rng",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "eoc-raniganj-mines",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.194,
+            23.588
+          ],
+          [
+            87.199,
+            23.584
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-039",
+        "redundancy_group": "eoc-and",
+        "source_id": "pwr-andal-132",
+        "target_id": "eoc-andal-logistics",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.308,
+            23.534
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-040",
+        "redundancy_group": "eoc-dgp",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "eoc-durgapur-subdiv",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.968,
+            23.685
+          ],
+          [
+            86.964,
+            23.691
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-041",
+        "redundancy_group": "bh-eoc-asn",
+        "source_id": "tel-asansol-bsnl",
+        "target_id": "eoc-asansol-district",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.941,
+            23.664
+          ],
+          [
+            86.938,
+            23.665
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-042",
+        "redundancy_group": "bh-eoc-brn",
+        "source_id": "tel-burnpur-node",
+        "target_id": "eoc-burnpur-plant",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.078,
+            23.714
+          ],
+          [
+            87.072,
+            23.708
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-043",
+        "redundancy_group": "bh-eoc-jam",
+        "source_id": "tel-jamuria-relay",
+        "target_id": "eoc-jamuria-post",
+        "weight": 0.86
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.122,
+            23.621
+          ],
+          [
+            87.118,
+            23.626
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-044",
+        "redundancy_group": "bh-eoc-rng",
+        "source_id": "tel-raniganj-hub",
+        "target_id": "eoc-raniganj-mines",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.212,
+            23.599
+          ],
+          [
+            87.199,
+            23.584
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-045",
+        "redundancy_group": "bh-eoc-and",
+        "source_id": "tel-andal-gateway",
+        "target_id": "eoc-andal-logistics",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.314,
+            23.542
+          ],
+          [
+            87.308,
+            23.534
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-046",
+        "redundancy_group": "bh-eoc-dgp",
+        "source_id": "tel-durgapur-core",
+        "target_id": "eoc-durgapur-subdiv",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.306,
+            23.486
+          ],
+          [
+            87.308,
+            23.534
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-047",
+        "redundancy_group": "bh-eoc-dgp",
+        "source_id": "tel-durgapur-mw",
+        "target_id": "eoc-durgapur-subdiv",
+        "weight": 0.72
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.968,
+            23.685
+          ],
+          [
+            86.976,
+            23.688
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-048",
+        "redundancy_group": "bh-hosp-asn",
+        "source_id": "tel-asansol-bsnl",
+        "target_id": "hlt-asansol-dh",
+        "weight": 0.75
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.314,
+            23.542
+          ],
+          [
+            87.326,
+            23.537
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-049",
+        "redundancy_group": "bh-hosp-dgp",
+        "source_id": "tel-durgapur-core",
+        "target_id": "hlt-durgapur-mission",
+        "weight": 0.75
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.314,
+            23.542
+          ],
+          [
+            87.341,
+            23.553
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-050",
+        "redundancy_group": "bh-hosp-dgp2",
+        "source_id": "tel-durgapur-core",
+        "target_id": "hlt-durgapur-iq",
+        "weight": 0.75
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.968,
+            23.685
+          ],
+          [
+            87.122,
+            23.621
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-051",
+        "redundancy_group": "fiber-backbone",
+        "source_id": "tel-asansol-bsnl",
+        "target_id": "tel-raniganj-hub",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.122,
+            23.621
+          ],
+          [
+            87.212,
+            23.599
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-052",
+        "redundancy_group": "fiber-backbone",
+        "source_id": "tel-raniganj-hub",
+        "target_id": "tel-andal-gateway",
+        "weight": 0.82
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.212,
+            23.599
+          ],
+          [
+            87.314,
+            23.542
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "BackhaulLink",
+        "id": "edge-053",
+        "redundancy_group": "fiber-backbone",
+        "source_id": "tel-andal-gateway",
+        "target_id": "tel-durgapur-core",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.976,
+            23.688
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-054",
+        "redundancy_group": "pwr-hosp-asn1",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "hlt-asansol-dh",
+        "weight": 0.95
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.988,
+            23.702
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-055",
+        "redundancy_group": "pwr-hosp-asn2",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "hlt-kalla-central",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.944,
+            23.6685
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-056",
+        "redundancy_group": "pwr-hosp-brn",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "hlt-burnpur-iisco",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.074,
+            23.711
+          ],
+          [
+            87.076,
+            23.706
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-057",
+        "redundancy_group": "pwr-hosp-jam",
+        "source_id": "pwr-jamuria-132",
+        "target_id": "hlt-jamuria-bphc",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.126,
+            23.623
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-058",
+        "redundancy_group": "pwr-hosp-rng",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "hlt-raniganj-hosp",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.326,
+            23.537
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-059",
+        "redundancy_group": "pwr-hosp-dgp1",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "hlt-durgapur-mission",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.326,
+            23.537
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-060",
+        "redundancy_group": "pwr-hosp-dgp1",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "hlt-durgapur-mission",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.341,
+            23.553
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-061",
+        "redundancy_group": "pwr-hosp-dgp2",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "hlt-durgapur-iq",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.9772,
+            23.6872
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-062",
+        "redundancy_group": "o2-pwr-asn1",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "o2-asansol-dh",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.956,
+            23.704
+          ],
+          [
+            86.9772,
+            23.6872
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-063",
+        "redundancy_group": "o2-rd-asn1",
+        "source_id": "trn-nh19-kanyapur",
+        "target_id": "o2-asansol-dh",
+        "weight": 0.95
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.956,
+            23.672
+          ],
+          [
+            86.9772,
+            23.6872
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-064",
+        "redundancy_group": "o2-rd-asn1",
+        "source_id": "trn-burnpur-arterial",
+        "target_id": "o2-asansol-dh",
+        "weight": 0.72
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.9772,
+            23.6872
+          ],
+          [
+            86.976,
+            23.688
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-065",
+        "redundancy_group": "o2-feed-asn1",
+        "source_id": "o2-asansol-dh",
+        "target_id": "hlt-asansol-dh",
+        "weight": 0.98
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.989,
+            23.7012
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-066",
+        "redundancy_group": "o2-pwr-asn2",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "o2-kalla-central",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.956,
+            23.704
+          ],
+          [
+            86.989,
+            23.7012
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-067",
+        "redundancy_group": "o2-rd-asn2",
+        "source_id": "trn-nh19-kanyapur",
+        "target_id": "o2-kalla-central",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.989,
+            23.7012
+          ],
+          [
+            86.988,
+            23.702
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-068",
+        "redundancy_group": "o2-feed-asn2",
+        "source_id": "o2-kalla-central",
+        "target_id": "hlt-kalla-central",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.945,
+            23.6678
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-069",
+        "redundancy_group": "o2-pwr-brn",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "o2-burnpur-iisco",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.906,
+            23.631
+          ],
+          [
+            86.945,
+            23.6678
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-070",
+        "redundancy_group": "o2-rd-brn",
+        "source_id": "trn-dishergarh-bridge",
+        "target_id": "o2-burnpur-iisco",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.956,
+            23.672
+          ],
+          [
+            86.945,
+            23.6678
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-071",
+        "redundancy_group": "o2-rd-brn",
+        "source_id": "trn-burnpur-arterial",
+        "target_id": "o2-burnpur-iisco",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.945,
+            23.6678
+          ],
+          [
+            86.944,
+            23.6685
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-072",
+        "redundancy_group": "o2-feed-brn",
+        "source_id": "o2-burnpur-iisco",
+        "target_id": "hlt-burnpur-iisco",
+        "weight": 0.97
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.074,
+            23.711
+          ],
+          [
+            87.077,
+            23.7052
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-073",
+        "redundancy_group": "o2-pwr-jam",
+        "source_id": "pwr-jamuria-132",
+        "target_id": "o2-jamuria-bphc",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.092,
+            23.774
+          ],
+          [
+            87.077,
+            23.7052
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-074",
+        "redundancy_group": "o2-rd-jam",
+        "source_id": "trn-ajay-bridge",
+        "target_id": "o2-jamuria-bphc",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.956,
+            23.704
+          ],
+          [
+            87.077,
+            23.7052
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-075",
+        "redundancy_group": "o2-rd-jam",
+        "source_id": "trn-nh19-kanyapur",
+        "target_id": "o2-jamuria-bphc",
+        "weight": 0.7
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.077,
+            23.7052
+          ],
+          [
+            87.076,
+            23.706
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-076",
+        "redundancy_group": "o2-feed-jam",
+        "source_id": "o2-jamuria-bphc",
+        "target_id": "hlt-jamuria-bphc",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.127,
+            23.6222
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-077",
+        "redundancy_group": "o2-pwr-rng",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "o2-raniganj-hosp",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.112,
+            23.593
+          ],
+          [
+            87.127,
+            23.6222
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-078",
+        "redundancy_group": "o2-rd-rng",
+        "source_id": "trn-raniganj-bridge",
+        "target_id": "o2-raniganj-hosp",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.148,
+            23.619
+          ],
+          [
+            87.127,
+            23.6222
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-079",
+        "redundancy_group": "o2-rd-rng",
+        "source_id": "trn-nh19-raniganj-andal",
+        "target_id": "o2-raniganj-hosp",
+        "weight": 0.82
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.127,
+            23.6222
+          ],
+          [
+            87.126,
+            23.623
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-080",
+        "redundancy_group": "o2-feed-rng",
+        "source_id": "o2-raniganj-hosp",
+        "target_id": "hlt-raniganj-hosp",
+        "weight": 0.97
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.327,
+            23.5362
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-081",
+        "redundancy_group": "o2-pwr-dgp1",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "o2-durgapur-mission",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.3045,
+            23.4805
+          ],
+          [
+            87.327,
+            23.5362
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-082",
+        "redundancy_group": "o2-rd-dgp1",
+        "source_id": "trn-durgapur-barrage-br",
+        "target_id": "o2-durgapur-mission",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.319,
+            23.53
+          ],
+          [
+            87.327,
+            23.5362
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-083",
+        "redundancy_group": "o2-rd-dgp1",
+        "source_id": "trn-nh19-durgapur-flyover",
+        "target_id": "o2-durgapur-mission",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.327,
+            23.5362
+          ],
+          [
+            87.326,
+            23.537
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-084",
+        "redundancy_group": "o2-feed-dgp1",
+        "source_id": "o2-durgapur-mission",
+        "target_id": "hlt-durgapur-mission",
+        "weight": 0.98
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.272,
+            23.548
+          ],
+          [
+            87.342,
+            23.5522
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-085",
+        "redundancy_group": "o2-pwr-dgp2",
+        "source_id": "pwr-dtps-durgapur",
+        "target_id": "o2-durgapur-iq",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.319,
+            23.53
+          ],
+          [
+            87.342,
+            23.5522
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-086",
+        "redundancy_group": "o2-rd-dgp2",
+        "source_id": "trn-nh19-durgapur-flyover",
+        "target_id": "o2-durgapur-iq",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.195,
+            23.606
+          ],
+          [
+            87.342,
+            23.5522
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-087",
+        "redundancy_group": "o2-rd-dgp2",
+        "source_id": "trn-andal-kajora",
+        "target_id": "o2-durgapur-iq",
+        "weight": 0.72
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.342,
+            23.5522
+          ],
+          [
+            87.341,
+            23.553
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "OxygenFeed",
+        "id": "edge-088",
+        "redundancy_group": "o2-feed-dgp2",
+        "source_id": "o2-durgapur-iq",
+        "target_id": "hlt-durgapur-iq",
+        "weight": 0.98
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.956,
+            23.704
+          ],
+          [
+            86.976,
+            23.688
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-089",
+        "redundancy_group": "amb-asn",
+        "source_id": "trn-nh19-kanyapur",
+        "target_id": "hlt-asansol-dh",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.906,
+            23.631
+          ],
+          [
+            86.944,
+            23.6685
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-090",
+        "redundancy_group": "amb-brn",
+        "source_id": "trn-dishergarh-bridge",
+        "target_id": "hlt-burnpur-iisco",
+        "weight": 0.82
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.112,
+            23.593
+          ],
+          [
+            87.126,
+            23.623
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-091",
+        "redundancy_group": "amb-rng",
+        "source_id": "trn-raniganj-bridge",
+        "target_id": "hlt-raniganj-hosp",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.319,
+            23.53
+          ],
+          [
+            87.326,
+            23.537
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-092",
+        "redundancy_group": "amb-dgp1",
+        "source_id": "trn-nh19-durgapur-flyover",
+        "target_id": "hlt-durgapur-mission",
+        "weight": 0.88
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.3045,
+            23.4805
+          ],
+          [
+            87.341,
+            23.553
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "RoadAccess",
+        "id": "edge-093",
+        "redundancy_group": "amb-dgp2",
+        "source_id": "trn-durgapur-barrage-br",
+        "target_id": "hlt-durgapur-iq",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.908,
+            23.644
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-094",
+        "redundancy_group": "mine-pwr-chinakuri",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "mine-chinakuri",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.908,
+            23.644
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-095",
+        "redundancy_group": "mine-pwr-chinakuri",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "mine-chinakuri",
+        "weight": 0.7
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.074,
+            23.711
+          ],
+          [
+            87.048,
+            23.694
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-096",
+        "redundancy_group": "mine-pwr-sripur",
+        "source_id": "pwr-jamuria-132",
+        "target_id": "mine-sripur-kunustoria",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.095,
+            23.635
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-097",
+        "redundancy_group": "mine-pwr-nimcha",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "mine-nimcha-raniganj",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.194,
+            23.588
+          ],
+          [
+            87.184,
+            23.614
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-098",
+        "redundancy_group": "mine-pwr-kajora",
+        "source_id": "pwr-andal-132",
+        "target_id": "mine-kajora",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.118,
+            23.626
+          ],
+          [
+            87.095,
+            23.635
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-099",
+        "redundancy_group": "mine-tel-nimcha",
+        "source_id": "eoc-raniganj-mines",
+        "target_id": "mine-nimcha-raniganj",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.118,
+            23.626
+          ],
+          [
+            87.048,
+            23.694
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-100",
+        "redundancy_group": "mine-tel-sripur",
+        "source_id": "eoc-raniganj-mines",
+        "target_id": "mine-sripur-kunustoria",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.942,
+            23.705
+          ],
+          [
+            86.9745,
+            23.6915
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-101",
+        "redundancy_group": "rly-pwr-asn",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "rly-asansol-jn",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.968,
+            23.685
+          ],
+          [
+            86.9745,
+            23.6915
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-102",
+        "redundancy_group": "rly-tel-asn",
+        "source_id": "tel-asansol-bsnl",
+        "target_id": "rly-asansol-jn",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.964,
+            23.691
+          ],
+          [
+            86.9745,
+            23.6915
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-103",
+        "redundancy_group": "rly-tel-asn",
+        "source_id": "eoc-asansol-district",
+        "target_id": "rly-asansol-jn",
+        "weight": 0.75
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.933,
+            23.6635
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-104",
+        "redundancy_group": "rly-pwr-brn",
+        "source_id": "pwr-iisco-burnpur",
+        "target_id": "rly-burnpur-yard",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.941,
+            23.664
+          ],
+          [
+            86.933,
+            23.6635
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-105",
+        "redundancy_group": "rly-tel-brn",
+        "source_id": "tel-burnpur-node",
+        "target_id": "rly-burnpur-yard",
+        "weight": 0.9
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.115,
+            23.628
+          ],
+          [
+            87.123,
+            23.629
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-106",
+        "redundancy_group": "rly-pwr-rng",
+        "source_id": "pwr-raniganj-132",
+        "target_id": "rly-raniganj-jn",
+        "weight": 0.93
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.122,
+            23.621
+          ],
+          [
+            87.123,
+            23.629
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-107",
+        "redundancy_group": "rly-tel-rng",
+        "source_id": "tel-raniganj-hub",
+        "target_id": "rly-raniganj-jn",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.194,
+            23.588
+          ],
+          [
+            87.196,
+            23.585
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-108",
+        "redundancy_group": "rly-pwr-and",
+        "source_id": "pwr-andal-132",
+        "target_id": "rly-andal-jn",
+        "weight": 0.95
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.212,
+            23.599
+          ],
+          [
+            87.196,
+            23.585
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-109",
+        "redundancy_group": "rly-tel-and",
+        "source_id": "tel-andal-gateway",
+        "target_id": "rly-andal-jn",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.199,
+            23.584
+          ],
+          [
+            87.196,
+            23.585
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-110",
+        "redundancy_group": "rly-tel-and",
+        "source_id": "eoc-andal-logistics",
+        "target_id": "rly-andal-jn",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.284,
+            23.524
+          ],
+          [
+            87.312,
+            23.504
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "PowerFeed",
+        "id": "edge-111",
+        "redundancy_group": "rly-pwr-dgp",
+        "source_id": "pwr-dpl-durgapur",
+        "target_id": "rly-durgapur-stn",
+        "weight": 0.94
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.314,
+            23.542
+          ],
+          [
+            87.312,
+            23.504
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-112",
+        "redundancy_group": "rly-tel-dgp",
+        "source_id": "tel-durgapur-core",
+        "target_id": "rly-durgapur-stn",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.308,
+            23.534
+          ],
+          [
+            87.302,
+            23.479
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-113",
+        "redundancy_group": "ctrl-barrage",
+        "source_id": "eoc-durgapur-subdiv",
+        "target_id": "wtr-durgapur-barrage",
+        "weight": 0.85
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.964,
+            23.691
+          ],
+          [
+            86.942,
+            23.705
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-114",
+        "redundancy_group": "ctrl-kanyapur",
+        "source_id": "eoc-asansol-district",
+        "target_id": "pwr-kanyapur-220",
+        "weight": 0.82
+      },
+      "type": "Feature"
+    }
+  ],
+  "name": "GeoResQ Multi-Sector Dependency Graph (Synthetic)",
+  "type": "FeatureCollection"
+}

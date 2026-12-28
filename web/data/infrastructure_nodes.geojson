@@ -1,0 +1,1386 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          86.875,
+          23.765
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 12.0,
+        "city": "Asansol",
+        "criticality": 0.98,
+        "elevation_m": 128.0,
+        "id": "pwr-maithon-infeed",
+        "is_critical_spof_candidate": true,
+        "name": "Maithon/Kalyaneshwari 220kV Infeed",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 260000,
+        "sector": "PowerGrid",
+        "sub_type": "HVInfeed"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.942,
+          23.705
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Asansol",
+        "criticality": 0.96,
+        "elevation_m": 118.0,
+        "id": "pwr-kanyapur-220",
+        "is_critical_spof_candidate": true,
+        "name": "Kanyapur 220kV Grid Substation",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 210000,
+        "sector": "PowerGrid",
+        "sub_type": "Substation220kV"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.935,
+          23.666
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 10.0,
+        "city": "Burnpur",
+        "criticality": 0.94,
+        "elevation_m": 98.0,
+        "id": "pwr-iisco-burnpur",
+        "is_critical_spof_candidate": true,
+        "name": "IISCO Burnpur Captive Power Station",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 145000,
+        "sector": "PowerGrid",
+        "sub_type": "PowerPlant"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.074,
+          23.711
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Jamuria",
+        "criticality": 0.87,
+        "elevation_m": 104.0,
+        "id": "pwr-jamuria-132",
+        "is_critical_spof_candidate": false,
+        "name": "Jamuria Industrial 132kV Substation",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 92000,
+        "sector": "PowerGrid",
+        "sub_type": "Substation132kV"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.115,
+          23.628
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Raniganj",
+        "criticality": 0.9,
+        "elevation_m": 92.0,
+        "id": "pwr-raniganj-132",
+        "is_critical_spof_candidate": true,
+        "name": "Raniganj 132kV Grid Substation",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 118000,
+        "sector": "PowerGrid",
+        "sub_type": "Substation132kV"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.194,
+          23.588
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 7.0,
+        "city": "Andal",
+        "criticality": 0.91,
+        "elevation_m": 89.0,
+        "id": "pwr-andal-132",
+        "is_critical_spof_candidate": true,
+        "name": "Andal 132kV Traction & Grid Substation",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 105000,
+        "sector": "PowerGrid",
+        "sub_type": "Substation132kV"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.284,
+          23.524
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 10.0,
+        "city": "Durgapur",
+        "criticality": 0.97,
+        "elevation_m": 74.0,
+        "id": "pwr-dpl-durgapur",
+        "is_critical_spof_candidate": true,
+        "name": "DPL Durgapur Thermal Power Station",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 285000,
+        "sector": "PowerGrid",
+        "sub_type": "PowerPlant"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.272,
+          23.548
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 9.0,
+        "city": "Durgapur",
+        "criticality": 0.95,
+        "elevation_m": 82.0,
+        "id": "pwr-dtps-durgapur",
+        "is_critical_spof_candidate": true,
+        "name": "DTPS / Durgapur Steel 220kV Grid",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 230000,
+        "sector": "PowerGrid",
+        "sub_type": "Substation220kV"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.302,
+          23.479
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Durgapur",
+        "criticality": 0.96,
+        "elevation_m": 67.0,
+        "id": "wtr-durgapur-barrage",
+        "is_critical_spof_candidate": true,
+        "name": "Durgapur Barrage Headworks",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 340000,
+        "sector": "WaterSupply",
+        "sub_type": "RiverBarrage"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.298,
+          23.516
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Durgapur",
+        "criticality": 0.92,
+        "elevation_m": 76.0,
+        "id": "wtr-durgapur-wtp",
+        "is_critical_spof_candidate": true,
+        "name": "Durgapur Municipal Water Treatment Plant",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 290000,
+        "sector": "WaterSupply",
+        "sub_type": "TreatmentPlant"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.935,
+          23.638
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Asansol",
+        "criticality": 0.91,
+        "elevation_m": 86.0,
+        "id": "wtr-asansol-intake",
+        "is_critical_spof_candidate": true,
+        "name": "Asansol Damodar River Intake & Filtration",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 240000,
+        "sector": "WaterSupply",
+        "sub_type": "FiltrationPlant"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.924,
+          23.642
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Burnpur",
+        "criticality": 0.86,
+        "elevation_m": 84.0,
+        "id": "wtr-burnpur-works",
+        "is_critical_spof_candidate": false,
+        "name": "Burnpur IISCO Water Works",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 125000,
+        "sector": "WaterSupply",
+        "sub_type": "PumpingStation"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.086,
+          23.768
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Jamuria",
+        "criticality": 0.83,
+        "elevation_m": 86.0,
+        "id": "wtr-jamuria-ajay",
+        "is_critical_spof_candidate": false,
+        "name": "Jamuria Ajay River Pumping Station",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 88000,
+        "sector": "WaterSupply",
+        "sub_type": "PumpingStation"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.114,
+          23.601
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.5,
+        "city": "Raniganj",
+        "criticality": 0.85,
+        "elevation_m": 81.0,
+        "id": "wtr-raniganj-wtp",
+        "is_critical_spof_candidate": false,
+        "name": "Raniganj Municipal Waterworks",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 112000,
+        "sector": "WaterSupply",
+        "sub_type": "FiltrationPlant"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.188,
+          23.578
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Andal",
+        "criticality": 0.81,
+        "elevation_m": 83.0,
+        "id": "wtr-andal-water",
+        "is_critical_spof_candidate": false,
+        "name": "Andal Railway & Township Water Station",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 76000,
+        "sector": "WaterSupply",
+        "sub_type": "PumpingStation"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.968,
+          23.685
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Asansol",
+        "criticality": 0.92,
+        "elevation_m": 108.0,
+        "id": "tel-asansol-bsnl",
+        "is_critical_spof_candidate": true,
+        "name": "Asansol BSNL Core Fiber Exchange",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 220000,
+        "sector": "Telecom",
+        "sub_type": "FiberExchange"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.941,
+          23.664
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Burnpur",
+        "criticality": 0.84,
+        "elevation_m": 96.0,
+        "id": "tel-burnpur-node",
+        "is_critical_spof_candidate": false,
+        "name": "Burnpur Steel Township Fiber Node",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 110000,
+        "sector": "Telecom",
+        "sub_type": "FiberNode"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.078,
+          23.714
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Jamuria",
+        "criticality": 0.8,
+        "elevation_m": 106.0,
+        "id": "tel-jamuria-relay",
+        "is_critical_spof_candidate": false,
+        "name": "Jamuria Industrial Relay Tower",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 85000,
+        "sector": "Telecom",
+        "sub_type": "CellularRelay"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.122,
+          23.621
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.5,
+        "city": "Raniganj",
+        "criticality": 0.86,
+        "elevation_m": 95.0,
+        "id": "tel-raniganj-hub",
+        "is_critical_spof_candidate": false,
+        "name": "Raniganj Coalfield Telecom Hub",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 115000,
+        "sector": "Telecom",
+        "sub_type": "FiberExchange"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.212,
+          23.599
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 7.0,
+        "city": "Andal",
+        "criticality": 0.85,
+        "elevation_m": 92.0,
+        "id": "tel-andal-gateway",
+        "is_critical_spof_candidate": false,
+        "name": "Andal Aerotropolis Fiber Gateway",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 98000,
+        "sector": "Telecom",
+        "sub_type": "FiberExchange"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.314,
+          23.542
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Durgapur",
+        "criticality": 0.94,
+        "elevation_m": 86.0,
+        "id": "tel-durgapur-core",
+        "is_critical_spof_candidate": true,
+        "name": "Durgapur City Centre Optical Exchange",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 275000,
+        "sector": "Telecom",
+        "sub_type": "FiberExchange"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.306,
+          23.486
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.5,
+        "city": "Durgapur",
+        "criticality": 0.82,
+        "elevation_m": 72.0,
+        "id": "tel-durgapur-mw",
+        "is_critical_spof_candidate": false,
+        "name": "Durgapur Barrage Microwave Relay",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 130000,
+        "sector": "Telecom",
+        "sub_type": "MicrowaveRelay"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.976,
+          23.688
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Asansol",
+        "criticality": 0.98,
+        "elevation_m": 112.0,
+        "id": "hlt-asansol-dh",
+        "is_critical_spof_candidate": true,
+        "name": "Asansol District Hospital",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 185000,
+        "sector": "Healthcare",
+        "sub_type": "DistrictHospital"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.988,
+          23.702
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 7.0,
+        "city": "Asansol",
+        "criticality": 0.91,
+        "elevation_m": 114.0,
+        "id": "hlt-kalla-central",
+        "is_critical_spof_candidate": false,
+        "name": "ESI / Kalla Central Hospital Asansol",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 110000,
+        "sector": "Healthcare",
+        "sub_type": "ReferralHospital"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.944,
+          23.6685
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Burnpur",
+        "criticality": 0.92,
+        "elevation_m": 100.0,
+        "id": "hlt-burnpur-iisco",
+        "is_critical_spof_candidate": false,
+        "name": "SAIL IISCO Hospital Burnpur",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 95000,
+        "sector": "Healthcare",
+        "sub_type": "IndustrialHospital"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.076,
+          23.706
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Jamuria",
+        "criticality": 0.86,
+        "elevation_m": 102.0,
+        "id": "hlt-jamuria-bphc",
+        "is_critical_spof_candidate": false,
+        "name": "Jamuria Block Primary Health Centre",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 68000,
+        "sector": "Healthcare",
+        "sub_type": "PrimaryHealthCentre"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.126,
+          23.623
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Raniganj",
+        "criticality": 0.9,
+        "elevation_m": 94.0,
+        "id": "hlt-raniganj-hosp",
+        "is_critical_spof_candidate": false,
+        "name": "Raniganj Marwari Relief Society Hospital",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 96000,
+        "sector": "Healthcare",
+        "sub_type": "ReferralHospital"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.326,
+          23.537
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 10.0,
+        "city": "Durgapur",
+        "criticality": 0.97,
+        "elevation_m": 88.0,
+        "id": "hlt-durgapur-mission",
+        "is_critical_spof_candidate": true,
+        "name": "The Mission Hospital Durgapur",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 195000,
+        "sector": "Healthcare",
+        "sub_type": "TertiaryHospital"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.341,
+          23.553
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 9.0,
+        "city": "Durgapur",
+        "criticality": 0.95,
+        "elevation_m": 92.0,
+        "id": "hlt-durgapur-iq",
+        "is_critical_spof_candidate": true,
+        "name": "IQ City Medical College Hospital Durgapur",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 175000,
+        "sector": "Healthcare",
+        "sub_type": "TertiaryHospital"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.9772,
+          23.6872
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Asansol",
+        "criticality": 0.97,
+        "elevation_m": 111.0,
+        "id": "o2-asansol-dh",
+        "is_critical_spof_candidate": true,
+        "name": "O2-Tank Asansol District Hospital",
+        "oxygen_autonomy_hours": 10.0,
+        "population_served": 185000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.989,
+          23.7012
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Asansol",
+        "criticality": 0.9,
+        "elevation_m": 113.0,
+        "id": "o2-kalla-central",
+        "is_critical_spof_candidate": false,
+        "name": "O2-Tank Kalla Central Hospital",
+        "oxygen_autonomy_hours": 8.5,
+        "population_served": 110000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.945,
+          23.6678
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Burnpur",
+        "criticality": 0.91,
+        "elevation_m": 99.0,
+        "id": "o2-burnpur-iisco",
+        "is_critical_spof_candidate": false,
+        "name": "O2-Tank SAIL IISCO Hospital Burnpur",
+        "oxygen_autonomy_hours": 9.0,
+        "population_served": 95000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.077,
+          23.7052
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Jamuria",
+        "criticality": 0.85,
+        "elevation_m": 101.0,
+        "id": "o2-jamuria-bphc",
+        "is_critical_spof_candidate": false,
+        "name": "O2-Tank Jamuria Health Centre",
+        "oxygen_autonomy_hours": 6.5,
+        "population_served": 68000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.127,
+          23.6222
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.5,
+        "city": "Raniganj",
+        "criticality": 0.89,
+        "elevation_m": 93.0,
+        "id": "o2-raniganj-hosp",
+        "is_critical_spof_candidate": false,
+        "name": "O2-Tank Raniganj Hospital",
+        "oxygen_autonomy_hours": 7.5,
+        "population_served": 96000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.327,
+          23.5362
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Durgapur",
+        "criticality": 0.96,
+        "elevation_m": 87.0,
+        "id": "o2-durgapur-mission",
+        "is_critical_spof_candidate": true,
+        "name": "O2-Tank The Mission Hospital Durgapur",
+        "oxygen_autonomy_hours": 12.0,
+        "population_served": 195000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.342,
+          23.5522
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 7.5,
+        "city": "Durgapur",
+        "criticality": 0.94,
+        "elevation_m": 91.0,
+        "id": "o2-durgapur-iq",
+        "is_critical_spof_candidate": true,
+        "name": "O2-Tank IQ City Hospital Durgapur",
+        "oxygen_autonomy_hours": 11.0,
+        "population_served": 175000,
+        "sector": "HospitalOxygenTank",
+        "sub_type": "CryoOxygenTank"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.964,
+          23.691
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 12.0,
+        "city": "Asansol",
+        "criticality": 0.96,
+        "elevation_m": 110.0,
+        "id": "eoc-asansol-district",
+        "is_critical_spof_candidate": true,
+        "name": "Paschim Bardhaman District Disaster EOC (Asansol)",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 320000,
+        "sector": "EmergencyComms",
+        "sub_type": "DistrictEOC"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.938,
+          23.665
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 10.0,
+        "city": "Burnpur",
+        "criticality": 0.88,
+        "elevation_m": 98.0,
+        "id": "eoc-burnpur-plant",
+        "is_critical_spof_candidate": false,
+        "name": "Burnpur Plant Emergency Control Room",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 120000,
+        "sector": "EmergencyComms",
+        "sub_type": "IndustrialEOC"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.072,
+          23.708
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Jamuria",
+        "criticality": 0.83,
+        "elevation_m": 103.0,
+        "id": "eoc-jamuria-post",
+        "is_critical_spof_candidate": false,
+        "name": "Jamuria Industrial Response Post",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 82000,
+        "sector": "EmergencyComms",
+        "sub_type": "DispatchPost"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.118,
+          23.626
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 12.0,
+        "city": "Raniganj",
+        "criticality": 0.92,
+        "elevation_m": 93.0,
+        "id": "eoc-raniganj-mines",
+        "is_critical_spof_candidate": true,
+        "name": "Raniganj Coalfield Rescue Station",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 140000,
+        "sector": "EmergencyComms",
+        "sub_type": "MinesRescue"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.199,
+          23.584
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 9.0,
+        "city": "Andal",
+        "criticality": 0.87,
+        "elevation_m": 90.0,
+        "id": "eoc-andal-logistics",
+        "is_critical_spof_candidate": false,
+        "name": "Andal Disaster Logistics Command",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 115000,
+        "sector": "EmergencyComms",
+        "sub_type": "LogisticsEOC"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.308,
+          23.534
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 12.0,
+        "city": "Durgapur",
+        "criticality": 0.95,
+        "elevation_m": 85.0,
+        "id": "eoc-durgapur-subdiv",
+        "is_critical_spof_candidate": true,
+        "name": "Durgapur Sub-Divisional EOC",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 295000,
+        "sector": "EmergencyComms",
+        "sub_type": "SubDivEOC"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.956,
+          23.704
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Asansol",
+        "criticality": 0.92,
+        "elevation_m": 112.0,
+        "id": "trn-nh19-kanyapur",
+        "is_critical_spof_candidate": true,
+        "name": "NH-19 Kanyapur–Asansol Bypass",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 190000,
+        "sector": "TransportCorridor",
+        "sub_type": "HighwayCorridor"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.906,
+          23.631
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Burnpur",
+        "criticality": 0.93,
+        "elevation_m": 84.0,
+        "id": "trn-dishergarh-bridge",
+        "is_critical_spof_candidate": true,
+        "name": "Dishergarh Damodar River Bridge",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 140000,
+        "sector": "TransportCorridor",
+        "sub_type": "RiverBridge"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.956,
+          23.672
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Burnpur",
+        "criticality": 0.88,
+        "elevation_m": 100.0,
+        "id": "trn-burnpur-arterial",
+        "is_critical_spof_candidate": false,
+        "name": "Burnpur–Asansol Kalipahari Arterial",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 130000,
+        "sector": "TransportCorridor",
+        "sub_type": "AmbulanceCorridor"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.092,
+          23.774
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Jamuria",
+        "criticality": 0.89,
+        "elevation_m": 83.0,
+        "id": "trn-ajay-bridge",
+        "is_critical_spof_candidate": false,
+        "name": "Ajay River Crossing (Jamuria–Birbhum Link)",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 95000,
+        "sector": "TransportCorridor",
+        "sub_type": "RiverBridge"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.112,
+          23.593
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Raniganj",
+        "criticality": 0.94,
+        "elevation_m": 78.0,
+        "id": "trn-raniganj-bridge",
+        "is_critical_spof_candidate": true,
+        "name": "NH-19 Raniganj–Mejia Damodar Bridge",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 165000,
+        "sector": "TransportCorridor",
+        "sub_type": "RiverBridge"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.148,
+          23.619
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Raniganj",
+        "criticality": 0.91,
+        "elevation_m": 90.0,
+        "id": "trn-nh19-raniganj-andal",
+        "is_critical_spof_candidate": false,
+        "name": "NH-19 Raniganj–Andal Logistics Corridor",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 155000,
+        "sector": "TransportCorridor",
+        "sub_type": "HighwayCorridor"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.195,
+          23.606
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Andal",
+        "criticality": 0.84,
+        "elevation_m": 85.0,
+        "id": "trn-andal-kajora",
+        "is_critical_spof_candidate": false,
+        "name": "Andal–Kajora Ambulance Connector",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 88000,
+        "sector": "TransportCorridor",
+        "sub_type": "AmbulanceCorridor"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.3045,
+          23.4805
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Durgapur",
+        "criticality": 0.95,
+        "elevation_m": 69.0,
+        "id": "trn-durgapur-barrage-br",
+        "is_critical_spof_candidate": true,
+        "name": "Durgapur Barrage Bridge (Bankura Link)",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 210000,
+        "sector": "TransportCorridor",
+        "sub_type": "RiverBridge"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.319,
+          23.53
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 0.0,
+        "city": "Durgapur",
+        "criticality": 0.93,
+        "elevation_m": 84.0,
+        "id": "trn-nh19-durgapur-flyover",
+        "is_critical_spof_candidate": true,
+        "name": "NH-19 Muchipara–City Centre Flyover",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 230000,
+        "sector": "TransportCorridor",
+        "sub_type": "HighwayCorridor"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.9745,
+          23.6915
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Asansol",
+        "criticality": 0.96,
+        "elevation_m": 108.0,
+        "id": "rly-asansol-jn",
+        "is_critical_spof_candidate": true,
+        "name": "Asansol Railway Junction",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 280000,
+        "sector": "RailwayAndMine",
+        "sub_type": "RailwayJunction"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.933,
+          23.6635
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.0,
+        "city": "Burnpur",
+        "criticality": 0.86,
+        "elevation_m": 96.0,
+        "id": "rly-burnpur-yard",
+        "is_critical_spof_candidate": false,
+        "name": "Burnpur Railway Station Yard",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 115000,
+        "sector": "RailwayAndMine",
+        "sub_type": "RailwayJunction"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.123,
+          23.629
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 5.5,
+        "city": "Raniganj",
+        "criticality": 0.91,
+        "elevation_m": 93.0,
+        "id": "rly-raniganj-jn",
+        "is_critical_spof_candidate": true,
+        "name": "Raniganj Railway Junction",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 145000,
+        "sector": "RailwayAndMine",
+        "sub_type": "RailwayJunction"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.196,
+          23.585
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.5,
+        "city": "Andal",
+        "criticality": 0.95,
+        "elevation_m": 88.0,
+        "id": "rly-andal-jn",
+        "is_critical_spof_candidate": true,
+        "name": "Andal Railway Junction",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 220000,
+        "sector": "RailwayAndMine",
+        "sub_type": "RailwayJunction"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.312,
+          23.504
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 6.0,
+        "city": "Durgapur",
+        "criticality": 0.94,
+        "elevation_m": 79.0,
+        "id": "rly-durgapur-stn",
+        "is_critical_spof_candidate": true,
+        "name": "Durgapur Railway Station",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 240000,
+        "sector": "RailwayAndMine",
+        "sub_type": "RailwayJunction"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          86.908,
+          23.644
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 10.0,
+        "city": "Burnpur",
+        "criticality": 0.93,
+        "elevation_m": 88.0,
+        "id": "mine-chinakuri",
+        "is_critical_spof_candidate": true,
+        "name": "Chinakuri Deep ECL Coal Mine",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 42000,
+        "sector": "RailwayAndMine",
+        "sub_type": "DeepCoalMine"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.048,
+          23.694
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 9.0,
+        "city": "Jamuria",
+        "criticality": 0.92,
+        "elevation_m": 91.0,
+        "id": "mine-sripur-kunustoria",
+        "is_critical_spof_candidate": true,
+        "name": "Sripur–Kunustoria Deep ECL Coal Mine",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 46000,
+        "sector": "RailwayAndMine",
+        "sub_type": "DeepCoalMine"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.095,
+          23.635
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.5,
+        "city": "Raniganj",
+        "criticality": 0.9,
+        "elevation_m": 87.0,
+        "id": "mine-nimcha-raniganj",
+        "is_critical_spof_candidate": false,
+        "name": "Nimcha–Raniganj Deep ECL Coal Mine",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 39000,
+        "sector": "RailwayAndMine",
+        "sub_type": "DeepCoalMine"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          87.184,
+          23.614
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "backup_power_hours": 8.0,
+        "city": "Andal",
+        "criticality": 0.91,
+        "elevation_m": 84.0,
+        "id": "mine-kajora",
+        "is_critical_spof_candidate": true,
+        "name": "Kajora Deep ECL Coal Mine",
+        "oxygen_autonomy_hours": 0.0,
+        "population_served": 44000,
+        "sector": "RailwayAndMine",
+        "sub_type": "DeepCoalMine"
+      },
+      "type": "Feature"
+    }
+  ],
+  "name": "GeoResQ 8-Sector Infrastructure Nodes (Synthetic)",
+  "type": "FeatureCollection"
+}
