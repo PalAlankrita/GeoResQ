@@ -29,33 +29,7 @@ Live utility, hospital, and industrial SCADA feeds require institutional and gov
 
 ## System Architecture
 
-GeoResQ runs **100% client-side inside the user's browser** — zero cloud hosting, zero backend server, and zero per-tick JSON serialization overhead thanks to **Shared Linear Memory (`Module.HEAPF64` / `Uint32Array`)**.
-
-```mermaid
-flowchart TB
-    subgraph Browser["USER BROWSER (CLIENT-SIDE — ZERO BACKEND)"]
-        direction TB
-        subgraph Top["Frontend & Static Data Layer"]
-            UI["Frontend Command Dashboard (JavaScript ES6 + MapLibre GL JS)"]
-            DATA["Static Geospatial Data (Paschim Bardhaman GeoJSON)"]
-        end
-
-        MEM["Shared Linear Memory View (HEAPF64 / Uint32Array) — Zero Per-Tick JSON Overhead"]
-
-        subgraph WASM["C++20 Compute & AI-Security Engine (.wasm)"]
-            direction LR
-            TG["Telemetry Guard (6-Stage Anomaly Detection + Bypass Toggle)"]
-            RT["Spatial R-Tree (MBR Pruning, Radius & k-NN Lookup)"]
-            CG["Graph Cascade Risk Engine (8-Sector Rules, 0-24h Timeline, Defense Optimizer)"]
-            TG --> RT --> CG
-        end
-
-        DATA -->|"Initial Static Load"| UI
-        UI -->|"Datasets & Telemetry Feed"| TG
-        UI <-->|"Direct Memory Reads & Controls"| MEM
-        MEM <-->|"Live Node & Edge State Arrays"| CG
-    end
-```
+![GeoResQ System Architecture](assets/system-architecture.svg)
 
 ---
 

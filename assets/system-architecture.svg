@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" role="img" aria-label="GeoResQ System Architecture Diagram">
+  <defs>
+    <linearGradient id="bgArch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="100%" stop-color="#0A1220"/>
+    </linearGradient>
+
+    <linearGradient id="blueCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <linearGradient id="purpleCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+
+    <linearGradient id="greenCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <marker id="whiteArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 Z" fill="#FFFFFF"/>
+    </marker>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Crisp Dark Canvas -->
+  <rect x="0" y="0" width="1120" height="800" rx="12" fill="url(#bgArch)"/>
+  <rect x="1" y="1" width="1118" height="798" rx="11" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- White Orthogonal Connector Lines & Arrows -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Data Input -> Data Integration -->
+    <line x1="560" y1="116" x2="560" y2="148" marker-end="url(#whiteArrow)"/>
+    <!-- Data Integration -> Computation Engine -->
+    <line x1="560" y1="226" x2="560" y2="258" marker-end="url(#whiteArrow)"/>
+
+    <!-- Computation Engine -> 4 Sub-Engines -->
+    <line x1="560" y1="348" x2="560" y2="378"/>
+    <line x1="158" y1="378" x2="962" y2="378"/>
+    <line x1="158" y1="378" x2="158" y2="404" marker-end="url(#whiteArrow)"/>
+    <line x1="426" y1="378" x2="426" y2="404" marker-end="url(#whiteArrow)"/>
+    <line x1="694" y1="378" x2="694" y2="404" marker-end="url(#whiteArrow)"/>
+    <line x1="962" y1="378" x2="962" y2="404" marker-end="url(#whiteArrow)"/>
+
+    <!-- 4 Sub-Engines -> Visualization Layer -->
+    <line x1="158" y1="506" x2="158" y2="536"/>
+    <line x1="426" y1="506" x2="426" y2="536"/>
+    <line x1="694" y1="506" x2="694" y2="536"/>
+    <line x1="962" y1="506" x2="962" y2="536"/>
+    <line x1="158" y1="536" x2="962" y2="536"/>
+    <line x1="560" y1="536" x2="560" y2="562" marker-end="url(#whiteArrow)"/>
+
+    <!-- Visualization Layer -> Output Layer -->
+    <line x1="560" y1="638" x2="560" y2="664" marker-end="url(#whiteArrow)"/>
+  </g>
+
+  <!-- 1. DATA INPUT LAYER -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="28" width="360" height="88" rx="14" fill="url(#blueCard)" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="560" y="55" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.6" fill="#FFFFFF">DATA INPUT LAYER</text>
+    <text x="560" y="79" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#EFF6FF">Geospatial · Infrastructure ·</text>
+    <text x="560" y="99" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#EFF6FF">Environmental · Sensor Data</text>
+  </g>
+
+  <!-- 2. DATA INTEGRATION LAYER -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="152" width="360" height="74" rx="14" fill="url(#blueCard)" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="560" y="182" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.6" fill="#FFFFFF">DATA INTEGRATION LAYER</text>
+    <text x="560" y="206" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#EFF6FF">Vanilla JavaScript</text>
+  </g>
+
+  <!-- 3. COMPUTATION ENGINE -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="262" width="360" height="86" rx="14" fill="url(#purpleCard)" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="560" y="289" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.6" fill="#FFFFFF">COMPUTATION ENGINE</text>
+    <text x="560" y="313" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">C++20 + WebAssembly +</text>
+    <text x="560" y="333" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">Emscripten</text>
+  </g>
+
+  <!-- 4A. SPATIAL ENGINE -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="408" width="236" height="98" rx="14" fill="url(#purpleCard)" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="158" y="446" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.5" fill="#FFFFFF">SPATIAL ENGINE</text>
+    <text x="158" y="472" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">2D R-Tree</text>
+  </g>
+
+  <!-- 4B. CASCADE ENGINE -->
+  <g filter="url(#cardShadow)">
+    <rect x="308" y="408" width="236" height="98" rx="14" fill="url(#purpleCard)" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="426" y="446" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.5" fill="#FFFFFF">CASCADE ENGINE</text>
+    <text x="426" y="472" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">0–24 Hour Simulation</text>
+  </g>
+
+  <!-- 4C. CYBERSECURITY ENGINE -->
+  <g filter="url(#cardShadow)">
+    <rect x="576" y="408" width="236" height="98" rx="14" fill="url(#purpleCard)" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="694" y="438" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.5" fill="#FFFFFF">CYBERSECURITY ENGINE</text>
+    <text x="694" y="463" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">Six-Stage Anomaly</text>
+    <text x="694" y="483" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">Guardrails</text>
+  </g>
+
+  <!-- 4D. OPTIMIZATION ENGINE -->
+  <g filter="url(#cardShadow)">
+    <rect x="844" y="408" width="236" height="98" rx="14" fill="url(#purpleCard)" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="962" y="438" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.5" fill="#FFFFFF">OPTIMIZATION ENGINE</text>
+    <text x="962" y="463" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">Emergency Budget</text>
+    <text x="962" y="483" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F5F3FF">Knapsack</text>
+  </g>
+
+  <!-- 5. VISUALIZATION LAYER -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="566" width="360" height="72" rx="14" fill="url(#greenCard)" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="560" y="596" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.6" fill="#FFFFFF">VISUALIZATION LAYER</text>
+    <text x="560" y="620" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ECFDF5">MapLibre GL JS + JavaScript</text>
+  </g>
+
+  <!-- 6. OUTPUT LAYER -->
+  <g filter="url(#cardShadow)">
+    <rect x="380" y="668" width="360" height="104" rx="14" fill="url(#greenCard)" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="560" y="695" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.6" fill="#FFFFFF">OUTPUT LAYER</text>
+    <text x="560" y="718" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ECFDF5">Risk Analysis · Incident Reports</text>
+    <text x="560" y="738" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ECFDF5">Performance Benchmarks ·</text>
+    <text x="560" y="758" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#ECFDF5">Recommendations</text>
+  </g>
+</svg>
