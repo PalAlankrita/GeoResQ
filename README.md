@@ -1,33 +1,14 @@
 ![GeoResQ — See the Risks, Secure the Future](assets/georesq-banner.svg)
 
-- **Geo** – Geospatial intelligence and geographical risk monitoring.
-- **Res** – Resilience and response.
-- **Q** – Quick intelligence, emergency response and technology.
+![GeoResQ — Geo, Res, Q](assets/geo-res-q.svg)
 
-> **Status:** `SYNTHETIC CORRIDOR DATA · PRODUCTION ENGINE`  
-> Modeled on the **Asansol–Burnpur–Jamuria–Raniganj–Andal–Durgapur** industrial corridor in **Paschim Bardhaman, West Bengal** (`~23.50°N–23.80°N, 86.90°E–87.35°E`).
+# Overview
 
-## Overview
-
-### GeoResQ 🌍
-
-**AI-Powered Geospatial & Cyber-Physical Resilience Platform**
-
-**GeoResQ** is an intelligent disaster monitoring and infrastructure resilience platform designed to analyze multi-hazard scenarios and interconnected infrastructure risks across the **Asansol–Durgapur industrial corridor, West Bengal**.
-
-The platform combines geospatial intelligence, disaster simulation, cyber-physical threat detection and emergency resource optimization to visualize potential cascading failures and support informed risk assessment.
-
-*Mapping Risks. Modeling Resilience.*
-
-### Prototype Data vs. Production Architecture
-
-Live utility, hospital, and industrial SCADA feeds require institutional and government clearances. Therefore:
-- **What is synthetic:** Corridor layouts, node coordinates, dependency arcs, and telemetry streams are clearly labeled **synthetic datasets** modeled on real Paschim Bardhaman geography and infrastructure corridors.
-- **What is production-architected:** The **C++20 Spatial R-Tree**, **8-sector cascading physics solver**, **6-stage Telemetry Guard**, **`₹5 Crore` defense optimizer**, **Permanent Engineering & Cyber-Security Blueprint engine**, and **pluggable Data Adapter boundary (`web/js/data_adapter.js`)** are engineered so authorized live SCADA/MQTT feeds can replace the synthetic adapter later without rewriting the core C++20 engine.
+![GeoResQ Overview](assets/overview-section.svg)
 
 ---
 
-## System Architecture
+# System Architecture
 
 ![GeoResQ System Architecture](assets/system-architecture.svg)
 
@@ -91,7 +72,7 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 
 ---
 
-## Tech Stack
+# Tech Stack
 
 ![GeoResQ Tech Stack](assets/tech-stack-table.svg)
 

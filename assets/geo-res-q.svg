@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 208" width="1200" height="208" role="img" aria-label="GeoResQ — Geo, Res, Q Breakdown">
+  <rect x="1" y="1" width="1198" height="206" rx="10" fill="#0B111B" stroke="#1E293B" stroke-width="2"/>
+
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30">
+    <!-- Geo -->
+    <circle cx="42" cy="48" r="6" fill="#38BDF8"/>
+    <text x="66" y="58">
+      <tspan font-weight="800" fill="#7DD3FC">Geo</tspan><tspan font-weight="500" fill="#F1F5F9"> – Geospatial intelligence and geographical risk monitoring.</tspan>
+    </text>
+
+    <!-- Res -->
+    <circle cx="42" cy="104" r="6" fill="#38BDF8"/>
+    <text x="66" y="114">
+      <tspan font-weight="800" fill="#7DD3FC">Res</tspan><tspan font-weight="500" fill="#F1F5F9"> – Resilience and response.</tspan>
+    </text>
+
+    <!-- Q -->
+    <circle cx="42" cy="160" r="6" fill="#38BDF8"/>
+    <text x="66" y="170">
+      <tspan font-weight="800" fill="#7DD3FC">Q</tspan><tspan font-weight="500" fill="#F1F5F9"> – Quick intelligence, emergency response and technology.</tspan>
+    </text>
+  </g>
+</svg>
