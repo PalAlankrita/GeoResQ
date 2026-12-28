@@ -30,7 +30,7 @@ Live utility, hospital, and industrial SCADA feeds require institutional and gov
 
 ---
 
-## Target Corridor & 8 Critical Infrastructure Sectors
+# Target Corridor & 8 Critical Infrastructure Sectors
 
 All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, `Raniganj`, `Andal`, `Durgapur`) so operators can assess **corridor-wide resilience** or isolate risk **city-by-city**.
 
@@ -56,7 +56,7 @@ All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, 
 
 ---
 
-## Key Capabilities
+# Key Capabilities
 
 ### 1. 6-Stage C++20 Telemetry Guard + Guardrail Bypass Mode
 Every incoming telemetry packet passes through six deterministic C++20 checks before it is allowed to mutate the infrastructure graph:
@@ -90,20 +90,11 @@ Every incoming telemetry packet passes through six deterministic C++20 checks be
 
 # Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| Core engine | C++20 |
-| Browser execution | WebAssembly |
-| Compilation | Emscripten |
-| Frontend | Vanilla JavaScript |
-| Geospatial visualization | MapLibre GL JS |
-| Spatial data | GeoJSON |
-| Spatial indexing | Custom 2D R-Tree |
-| Reporting | PDF / JSON export |
+![GeoResQ Tech Stack](assets/tech-stack-table.svg)
 
 ---
 
-## Repository Branch Plan (8 Branches Total)
+# Repository Branch Plan (8 Branches Total)
 
 GeoResQ is developed cleanly across **7 feature branches** merged into `main`:
 
@@ -118,7 +109,7 @@ GeoResQ is developed cleanly across **7 feature branches** merged into `main`:
 
 ---
 
-## Quick Start & Build Workflow *(Populated Across Parts 1–7)*
+# Quick Start & Build Workflow *(Populated Across Parts 1–7)*
 
 - **Zero-Server Portable Run (End Users):** Double-click `dist/GeoResQ_Portable.html` directly in Chrome or Microsoft Edge (`file://`, no server required).
 - **Native C++20 Tests & GeoJSON Verification:**
@@ -134,7 +125,7 @@ GeoResQ is developed cleanly across **7 feature branches** merged into `main`:
 
 ---
 
-## C++20 WebAssembly vs. Pure JavaScript Benchmark
+# C++20 WebAssembly vs. Pure JavaScript Benchmark
 
 > *Benchmarks will be measured and recorded here after Part 5 (`feat/wasm-bridge`) and Part 6 (`feat/maplibre-dashboard`) complete.*
 
