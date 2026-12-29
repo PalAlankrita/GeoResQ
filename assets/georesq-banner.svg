@@ -23,15 +23,15 @@
     </linearGradient>
 
     <linearGradient id="resqGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#60A5FA"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#22D3EE"/>
+      <stop offset="0%" stop-color="#FF6B1A"/>
+      <stop offset="50%" stop-color="#FF4F00"/>
+      <stop offset="100%" stop-color="#E84500"/>
     </linearGradient>
 
     <linearGradient id="secureGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7DD3FC"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#22D3EE"/>
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="50%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#16A34A"/>
     </linearGradient>
 
     <pattern id="gridPattern" width="48" height="48" patternUnits="userSpaceOnUse">
