@@ -69,9 +69,9 @@ void test_load_corridor_and_baseline() {
         &err
     );
     assert(loaded && err.empty());
-    assert(graph.nodes().size() == 60);
-    assert(graph.edges().size() == 114);
-    assert(graph.flood_zones().size() == 4);
+    assert(graph.nodes().size() == 57);
+    assert(graph.edges().size() == 110);
+    assert(graph.flood_zones().size() == 5);
 
     georesq::CascadeEngine engine(graph);
     const georesq::ScenarioConfig nominal{0.0, 0.0, {23.63, 87.05}, 12.0, georesq::CityId::Unknown};
@@ -80,12 +80,12 @@ void test_load_corridor_and_baseline() {
     assert(sim.corridor_resilience_index > 99.0);
     assert(sim.failed_count == 0);
     assert(sim.degraded_count == 0);
-    assert(sim.operational_count == 60);
-    assert(sim.city_summaries.size() == 6);
+    assert(sim.operational_count == 57);
+    assert(sim.city_summaries.size() == 7);
     assert(!sim.top_spofs.empty());
 
     // Verify Shared Linear Memory buffer alignment and exact values
-    assert(engine.node_count() == 60);
+    assert(engine.node_count() == 57);
     assert(engine.state_slot_stride_doubles() == 8);
     const auto* buf = reinterpret_cast<const double*>(engine.state_buffer_addr());
     assert(buf != nullptr);
@@ -135,21 +135,22 @@ void test_deep_coal_mine_flood_acceleration() {
     ));
     georesq::CascadeEngine engine(graph);
 
-    // Sever dewatering power at Chinakuri mine under 2.4m live flood:
-    // eff_backup = 10.0 / (1 + 2.5 * 2.4) = 10.0 / 7.0 ~= 1.43h
-    auto idx_pwr = graph.find_node_index("pwr-iisco-burnpur");
-    auto idx_pwr2 = graph.find_node_index("pwr-kanyapur-220");
-    auto idx_mine = graph.find_node_index("mine-chinakuri");
-    assert(idx_pwr && idx_pwr2 && idx_mine);
+    // Sever dewatering power at Asansol deep mine under 0.80m live flood:
+    // eff_backup = 9.5 / (1 + 2.5 * 0.80) = 9.5 / 3.0 ~= 3.17h
+    auto idx_pwr = graph.find_node_index("pwr-kanyapur-220");
+    auto idx_pwr2 = graph.find_node_index("pwr-iisco-burnpur");
+    auto idx_mine = graph.find_node_index("mine-asansol");
+    auto idx_jharia = graph.find_node_index("mine-jharia");
+    assert(idx_pwr && idx_pwr2 && idx_mine && idx_jharia);
 
     graph.nodes_mut()[*idx_pwr].cyber_compromised = true;
     graph.nodes_mut()[*idx_pwr2].cyber_compromised = true;
     graph.nodes_mut()[*idx_mine].live_flood_override_m = 0.80;
 
-    // At t = 4.0h (> 10/(1 + 2.5*0.8) = 3.33h), flooded mine fails despite 10h dry backup
+    // At t = 4.0h (> 9.5/(1 + 2.5*0.8) = 3.17h), flooded mine fails despite 9.5h dry backup
     const georesq::ScenarioConfig sc{0.0, 0.0, {23.63, 87.05}, 4.0, georesq::CityId::Unknown};
     const auto sim = engine.run_simulation(sc, {}, false);
-    const auto& mine = find_outcome(sim, "mine-chinakuri");
+    const auto& mine = find_outcome(sim, "mine-asansol");
     assert(mine.time_to_failure_h < 3.5);
     assert(mine.status == georesq::NodeStatus::Failed);
 }
@@ -163,26 +164,26 @@ void test_railway_cyber_halt_and_city_filter() {
     ));
     georesq::CascadeEngine engine(graph);
 
-    auto idx_rly = graph.find_node_index("rly-andal-jn");
+    auto idx_rly = graph.find_node_index("rly-durgapur-stn");
     assert(idx_rly);
     graph.nodes_mut()[*idx_rly].cyber_compromised = true;
 
     const georesq::ScenarioConfig all_cities{0.0, 0.0, {23.63, 87.05}, 6.0, georesq::CityId::Unknown};
     const auto sim_all = engine.run_simulation(all_cities, {}, false);
-    const auto& rly = find_outcome(sim_all, "rly-andal-jn");
+    const auto& rly = find_outcome(sim_all, "rly-durgapur-stn");
     assert(rly.status == georesq::NodeStatus::Failed);
     assert(rly.capacity < 0.10);
 
-    // City filter isolates Andal metrics vs unaffected Durgapur metrics
+    // City filter isolates Durgapur metrics vs unaffected Andal metrics
+    const georesq::ScenarioConfig dgp_only{0.0, 0.0, {23.63, 87.05}, 6.0, georesq::CityId::Durgapur};
+    const auto sim_dgp = engine.run_simulation(dgp_only, {}, false);
+    assert(sim_dgp.failed_count >= 1);
+    assert(sim_dgp.corridor_resilience_index < 95.0);
+
     const georesq::ScenarioConfig andal_only{0.0, 0.0, {23.63, 87.05}, 6.0, georesq::CityId::Andal};
     const auto sim_andal = engine.run_simulation(andal_only, {}, false);
-    assert(sim_andal.failed_count >= 1);
-    assert(sim_andal.corridor_resilience_index < 95.0);
-
-    const georesq::ScenarioConfig durgapur_only{0.0, 0.0, {23.63, 87.05}, 6.0, georesq::CityId::Durgapur};
-    const auto sim_dgp = engine.run_simulation(durgapur_only, {}, false);
-    assert(sim_dgp.failed_count == 0);
-    assert(sim_dgp.corridor_resilience_index > 99.0);
+    assert(sim_andal.failed_count == 0);
+    assert(sim_andal.corridor_resilience_index > 99.0);
 }
 
 void test_defense_optimizer_and_blueprints() {
@@ -194,7 +195,7 @@ void test_defense_optimizer_and_blueprints() {
     ));
     georesq::CascadeEngine engine(graph);
 
-    auto idx_rly = graph.find_node_index("rly-andal-jn");
+    auto idx_rly = graph.find_node_index("rly-durgapur-stn");
     assert(idx_rly);
     graph.nodes_mut()[*idx_rly].cyber_compromised = true;
 
@@ -288,7 +289,7 @@ void test_telemetry_guard_feed_and_bypass_recovery() {
     assert(bypass_insp.size() == 30 && bypass_insp[16].bypassed && bypass_insp[21].bypassed);
     const auto panic_sim = engine.run_simulation(baseline_sc, {}, false);
     const auto& panic_hosp = find_outcome(panic_sim, "hlt-asansol-dh");
-    const auto& panic_rly = find_outcome(panic_sim, "rly-andal-jn");
+    const auto& panic_rly = find_outcome(panic_sim, "rly-asansol-jn");
     assert(panic_hosp.status != georesq::NodeStatus::Operational);
     assert(panic_rly.status == georesq::NodeStatus::Failed);
     assert(panic_sim.corridor_resilience_index < clean_base.corridor_resilience_index - 10.0);
@@ -297,7 +298,7 @@ void test_telemetry_guard_feed_and_bypass_recovery() {
     guard.set_guardrail_enabled(true);
     const auto recovered_sim = engine.run_simulation(baseline_sc, {}, false);
     const auto& rec_hosp = find_outcome(recovered_sim, "hlt-asansol-dh");
-    const auto& rec_rly = find_outcome(recovered_sim, "rly-andal-jn");
+    const auto& rec_rly = find_outcome(recovered_sim, "rly-asansol-jn");
     assert(rec_hosp.status == georesq::NodeStatus::Operational);
     assert(rec_rly.status != georesq::NodeStatus::Failed && rec_rly.capacity > 0.70);
     assert(recovered_sim.corridor_resilience_index > panic_sim.corridor_resilience_index + 10.0);

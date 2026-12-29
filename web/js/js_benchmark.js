@@ -1,5 +1,5 @@
 /**
- * Pure-JavaScript parity solver implementing the exact same 8-sector cascade physics
+ * Pure-JavaScript parity solver implementing the exact same 9-sector cascade physics
  * and all-SPOF ranking as C++20 CascadeEngine for apples-to-apples WASM vs. JS benchmarks.
  */
 
@@ -11,7 +11,8 @@ const SECTOR_PHYSICS = {
     HospitalOxygenTank: { floodTol: 1.35, seismicTol: 0.25, critWeight: 1.45, slope: 0.48 },
     EmergencyComms:     { floodTol: 1.65, seismicTol: 0.32, critWeight: 1.30, slope: 0.40 },
     TransportCorridor:  { floodTol: 0.95, seismicTol: 0.22, critWeight: 1.25, slope: 1.35 },
-    RailwayAndMine:     { floodTol: 0.90, seismicTol: 0.24, critWeight: 1.30, slope: 0.60 }
+    Railway:            { floodTol: 0.95, seismicTol: 0.24, critWeight: 1.32, slope: 0.58 },
+    CoalMine:           { floodTol: 0.85, seismicTol: 0.24, critWeight: 1.30, slope: 0.65 }
 };
 
 const EARTH_RADIUS_M = 6371000.0;
@@ -155,13 +156,13 @@ function evaluateOnce(nodes, incomingAdj, zones, scenario, forcedFailIdx = -1) {
                     if (oxLeft <= 0.0) cap = Math.min(cap, 0.05);
                     else cap = Math.min(cap, Math.min(0.88, Math.max(0.35, 0.42 + 0.48 * (oxLeft / Math.max(1.0, node.o2)))));
                 }
-            } else if (node.subType === "DeepCoalMine") {
+            } else if (node.sector === "CoalMine" || node.subType === "DeepCoalMine") {
                 const effBk = floodDepths[i] > 0.35 ? (node.backup / (1.0 + 2.5 * floodDepths[i])) : node.backup;
                 if (dewaterSup < 0.45) {
                     if (horizon >= effBk) cap = Math.min(cap, 0.08);
                     else cap = Math.min(cap, Math.min(0.84, Math.max(0.32, 0.42 + 0.42 * (1.0 - horizon / Math.max(0.5, effBk)))));
                 }
-            } else if (node.subType === "RailwayJunction") {
+            } else if (node.sector === "Railway" || node.subType === "RailwayJunction") {
                 if (powerSup < 0.45 || ctrlSup < 0.45) cap = Math.min(cap, 0.05);
                 else cap = Math.min(cap, Math.min(powerSup, ctrlSup));
             } else if (node.sector === "Healthcare") {

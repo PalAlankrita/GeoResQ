@@ -92,7 +92,7 @@ struct BoundingBox {
 struct CorridorBounds {
     static constexpr double kMinLat = 23.44;
     static constexpr double kMaxLat = 23.86;
-    static constexpr double kMinLon = 86.82;
+    static constexpr double kMinLon = 86.66;
     static constexpr double kMaxLon = 87.42;
 
     static constexpr bool contains(GeoPoint p) noexcept {
@@ -108,8 +108,11 @@ enum class CityId : std::uint8_t {
     Raniganj = 3,
     Andal = 4,
     Durgapur = 5,
-    Unknown = 6
+    Jharia = 6,
+    Unknown = 7
 };
+
+constexpr std::size_t kCityCount = 7;
 
 [[nodiscard]] constexpr std::string_view city_to_string(CityId c) noexcept {
     switch (c) {
@@ -119,6 +122,7 @@ enum class CityId : std::uint8_t {
         case CityId::Raniganj: return "Raniganj";
         case CityId::Andal: return "Andal";
         case CityId::Durgapur: return "Durgapur";
+        case CityId::Jharia: return "Jharia";
         default: return "Unknown";
     }
 }
@@ -130,11 +134,12 @@ enum class CityId : std::uint8_t {
     if (s == "Raniganj") return CityId::Raniganj;
     if (s == "Andal") return CityId::Andal;
     if (s == "Durgapur") return CityId::Durgapur;
+    if (s == "Jharia") return CityId::Jharia;
     return CityId::Unknown;
 }
 
 /**
- * Eight critical infrastructure sectors across the corridor.
+ * Nine critical infrastructure sectors across the corridor.
  */
 enum class Sector : std::uint8_t {
     PowerGrid = 0,
@@ -144,10 +149,11 @@ enum class Sector : std::uint8_t {
     HospitalOxygenTank = 4,
     EmergencyComms = 5,
     TransportCorridor = 6,
-    RailwayAndMine = 7
+    Railway = 7,
+    CoalMine = 8
 };
 
-constexpr std::size_t kSectorCount = 8;
+constexpr std::size_t kSectorCount = 9;
 
 [[nodiscard]] constexpr std::string_view sector_to_string(Sector s) noexcept {
     switch (s) {
@@ -158,7 +164,8 @@ constexpr std::size_t kSectorCount = 8;
         case Sector::HospitalOxygenTank: return "HospitalOxygenTank";
         case Sector::EmergencyComms: return "EmergencyComms";
         case Sector::TransportCorridor: return "TransportCorridor";
-        case Sector::RailwayAndMine: return "RailwayAndMine";
+        case Sector::Railway: return "Railway";
+        case Sector::CoalMine: return "CoalMine";
     }
     return "PowerGrid";
 }
@@ -171,7 +178,8 @@ constexpr std::size_t kSectorCount = 8;
     if (s == "HospitalOxygenTank") return Sector::HospitalOxygenTank;
     if (s == "EmergencyComms") return Sector::EmergencyComms;
     if (s == "TransportCorridor") return Sector::TransportCorridor;
-    if (s == "RailwayAndMine") return Sector::RailwayAndMine;
+    if (s == "Railway" || s == "RailwayJunction") return Sector::Railway;
+    if (s == "CoalMine" || s == "DeepCoalMine") return Sector::CoalMine;
     return Sector::PowerGrid;
 }
 
@@ -278,7 +286,8 @@ constexpr std::array<SectorPhysics, kSectorCount> kSectorPhysicsTable{{
     /* HospitalOxygenTank */ {1.35, 0.25, 1.45, 0.48},
     /* EmergencyComms     */ {1.65, 0.32, 1.30, 0.40},
     /* TransportCorridor  */ {0.95, 0.22, 1.25, 1.35},
-    /* RailwayAndMine     */ {0.90, 0.24, 1.30, 0.60},
+    /* Railway            */ {0.95, 0.24, 1.32, 0.58},
+    /* CoalMine           */ {0.85, 0.24, 1.30, 0.65},
 }};
 
 [[nodiscard]] constexpr const SectorPhysics& sector_physics(Sector s) noexcept {
@@ -366,7 +375,7 @@ struct ScenarioConfig {
     double earthquake_mw{0.0};
     GeoPoint epicenter{23.63, 87.05};
     double horizon_hours{24.0};
-    CityId city_filter{CityId::Unknown};  // Unknown => all 6 corridor cities
+    CityId city_filter{CityId::Unknown};  // Unknown => all 7 corridor cities/coalfield zones
 };
 
 }  // namespace georesq

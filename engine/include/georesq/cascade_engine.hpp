@@ -101,7 +101,7 @@ struct PermanentBlueprint {
 };
 
 /**
- * Core 8-sector disaster & cyber-physical cascading solver, Shared Linear Memory
+ * Core 9-sector disaster & cyber-physical cascading solver, Shared Linear Memory
  * exporter (NodeStateSlot), ₹5 Crore knapsack defense optimizer, and permanent
  * engineering blueprint engine.
  */

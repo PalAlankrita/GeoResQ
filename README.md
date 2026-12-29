@@ -22,21 +22,21 @@ The platform combines geospatial intelligence, disaster simulation, cyber-physic
 
 Live utility, hospital, and industrial SCADA feeds require institutional and government clearances. Therefore:
 - **What is synthetic:** Corridor layouts, node coordinates, dependency arcs, and telemetry streams are clearly labeled **synthetic datasets** modeled on real Paschim Bardhaman geography and infrastructure corridors.
-- **What is production-architected:** The **C++20 Spatial R-Tree**, **8-sector cascading physics solver**, **6-stage Telemetry Guard**, **`₹5 Crore` defense optimizer**, **Permanent Engineering & Cyber-Security Blueprint engine**, and **pluggable Data Adapter boundary (`web/js/data_adapter.js`)** are engineered so authorized live SCADA/MQTT feeds can replace the synthetic adapter later without rewriting the core C++20 engine.
+- **What is production-architected:** The **C++20 Spatial R-Tree**, **9-sector cascading physics solver**, **6-stage Telemetry Guard**, **`₹5 Crore` defense optimizer**, **Permanent Engineering & Cyber-Security Blueprint engine**, and **pluggable Data Adapter boundary (`web/js/data_adapter.js`)** are engineered so authorized live SCADA/MQTT feeds can replace the synthetic adapter later without rewriting the core C++20 engine.
 
 ---
 
 # Target Corridor
 
-**GeoResQ** focuses on the **Asansol–Burnpur–Jamuria–Raniganj–Andal–Durgapur** industrial corridor in **Paschim Bardhaman, West Bengal**, covering a region with interconnected industrial, transportation, energy and essential public-service infrastructure.
+**GeoResQ** focuses on the **Asansol–Burnpur–Jamuria–Raniganj–Andal–Durgapur** industrial corridor in **Paschim Bardhaman, West Bengal** (together with the adjacent **Jharia** coalfield belt), covering a region with interconnected industrial, transportation, energy and essential public-service infrastructure.
 
-All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, `Raniganj`, `Andal`, `Durgapur`) so operators can assess **corridor-wide resilience** or isolate risks **city-by-city**.
+All infrastructure nodes carry a `"city"` tag (`Jharia`, `Asansol`, `Burnpur`, `Jamuria`, `Raniganj`, `Andal`, `Durgapur`) so operators can assess **corridor-wide resilience** or isolate risks **zone-by-zone**.
 
 ---
 
-# Eight Critical Infrastructure Sectors
+# Nine Critical Infrastructure Sectors
 
-**GeoResQ** integrates eight interconnected infrastructure sectors to analyze dependencies, assess potential disruptions and simulate cascading failures.
+**GeoResQ** integrates nine interconnected infrastructure sectors to analyze dependencies, assess potential disruptions and simulate cascading failures.
 
 1. Power Grid
 2. Water Supply
@@ -45,9 +45,10 @@ All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, 
 5. Hospital Oxygen Tanks
 6. Emergency Command Centres
 7. Ambulance Roads & River Bridges
-8. Railway Junctions & Deep ECL Coal Mines
+8. Railways
+9. Coal Mines
 
-| # | Sector (`enum class Sector`) | Modeled Paschim Bardhaman Assets |
+| # | Sector (`enum class Sector`) | Modeled Corridor Assets |
 | :-: | :--- | :--- |
 | 1 | `PowerGrid` | Generating stations & substations (DTPS/DPL Durgapur, IISCO Burnpur, Maithon/Kalyaneshwari feeds) |
 | 2 | `WaterSupply` | Durgapur Barrage, municipal filtration plants, river intakes & pumping stations |
@@ -56,14 +57,15 @@ All infrastructure nodes carry a `"city"` tag (`Asansol`, `Burnpur`, `Jamuria`, 
 | 5 | `HospitalOxygenTank` | Critical liquid/cryogenic oxygen storage tanks feeding hospital ICUs |
 | 6 | `EmergencyComms` | District disaster control rooms & emergency dispatch centers |
 | 7 | `TransportCorridor` | NH-19 (GT Road) ambulance corridors and Damodar / Ajay river bridges |
-| 8 | `RailwayAndMine` | Major railway junctions (Asansol, Raniganj, Andal Jn) and deep ECL coal mines |
+| 8 | `Railway` | Major railway junctions (**Asansol** and **Durgapur**) |
+| 9 | `CoalMine` | Major deep coal mines (**Asansol**, **Jharia**, **Raniganj**, and **Andal**) |
 
 ---
 
 # Key Capabilities
 
 - **Multi-Hazard Risk Assessment** – Analyse multiple hazard scenarios and their potential impact on critical infrastructure.
-- **Eight Critical Infrastructure Sectors** – Assess interconnected infrastructure and identify vulnerabilities across the target corridor.
+- **Nine Critical Infrastructure Sectors** – Assess interconnected infrastructure and identify vulnerabilities across the target corridor.
 - **Geospatial Visualisation** – Display risk zones, infrastructure locations and affected areas using interactive maps.
 - **Cascading Failure Simulation** – Model how disruptions in one sector can affect other interconnected sectors over a 0–24-hour simulation.
 - **AI-Based Anomaly Detection** – Identify suspicious sensor inputs using a six-stage anomaly detection and validation system.

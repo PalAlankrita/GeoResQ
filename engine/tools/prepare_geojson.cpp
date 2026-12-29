@@ -17,10 +17,10 @@ using json = nlohmann::json;
 
 namespace georesq::tools {
 
-// Paschim Bardhaman geofence bounds matching AnomalyGuardrail Stage 1.
+// Extended Paschim Bardhaman + Jharia coalfield bounds matching AnomalyGuardrail Stage 1.
 constexpr double kMinLat = 23.44;
 constexpr double kMaxLat = 23.86;
-constexpr double kMinLon = 86.82;
+constexpr double kMinLon = 86.66;
 constexpr double kMaxLon = 87.42;
 
 struct LonLat {
@@ -105,8 +105,8 @@ std::vector<ContextLineSpec> build_context_lines() {
             "Damodar River",
             "river",
             {
-                {86.855, 23.658}, {86.906, 23.631}, {86.960, 23.612},
-                {87.035, 23.598}, {87.112, 23.593}, {87.190, 23.562},
+                {86.715, 23.702}, {86.785, 23.682}, {86.855, 23.658}, {86.906, 23.631},
+                {86.960, 23.612}, {87.035, 23.598}, {87.112, 23.593}, {87.190, 23.562},
                 {87.255, 23.515}, {87.302, 23.479}, {87.375, 23.458}
             }
         },
@@ -125,8 +125,8 @@ std::vector<ContextLineSpec> build_context_lines() {
             "NH-19 (Grand Trunk Road)",
             "highway",
             {
-                {86.865, 23.748}, {86.942, 23.705}, {86.974, 23.691},
-                {87.048, 23.662}, {87.120, 23.628}, {87.195, 23.598},
+                {86.710, 23.778}, {86.785, 23.760}, {86.865, 23.748}, {86.942, 23.705},
+                {86.974, 23.691}, {87.048, 23.662}, {87.120, 23.628}, {87.195, 23.598},
                 {87.272, 23.552}, {87.319, 23.530}, {87.385, 23.505}
             }
         }
@@ -135,6 +135,10 @@ std::vector<ContextLineSpec> build_context_lines() {
 
 std::vector<ZonePolygonSpec> build_city_zones() {
     return {
+        {
+            "city-jharia", "Jharia", "city_boundary", "Jharia", 0.0, 0.0,
+            {{86.725, 23.715}, {86.855, 23.715}, {86.855, 23.795}, {86.725, 23.795}, {86.725, 23.715}}
+        },
         {
             "city-asansol", "Asansol", "city_boundary", "Asansol", 0.0, 0.0,
             {{86.920, 23.655}, {87.010, 23.655}, {87.010, 23.730}, {86.920, 23.730}, {86.920, 23.655}}
@@ -195,6 +199,14 @@ std::vector<ZonePolygonSpec> build_flood_zones() {
             "Raniganj",
             1.5, 2.9,
             {{86.898, 23.636}, {87.210, 23.595}, {87.210, 23.645}, {86.898, 23.698}, {86.898, 23.636}}
+        },
+        {
+            "fz-jharia-coalfield",
+            "Jharia Coalfield Dewatering Basin",
+            "mining_subsidence_basin",
+            "Jharia",
+            1.4, 3.1,
+            {{86.735, 23.720}, {86.848, 23.720}, {86.848, 23.778}, {86.735, 23.778}, {86.735, 23.720}}
         }
     };
 }
@@ -266,16 +278,15 @@ std::vector<NodeSpec> build_infrastructure_nodes() {
         {"trn-durgapur-barrage-br", "Durgapur Barrage Bridge (Bankura Link)", "TransportCorridor", "RiverBridge", "Durgapur", 23.4805, 87.3045, 69.0, 210000, 0.95, 0.0, 0.0, true},
         {"trn-nh19-durgapur-flyover", "NH-19 Muchipara–City Centre Flyover", "TransportCorridor", "HighwayCorridor", "Durgapur", 23.5300, 87.3190, 84.0, 230000, 0.93, 0.0, 0.0, true},
 
-        // --- RailwayAndMine (9: 5 RailwayJunction + 4 DeepCoalMine) ---
-        {"rly-asansol-jn", "Asansol Railway Junction", "RailwayAndMine", "RailwayJunction", "Asansol", 23.6915, 86.9745, 108.0, 280000, 0.96, 6.0, 0.0, true},
-        {"rly-burnpur-yard", "Burnpur Railway Station Yard", "RailwayAndMine", "RailwayJunction", "Burnpur", 23.6635, 86.9330, 96.0, 115000, 0.86, 5.0, 0.0, false},
-        {"rly-raniganj-jn", "Raniganj Railway Junction", "RailwayAndMine", "RailwayJunction", "Raniganj", 23.6290, 87.1230, 93.0, 145000, 0.91, 5.5, 0.0, true},
-        {"rly-andal-jn", "Andal Railway Junction", "RailwayAndMine", "RailwayJunction", "Andal", 23.5850, 87.1960, 88.0, 220000, 0.95, 6.5, 0.0, true},
-        {"rly-durgapur-stn", "Durgapur Railway Station", "RailwayAndMine", "RailwayJunction", "Durgapur", 23.5040, 87.3120, 79.0, 240000, 0.94, 6.0, 0.0, true},
-        {"mine-chinakuri", "Chinakuri Deep ECL Coal Mine", "RailwayAndMine", "DeepCoalMine", "Burnpur", 23.6440, 86.9080, 88.0, 42000, 0.93, 10.0, 0.0, true},
-        {"mine-sripur-kunustoria", "Sripur–Kunustoria Deep ECL Coal Mine", "RailwayAndMine", "DeepCoalMine", "Jamuria", 23.6940, 87.0480, 91.0, 46000, 0.92, 9.0, 0.0, true},
-        {"mine-nimcha-raniganj", "Nimcha–Raniganj Deep ECL Coal Mine", "RailwayAndMine", "DeepCoalMine", "Raniganj", 23.6350, 87.0950, 87.0, 39000, 0.90, 8.5, 0.0, false},
-        {"mine-kajora", "Kajora Deep ECL Coal Mine", "RailwayAndMine", "DeepCoalMine", "Andal", 23.6140, 87.1840, 84.0, 44000, 0.91, 8.0, 0.0, true}
+        // --- Railway (2 Major Railway Junctions: Asansol & Durgapur) ---
+        {"rly-asansol-jn", "Asansol Railway Junction", "Railway", "RailwayJunction", "Asansol", 23.6915, 86.9745, 108.0, 320000, 0.97, 6.5, 0.0, true},
+        {"rly-durgapur-stn", "Durgapur Railway Station", "Railway", "RailwayJunction", "Durgapur", 23.5040, 87.3120, 79.0, 280000, 0.95, 6.0, 0.0, true},
+
+        // --- CoalMine (4 Major Deep Coal Mines: Asansol, Jharia, Raniganj, Andal) ---
+        {"mine-asansol", "Asansol Deep ECL Coal Mine", "CoalMine", "DeepCoalMine", "Asansol", 23.6720, 86.9490, 92.0, 48000, 0.94, 9.5, 0.0, true},
+        {"mine-jharia", "Jharia Deep Coalfield Complex", "CoalMine", "DeepCoalMine", "Jharia", 23.7520, 86.8350, 94.0, 58000, 0.95, 10.0, 0.0, true},
+        {"mine-raniganj", "Raniganj Deep ECL Coal Mine", "CoalMine", "DeepCoalMine", "Raniganj", 23.6350, 87.0950, 87.0, 44000, 0.91, 8.5, 0.0, true},
+        {"mine-andal", "Andal Deep ECL Coal Mine", "CoalMine", "DeepCoalMine", "Andal", 23.6140, 87.1840, 84.0, 46000, 0.92, 8.0, 0.0, true}
     };
 }
 
@@ -404,29 +415,25 @@ std::vector<EdgeSpec> build_dependency_edges() {
     add("trn-nh19-durgapur-flyover", "hlt-durgapur-mission", "RoadAccess", 0.88, "amb-dgp1");
     add("trn-durgapur-barrage-br", "hlt-durgapur-iq", "RoadAccess", 0.80, "amb-dgp2");
 
-    // 8. DeepCoalMine DewateringPower + Rescue Support
-    add("pwr-iisco-burnpur", "mine-chinakuri", "DewateringPower", 0.96, "mine-pwr-chinakuri");
-    add("pwr-kanyapur-220", "mine-chinakuri", "DewateringPower", 0.70, "mine-pwr-chinakuri");
-    add("pwr-jamuria-132", "mine-sripur-kunustoria", "DewateringPower", 0.96, "mine-pwr-sripur");
-    add("pwr-raniganj-132", "mine-nimcha-raniganj", "DewateringPower", 0.96, "mine-pwr-nimcha");
-    add("pwr-andal-132", "mine-kajora", "DewateringPower", 0.96, "mine-pwr-kajora");
-    add("eoc-raniganj-mines", "mine-nimcha-raniganj", "ControlTelemetry", 0.80, "mine-tel-nimcha");
-    add("eoc-raniganj-mines", "mine-sripur-kunustoria", "ControlTelemetry", 0.80, "mine-tel-sripur");
+    // 8. CoalMine DewateringPower + Rescue Support (Asansol, Jharia, Raniganj, Andal)
+    add("pwr-kanyapur-220", "mine-asansol", "DewateringPower", 0.92, "mine-pwr-asn");
+    add("pwr-iisco-burnpur", "mine-asansol", "DewateringPower", 0.80, "mine-pwr-asn");
+    add("eoc-asansol-district", "mine-asansol", "ControlTelemetry", 0.82, "mine-tel-asn");
 
-    // 9. RailwayJunction PowerFeed + ControlTelemetry
+    add("pwr-maithon-infeed", "mine-jharia", "DewateringPower", 0.96, "mine-pwr-jha");
+    add("pwr-kanyapur-220", "mine-jharia", "DewateringPower", 0.72, "mine-pwr-jha");
+    add("eoc-asansol-district", "mine-jharia", "ControlTelemetry", 0.80, "mine-tel-jha");
+
+    add("pwr-raniganj-132", "mine-raniganj", "DewateringPower", 0.96, "mine-pwr-rng");
+    add("eoc-raniganj-mines", "mine-raniganj", "ControlTelemetry", 0.82, "mine-tel-rng");
+
+    add("pwr-andal-132", "mine-andal", "DewateringPower", 0.96, "mine-pwr-and");
+    add("eoc-andal-logistics", "mine-andal", "ControlTelemetry", 0.80, "mine-tel-and");
+
+    // 9. Railway PowerFeed + ControlTelemetry (Asansol & Durgapur)
     add("pwr-kanyapur-220", "rly-asansol-jn", "PowerFeed", 0.94, "rly-pwr-asn");
     add("tel-asansol-bsnl", "rly-asansol-jn", "ControlTelemetry", 0.92, "rly-tel-asn");
     add("eoc-asansol-district", "rly-asansol-jn", "ControlTelemetry", 0.75, "rly-tel-asn");
-
-    add("pwr-iisco-burnpur", "rly-burnpur-yard", "PowerFeed", 0.92, "rly-pwr-brn");
-    add("tel-burnpur-node", "rly-burnpur-yard", "ControlTelemetry", 0.90, "rly-tel-brn");
-
-    add("pwr-raniganj-132", "rly-raniganj-jn", "PowerFeed", 0.93, "rly-pwr-rng");
-    add("tel-raniganj-hub", "rly-raniganj-jn", "ControlTelemetry", 0.92, "rly-tel-rng");
-
-    add("pwr-andal-132", "rly-andal-jn", "PowerFeed", 0.95, "rly-pwr-and");
-    add("tel-andal-gateway", "rly-andal-jn", "ControlTelemetry", 0.94, "rly-tel-and");
-    add("eoc-andal-logistics", "rly-andal-jn", "ControlTelemetry", 0.80, "rly-tel-and");
 
     add("pwr-dpl-durgapur", "rly-durgapur-stn", "PowerFeed", 0.94, "rly-pwr-dgp");
     add("tel-durgapur-core", "rly-durgapur-stn", "ControlTelemetry", 0.92, "rly-tel-dgp");
@@ -519,7 +526,7 @@ json build_infrastructure_nodes_geojson(const std::vector<NodeSpec>& nodes) {
     }
     return json{
         {"type", "FeatureCollection"},
-        {"name", "GeoResQ 8-Sector Infrastructure Nodes (Synthetic)"},
+        {"name", "GeoResQ 9-Sector Infrastructure Nodes (Synthetic)"},
         {"features", features}
     };
 }
@@ -582,14 +589,14 @@ json build_sample_telemetry_feed() {
     };
 
     json packets = json::array();
-    // 1-8: Baseline nominal telemetry across 6 cities
+    // 1-8: Baseline nominal telemetry across 7 cities & coalfields
     packets.push_back(pkt(1,  "pwr-kanyapur-220",    "Asansol",  23.7050, 86.9420, 0.05, 0.01, 220.0, 1000, "VALID", "nominal"));
     packets.push_back(pkt(2,  "hlt-asansol-dh",      "Asansol",  23.6880, 86.9760, 0.04, 0.01,  11.0, 1005, "VALID", "nominal"));
     packets.push_back(pkt(3,  "trn-nh19-kanyapur",   "Asansol",  23.7040, 86.9560, 0.06, 0.01,   0.0, 1010, "VALID", "nominal"));
     packets.push_back(pkt(4,  "pwr-iisco-burnpur",   "Burnpur",  23.6660, 86.9350, 0.12, 0.01, 132.0, 1015, "VALID", "nominal"));
-    packets.push_back(pkt(5,  "mine-sripur-kunustoria","Jamuria",23.6940, 87.0480, 0.14, 0.01,  11.0, 1020, "VALID", "nominal"));
+    packets.push_back(pkt(5,  "mine-jharia",         "Jharia",   23.7520, 86.8350, 0.14, 0.01,  11.0, 1020, "VALID", "nominal"));
     packets.push_back(pkt(6,  "trn-raniganj-bridge", "Raniganj", 23.5930, 87.1120, 0.25, 0.01,   0.0, 1025, "VALID", "nominal"));
-    packets.push_back(pkt(7,  "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.08, 0.01,  25.0, 1030, "VALID", "nominal"));
+    packets.push_back(pkt(7,  "mine-andal",          "Andal",    23.6140, 87.1840, 0.08, 0.01,  11.0, 1030, "VALID", "nominal"));
     packets.push_back(pkt(8,  "wtr-durgapur-barrage","Durgapur", 23.4790, 87.3020, 0.35, 0.01,  11.0, 1035, "VALID", "nominal"));
 
     // 9-16: Genuine spatially-consistent Damodar surge cluster
@@ -597,10 +604,10 @@ json build_sample_telemetry_feed() {
     packets.push_back(pkt(10, "trn-durgapur-barrage-br","Durgapur",23.4805,87.3045,2.95, 0.02,   0.0, 1045, "VALID", "damodar_surge"));
     packets.push_back(pkt(11, "tel-durgapur-mw",     "Durgapur", 23.4860, 87.3060, 2.75, 0.02,  11.0, 1050, "VALID", "damodar_surge"));
     packets.push_back(pkt(12, "trn-dishergarh-bridge","Burnpur", 23.6310, 86.9060, 2.65, 0.02,   0.0, 1055, "VALID", "damodar_surge"));
-    packets.push_back(pkt(13, "mine-chinakuri",      "Burnpur",  23.6440, 86.9080, 2.40, 0.02,  11.0, 1060, "VALID", "damodar_surge"));
-    packets.push_back(pkt(14, "wtr-burnpur-works",   "Burnpur",  23.6420, 86.9240, 2.30, 0.02,  11.0, 1065, "VALID", "damodar_surge"));
-    packets.push_back(pkt(15, "trn-raniganj-bridge", "Raniganj", 23.5930, 87.1120, 2.85, 0.02,   0.0, 1070, "VALID", "damodar_surge"));
-    packets.push_back(pkt(16, "wtr-raniganj-wtp",    "Raniganj", 23.6010, 87.1140, 2.60, 0.02,  11.0, 1075, "VALID", "damodar_surge"));
+    packets.push_back(pkt(13, "wtr-burnpur-works",   "Burnpur",  23.6420, 86.9240, 2.30, 0.02,  11.0, 1060, "VALID", "damodar_surge"));
+    packets.push_back(pkt(14, "trn-raniganj-bridge", "Raniganj", 23.5930, 87.1120, 2.85, 0.02,   0.0, 1065, "VALID", "damodar_surge"));
+    packets.push_back(pkt(15, "wtr-raniganj-wtp",    "Raniganj", 23.6010, 87.1140, 2.60, 0.02,  11.0, 1070, "VALID", "damodar_surge"));
+    packets.push_back(pkt(16, "mine-raniganj",       "Raniganj", 23.6350, 87.0950, 2.40, 0.02,  11.0, 1075, "VALID", "damodar_surge"));
 
     // 17-19: Attack 1 — GPS coordinate poisoning against Kanyapur 220kV (> 120m anchor drift)
     packets.push_back(pkt(17, "pwr-kanyapur-220",    "Asansol",  23.7220, 86.9680, 0.10, 0.01, 220.0, 1080, "QUARANTINE:GPS_POISONING", "gps_poison"));
@@ -608,17 +615,17 @@ json build_sample_telemetry_feed() {
     packets.push_back(pkt(19, "pwr-kanyapur-220",    "Asansol",  23.6810, 86.9120, 0.09, 0.01,   0.0, 1090, "QUARANTINE:GPS_POISONING", "gps_poison"));
 
     // 20-22: Attack 2 — Fake high-depth flood reading at elevated Asansol District Hospital
-    packets.push_back(pkt(20, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.06, 0.01,  25.0, 1095, "VALID", "hospital_neighborhood"));
+    packets.push_back(pkt(20, "trn-nh19-kanyapur",   "Asansol",  23.7040, 86.9560, 0.05, 0.01,   0.0, 1095, "VALID", "hospital_neighborhood"));
     packets.push_back(pkt(21, "tel-asansol-bsnl",    "Asansol",  23.6850, 86.9680, 0.07, 0.01,  11.0, 1100, "VALID", "hospital_neighborhood"));
     packets.push_back(pkt(22, "hlt-asansol-dh",      "Asansol",  23.6880, 86.9760, 4.35, 0.01,  11.0, 1105, "QUARANTINE:SPATIAL_CONSENSUS_MISMATCH", "fake_hospital_flood"));
 
-    // 23-28: Attack 3 — Replay / frozen-sensor attack at Andal Railway Junction
-    packets.push_back(pkt(23, "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.15, 0.01,   0.0, 1110, "VALID", "replay_seed"));
-    packets.push_back(pkt(24, "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.15, 0.01,   0.0, 1115, "VALID", "replay_seed"));
-    packets.push_back(pkt(25, "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.15, 0.01,   0.0, 1120, "VALID", "replay_seed"));
-    packets.push_back(pkt(26, "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.15, 0.01,   0.0, 1125, "VALID", "replay_seed"));
-    packets.push_back(pkt(27, "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.15, 0.01,   0.0, 1130, "QUARANTINE:REPLAY_FROZEN", "replay_frozen"));
-    packets.push_back(pkt(28, "rly-andal-jn",        "Andal",    23.5850, 87.1960, 0.15, 0.01,   0.0, 1128, "QUARANTINE:REPLAY_FROZEN", "replay_non_monotonic"));
+    // 23-28: Attack 3 — Replay / frozen-sensor attack at Asansol Railway Junction
+    packets.push_back(pkt(23, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.10, 0.01,  25.0, 1110, "VALID", "replay_seed"));
+    packets.push_back(pkt(24, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.10, 0.01,  25.0, 1115, "VALID", "replay_seed"));
+    packets.push_back(pkt(25, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.10, 0.01,  25.0, 1120, "VALID", "replay_seed"));
+    packets.push_back(pkt(26, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.10, 0.01,  25.0, 1125, "VALID", "replay_seed"));
+    packets.push_back(pkt(27, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.10, 0.01,  25.0, 1130, "QUARANTINE:REPLAY_FROZEN", "replay_frozen"));
+    packets.push_back(pkt(28, "rly-asansol-jn",      "Asansol",  23.6915, 86.9745, 0.10, 0.01,  25.0, 1128, "QUARANTINE:REPLAY_FROZEN", "replay_non_monotonic"));
 
     // 29-30: Post-quarantine clean readings
     packets.push_back(pkt(29, "pwr-kanyapur-220",    "Asansol",  23.7050, 86.9420, 0.08, 0.01, 220.0, 1135, "VALID", "recovery"));
@@ -627,7 +634,7 @@ json build_sample_telemetry_feed() {
     return json{
         {"schema_version", "1.0"},
         {"mode", "SYNTHETIC_TELEMETRY_FEED"},
-        {"corridor", "Paschim Bardhaman (Asansol-Burnpur-Jamuria-Raniganj-Andal-Durgapur)"},
+        {"corridor", "Jharia-Asansol-Burnpur-Jamuria-Raniganj-Andal-Durgapur"},
         {"packet_count", packets.size()},
         {"packets", packets}
     };
@@ -714,8 +721,8 @@ bool verify_all(const fs::path& out_dir) {
             }
         }
     }
-    if (context_cities.size() != 6) {
-        std::cerr << "[VERIFY FAIL] Expected 6 city boundaries, got " << context_cities.size() << "\n";
+    if (context_cities.size() != 7) {
+        std::cerr << "[VERIFY FAIL] Expected 7 city/coalfield boundaries, got " << context_cities.size() << "\n";
         return false;
     }
 
@@ -729,13 +736,13 @@ bool verify_all(const fs::path& out_dir) {
         if (!verify_ring(feat.at("geometry").at("coordinates").at(0), id)) return false;
     }
 
-    // 3. Validate infrastructure nodes across 8 sectors and 6 cities
+    // 3. Validate infrastructure nodes across 9 sectors and 7 cities/zones
     const std::unordered_set<std::string> valid_sectors{
         "PowerGrid", "WaterSupply", "Telecom", "Healthcare",
-        "HospitalOxygenTank", "EmergencyComms", "TransportCorridor", "RailwayAndMine"
+        "HospitalOxygenTank", "EmergencyComms", "TransportCorridor", "Railway", "CoalMine"
     };
     const std::unordered_set<std::string> valid_cities{
-        "Asansol", "Burnpur", "Jamuria", "Raniganj", "Andal", "Durgapur"
+        "Asansol", "Burnpur", "Jamuria", "Raniganj", "Andal", "Durgapur", "Jharia"
     };
 
     struct NodeMeta {
@@ -774,8 +781,8 @@ bool verify_all(const fs::path& out_dir) {
         seen_cities.insert(city);
     }
 
-    if (seen_sectors.size() != 8 || seen_cities.size() != 6) {
-        std::cerr << "[VERIFY FAIL] Expected 8 sectors and 6 cities, found "
+    if (seen_sectors.size() != 9 || seen_cities.size() != 7) {
+        std::cerr << "[VERIFY FAIL] Expected 9 sectors and 7 zones, found "
                   << seen_sectors.size() << " sectors, " << seen_cities.size() << " cities\n";
         return false;
     }
@@ -845,8 +852,8 @@ bool verify_all(const fs::path& out_dir) {
         }
     }
 
-    std::cout << "[OK] Verified Paschim Bardhaman datasets: "
-              << node_map.size() << " nodes (8 sectors, 6 cities), "
+    std::cout << "[OK] Verified Paschim Bardhaman & Jharia datasets: "
+              << node_map.size() << " nodes (9 sectors, 7 zones), "
               << edges_doc.at("features").size() << " dependency edges, "
               << flood_doc.at("features").size() << " flood zones, "
               << packets.size() << " telemetry packets.\n";

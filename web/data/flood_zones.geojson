@@ -151,6 +151,44 @@
         "trigger_surge_m": 1.5
       },
       "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              86.735,
+              23.72
+            ],
+            [
+              86.848,
+              23.72
+            ],
+            [
+              86.848,
+              23.778
+            ],
+            [
+              86.735,
+              23.778
+            ],
+            [
+              86.735,
+              23.72
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "mining_subsidence_basin",
+        "city": "Jharia",
+        "id": "fz-jharia-coalfield",
+        "max_depth_m": 3.1,
+        "name": "Jharia Coalfield Dewatering Basin",
+        "trigger_surge_m": 1.4
+      },
+      "type": "Feature"
     }
   ],
   "name": "GeoResQ Paschim Bardhaman Flood Zones (Synthetic)",

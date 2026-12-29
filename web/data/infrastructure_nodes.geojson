@@ -1182,85 +1182,16 @@
         "type": "Point"
       },
       "properties": {
-        "backup_power_hours": 6.0,
+        "backup_power_hours": 6.5,
         "city": "Asansol",
-        "criticality": 0.96,
+        "criticality": 0.97,
         "elevation_m": 108.0,
         "id": "rly-asansol-jn",
         "is_critical_spof_candidate": true,
         "name": "Asansol Railway Junction",
         "oxygen_autonomy_hours": 0.0,
-        "population_served": 280000,
-        "sector": "RailwayAndMine",
-        "sub_type": "RailwayJunction"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          86.933,
-          23.6635
-        ],
-        "type": "Point"
-      },
-      "properties": {
-        "backup_power_hours": 5.0,
-        "city": "Burnpur",
-        "criticality": 0.86,
-        "elevation_m": 96.0,
-        "id": "rly-burnpur-yard",
-        "is_critical_spof_candidate": false,
-        "name": "Burnpur Railway Station Yard",
-        "oxygen_autonomy_hours": 0.0,
-        "population_served": 115000,
-        "sector": "RailwayAndMine",
-        "sub_type": "RailwayJunction"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          87.123,
-          23.629
-        ],
-        "type": "Point"
-      },
-      "properties": {
-        "backup_power_hours": 5.5,
-        "city": "Raniganj",
-        "criticality": 0.91,
-        "elevation_m": 93.0,
-        "id": "rly-raniganj-jn",
-        "is_critical_spof_candidate": true,
-        "name": "Raniganj Railway Junction",
-        "oxygen_autonomy_hours": 0.0,
-        "population_served": 145000,
-        "sector": "RailwayAndMine",
-        "sub_type": "RailwayJunction"
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          87.196,
-          23.585
-        ],
-        "type": "Point"
-      },
-      "properties": {
-        "backup_power_hours": 6.5,
-        "city": "Andal",
-        "criticality": 0.95,
-        "elevation_m": 88.0,
-        "id": "rly-andal-jn",
-        "is_critical_spof_candidate": true,
-        "name": "Andal Railway Junction",
-        "oxygen_autonomy_hours": 0.0,
-        "population_served": 220000,
-        "sector": "RailwayAndMine",
+        "population_served": 320000,
+        "sector": "Railway",
         "sub_type": "RailwayJunction"
       },
       "type": "Feature"
@@ -1276,14 +1207,14 @@
       "properties": {
         "backup_power_hours": 6.0,
         "city": "Durgapur",
-        "criticality": 0.94,
+        "criticality": 0.95,
         "elevation_m": 79.0,
         "id": "rly-durgapur-stn",
         "is_critical_spof_candidate": true,
         "name": "Durgapur Railway Station",
         "oxygen_autonomy_hours": 0.0,
-        "population_served": 240000,
-        "sector": "RailwayAndMine",
+        "population_served": 280000,
+        "sector": "Railway",
         "sub_type": "RailwayJunction"
       },
       "type": "Feature"
@@ -1291,22 +1222,22 @@
     {
       "geometry": {
         "coordinates": [
-          86.908,
-          23.644
+          86.949,
+          23.672
         ],
         "type": "Point"
       },
       "properties": {
-        "backup_power_hours": 10.0,
-        "city": "Burnpur",
-        "criticality": 0.93,
-        "elevation_m": 88.0,
-        "id": "mine-chinakuri",
+        "backup_power_hours": 9.5,
+        "city": "Asansol",
+        "criticality": 0.94,
+        "elevation_m": 92.0,
+        "id": "mine-asansol",
         "is_critical_spof_candidate": true,
-        "name": "Chinakuri Deep ECL Coal Mine",
+        "name": "Asansol Deep ECL Coal Mine",
         "oxygen_autonomy_hours": 0.0,
-        "population_served": 42000,
-        "sector": "RailwayAndMine",
+        "population_served": 48000,
+        "sector": "CoalMine",
         "sub_type": "DeepCoalMine"
       },
       "type": "Feature"
@@ -1314,22 +1245,22 @@
     {
       "geometry": {
         "coordinates": [
-          87.048,
-          23.694
+          86.835,
+          23.752
         ],
         "type": "Point"
       },
       "properties": {
-        "backup_power_hours": 9.0,
-        "city": "Jamuria",
-        "criticality": 0.92,
-        "elevation_m": 91.0,
-        "id": "mine-sripur-kunustoria",
+        "backup_power_hours": 10.0,
+        "city": "Jharia",
+        "criticality": 0.95,
+        "elevation_m": 94.0,
+        "id": "mine-jharia",
         "is_critical_spof_candidate": true,
-        "name": "Sripur–Kunustoria Deep ECL Coal Mine",
+        "name": "Jharia Deep Coalfield Complex",
         "oxygen_autonomy_hours": 0.0,
-        "population_served": 46000,
-        "sector": "RailwayAndMine",
+        "population_served": 58000,
+        "sector": "CoalMine",
         "sub_type": "DeepCoalMine"
       },
       "type": "Feature"
@@ -1345,14 +1276,14 @@
       "properties": {
         "backup_power_hours": 8.5,
         "city": "Raniganj",
-        "criticality": 0.9,
+        "criticality": 0.91,
         "elevation_m": 87.0,
-        "id": "mine-nimcha-raniganj",
-        "is_critical_spof_candidate": false,
-        "name": "Nimcha–Raniganj Deep ECL Coal Mine",
+        "id": "mine-raniganj",
+        "is_critical_spof_candidate": true,
+        "name": "Raniganj Deep ECL Coal Mine",
         "oxygen_autonomy_hours": 0.0,
-        "population_served": 39000,
-        "sector": "RailwayAndMine",
+        "population_served": 44000,
+        "sector": "CoalMine",
         "sub_type": "DeepCoalMine"
       },
       "type": "Feature"
@@ -1368,19 +1299,19 @@
       "properties": {
         "backup_power_hours": 8.0,
         "city": "Andal",
-        "criticality": 0.91,
+        "criticality": 0.92,
         "elevation_m": 84.0,
-        "id": "mine-kajora",
+        "id": "mine-andal",
         "is_critical_spof_candidate": true,
-        "name": "Kajora Deep ECL Coal Mine",
+        "name": "Andal Deep ECL Coal Mine",
         "oxygen_autonomy_hours": 0.0,
-        "population_served": 44000,
-        "sector": "RailwayAndMine",
+        "population_served": 46000,
+        "sector": "CoalMine",
         "sub_type": "DeepCoalMine"
       },
       "type": "Feature"
     }
   ],
-  "name": "GeoResQ 8-Sector Infrastructure Nodes (Synthetic)",
+  "name": "GeoResQ 9-Sector Infrastructure Nodes (Synthetic)",
   "type": "FeatureCollection"
 }

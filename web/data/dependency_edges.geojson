@@ -2236,12 +2236,12 @@
       "geometry": {
         "coordinates": [
           [
-            86.935,
-            23.666
+            86.942,
+            23.705
           ],
           [
-            86.908,
-            23.644
+            86.949,
+            23.672
           ]
         ],
         "type": "LineString"
@@ -2249,9 +2249,81 @@
       "properties": {
         "edge_type": "DewateringPower",
         "id": "edge-094",
-        "redundancy_group": "mine-pwr-chinakuri",
+        "redundancy_group": "mine-pwr-asn",
+        "source_id": "pwr-kanyapur-220",
+        "target_id": "mine-asansol",
+        "weight": 0.92
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.935,
+            23.666
+          ],
+          [
+            86.949,
+            23.672
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-095",
+        "redundancy_group": "mine-pwr-asn",
         "source_id": "pwr-iisco-burnpur",
-        "target_id": "mine-chinakuri",
+        "target_id": "mine-asansol",
+        "weight": 0.8
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.964,
+            23.691
+          ],
+          [
+            86.949,
+            23.672
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "ControlTelemetry",
+        "id": "edge-096",
+        "redundancy_group": "mine-tel-asn",
+        "source_id": "eoc-asansol-district",
+        "target_id": "mine-asansol",
+        "weight": 0.82
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            86.875,
+            23.765
+          ],
+          [
+            86.835,
+            23.752
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-097",
+        "redundancy_group": "mine-pwr-jha",
+        "source_id": "pwr-maithon-infeed",
+        "target_id": "mine-jharia",
         "weight": 0.96
       },
       "type": "Feature"
@@ -2264,19 +2336,19 @@
             23.705
           ],
           [
-            86.908,
-            23.644
+            86.835,
+            23.752
           ]
         ],
         "type": "LineString"
       },
       "properties": {
         "edge_type": "DewateringPower",
-        "id": "edge-095",
-        "redundancy_group": "mine-pwr-chinakuri",
+        "id": "edge-098",
+        "redundancy_group": "mine-pwr-jha",
         "source_id": "pwr-kanyapur-220",
-        "target_id": "mine-chinakuri",
-        "weight": 0.7
+        "target_id": "mine-jharia",
+        "weight": 0.72
       },
       "type": "Feature"
     },
@@ -2284,23 +2356,23 @@
       "geometry": {
         "coordinates": [
           [
-            87.074,
-            23.711
+            86.964,
+            23.691
           ],
           [
-            87.048,
-            23.694
+            86.835,
+            23.752
           ]
         ],
         "type": "LineString"
       },
       "properties": {
-        "edge_type": "DewateringPower",
-        "id": "edge-096",
-        "redundancy_group": "mine-pwr-sripur",
-        "source_id": "pwr-jamuria-132",
-        "target_id": "mine-sripur-kunustoria",
-        "weight": 0.96
+        "edge_type": "ControlTelemetry",
+        "id": "edge-099",
+        "redundancy_group": "mine-tel-jha",
+        "source_id": "eoc-asansol-district",
+        "target_id": "mine-jharia",
+        "weight": 0.8
       },
       "type": "Feature"
     },
@@ -2320,34 +2392,10 @@
       },
       "properties": {
         "edge_type": "DewateringPower",
-        "id": "edge-097",
-        "redundancy_group": "mine-pwr-nimcha",
+        "id": "edge-100",
+        "redundancy_group": "mine-pwr-rng",
         "source_id": "pwr-raniganj-132",
-        "target_id": "mine-nimcha-raniganj",
-        "weight": 0.96
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            87.194,
-            23.588
-          ],
-          [
-            87.184,
-            23.614
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "DewateringPower",
-        "id": "edge-098",
-        "redundancy_group": "mine-pwr-kajora",
-        "source_id": "pwr-andal-132",
-        "target_id": "mine-kajora",
+        "target_id": "mine-raniganj",
         "weight": 0.96
       },
       "type": "Feature"
@@ -2368,11 +2416,11 @@
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-099",
-        "redundancy_group": "mine-tel-nimcha",
+        "id": "edge-101",
+        "redundancy_group": "mine-tel-rng",
         "source_id": "eoc-raniganj-mines",
-        "target_id": "mine-nimcha-raniganj",
-        "weight": 0.8
+        "target_id": "mine-raniganj",
+        "weight": 0.82
       },
       "type": "Feature"
     },
@@ -2380,22 +2428,46 @@
       "geometry": {
         "coordinates": [
           [
-            87.118,
-            23.626
+            87.194,
+            23.588
           ],
           [
-            87.048,
-            23.694
+            87.184,
+            23.614
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "edge_type": "DewateringPower",
+        "id": "edge-102",
+        "redundancy_group": "mine-pwr-and",
+        "source_id": "pwr-andal-132",
+        "target_id": "mine-andal",
+        "weight": 0.96
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            87.199,
+            23.584
+          ],
+          [
+            87.184,
+            23.614
           ]
         ],
         "type": "LineString"
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-100",
-        "redundancy_group": "mine-tel-sripur",
-        "source_id": "eoc-raniganj-mines",
-        "target_id": "mine-sripur-kunustoria",
+        "id": "edge-103",
+        "redundancy_group": "mine-tel-and",
+        "source_id": "eoc-andal-logistics",
+        "target_id": "mine-andal",
         "weight": 0.8
       },
       "type": "Feature"
@@ -2416,7 +2488,7 @@
       },
       "properties": {
         "edge_type": "PowerFeed",
-        "id": "edge-101",
+        "id": "edge-104",
         "redundancy_group": "rly-pwr-asn",
         "source_id": "pwr-kanyapur-220",
         "target_id": "rly-asansol-jn",
@@ -2440,7 +2512,7 @@
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-102",
+        "id": "edge-105",
         "redundancy_group": "rly-tel-asn",
         "source_id": "tel-asansol-bsnl",
         "target_id": "rly-asansol-jn",
@@ -2464,179 +2536,11 @@
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-103",
+        "id": "edge-106",
         "redundancy_group": "rly-tel-asn",
         "source_id": "eoc-asansol-district",
         "target_id": "rly-asansol-jn",
         "weight": 0.75
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            86.935,
-            23.666
-          ],
-          [
-            86.933,
-            23.6635
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "PowerFeed",
-        "id": "edge-104",
-        "redundancy_group": "rly-pwr-brn",
-        "source_id": "pwr-iisco-burnpur",
-        "target_id": "rly-burnpur-yard",
-        "weight": 0.92
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            86.941,
-            23.664
-          ],
-          [
-            86.933,
-            23.6635
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "ControlTelemetry",
-        "id": "edge-105",
-        "redundancy_group": "rly-tel-brn",
-        "source_id": "tel-burnpur-node",
-        "target_id": "rly-burnpur-yard",
-        "weight": 0.9
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            87.115,
-            23.628
-          ],
-          [
-            87.123,
-            23.629
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "PowerFeed",
-        "id": "edge-106",
-        "redundancy_group": "rly-pwr-rng",
-        "source_id": "pwr-raniganj-132",
-        "target_id": "rly-raniganj-jn",
-        "weight": 0.93
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            87.122,
-            23.621
-          ],
-          [
-            87.123,
-            23.629
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "ControlTelemetry",
-        "id": "edge-107",
-        "redundancy_group": "rly-tel-rng",
-        "source_id": "tel-raniganj-hub",
-        "target_id": "rly-raniganj-jn",
-        "weight": 0.92
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            87.194,
-            23.588
-          ],
-          [
-            87.196,
-            23.585
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "PowerFeed",
-        "id": "edge-108",
-        "redundancy_group": "rly-pwr-and",
-        "source_id": "pwr-andal-132",
-        "target_id": "rly-andal-jn",
-        "weight": 0.95
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            87.212,
-            23.599
-          ],
-          [
-            87.196,
-            23.585
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "ControlTelemetry",
-        "id": "edge-109",
-        "redundancy_group": "rly-tel-and",
-        "source_id": "tel-andal-gateway",
-        "target_id": "rly-andal-jn",
-        "weight": 0.94
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            87.199,
-            23.584
-          ],
-          [
-            87.196,
-            23.585
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "edge_type": "ControlTelemetry",
-        "id": "edge-110",
-        "redundancy_group": "rly-tel-and",
-        "source_id": "eoc-andal-logistics",
-        "target_id": "rly-andal-jn",
-        "weight": 0.8
       },
       "type": "Feature"
     },
@@ -2656,7 +2560,7 @@
       },
       "properties": {
         "edge_type": "PowerFeed",
-        "id": "edge-111",
+        "id": "edge-107",
         "redundancy_group": "rly-pwr-dgp",
         "source_id": "pwr-dpl-durgapur",
         "target_id": "rly-durgapur-stn",
@@ -2680,7 +2584,7 @@
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-112",
+        "id": "edge-108",
         "redundancy_group": "rly-tel-dgp",
         "source_id": "tel-durgapur-core",
         "target_id": "rly-durgapur-stn",
@@ -2704,7 +2608,7 @@
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-113",
+        "id": "edge-109",
         "redundancy_group": "ctrl-barrage",
         "source_id": "eoc-durgapur-subdiv",
         "target_id": "wtr-durgapur-barrage",
@@ -2728,7 +2632,7 @@
       },
       "properties": {
         "edge_type": "ControlTelemetry",
-        "id": "edge-114",
+        "id": "edge-110",
         "redundancy_group": "ctrl-kanyapur",
         "source_id": "eoc-asansol-district",
         "target_id": "pwr-kanyapur-220",

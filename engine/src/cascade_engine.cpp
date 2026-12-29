@@ -21,7 +21,7 @@ struct NodeMitigationFlags {
 double mitigation_cost_lakhs(const InfraNode& node, MitigationType type) noexcept {
     switch (type) {
         case MitigationType::DeployMobileGenerator:
-            return (node.sector == Sector::PowerGrid || node.sub_type == "DeepCoalMine") ? 125.0 : 95.0;
+            return (node.sector == Sector::PowerGrid || node.sector == Sector::CoalMine || node.sub_type == "DeepCoalMine") ? 125.0 : 95.0;
         case MitigationType::DeployFloodBarrier:
             return (node.sector == Sector::TransportCorridor || node.sector == Sector::PowerGrid) ? 105.0 : 80.0;
         case MitigationType::IsolateCyberCompromise:
@@ -154,7 +154,7 @@ SimulationResult CascadeEngine::evaluate_internal(
         oxygen_hours[i] = node.oxygen_autonomy_hours;
     }
 
-    // Fixed-point dependency cascade across all 8 sectors.
+    // Fixed-point dependency cascade across all 9 sectors.
     constexpr int kMaxCascadeIters = 12;
     for (int iter = 0; iter < kMaxCascadeIters; ++iter) {
         double max_delta = 0.0;
@@ -257,8 +257,8 @@ SimulationResult CascadeEngine::evaluate_internal(
                         cap = std::min(cap, std::clamp(0.42 + 0.48 * frac, 0.35, 0.88));
                     }
                 }
-            } else if (node.sub_type == "DeepCoalMine") {
-                // Rule 2: DeepCoalMine depends on DewateringPower + flood-accelerated diesel backup.
+            } else if (node.sector == Sector::CoalMine || node.sub_type == "DeepCoalMine") {
+                // Rule 2: CoalMine depends on DewateringPower + flood-accelerated diesel backup.
                 const double base_backup = node.backup_power_hours + (mit.mobile_generator ? 16.0 : 0.0);
                 const double eff_backup =
                     (flood_depths[i] > 0.35)
@@ -274,8 +274,8 @@ SimulationResult CascadeEngine::evaluate_internal(
                         cap = std::min(cap, std::clamp(0.42 + 0.42 * rem_frac, 0.32, 0.84));
                     }
                 }
-            } else if (node.sub_type == "RailwayJunction") {
-                // Rule 3: RailwayJunction halts on PowerFeed loss or ControlTelemetry cyber/link failure.
+            } else if (node.sector == Sector::Railway || node.sub_type == "RailwayJunction") {
+                // Rule 3: Railway hub halts on PowerFeed loss or ControlTelemetry cyber/link failure.
                 if (power_sup < 0.45 || ctrl_sup < 0.45 || (node.cyber_compromised && !mit.cyber_isolated)) {
                     cap = std::min(cap, 0.05);
                     ttf = 0.0;
@@ -332,7 +332,7 @@ SimulationResult CascadeEngine::evaluate_internal(
         int fail{0};
         double pop_impacted{0.0};
     };
-    std::array<CityAccum, 6> city_accums{};
+    std::array<CityAccum, kCityCount> city_accums{};
 
     double total_weighted_cap = 0.0;
     double total_weight = 0.0;
@@ -376,7 +376,7 @@ SimulationResult CascadeEngine::evaluate_internal(
         const double pop_imp = static_cast<double>(node.population_served) * (1.0 - cap);
 
         const std::size_t cidx = static_cast<std::size_t>(node.city);
-        if (cidx < 6) {
+        if (cidx < kCityCount) {
             auto& ca = city_accums[cidx];
             ca.weighted_cap += cap * w;
             ca.total_weight += w;
@@ -399,8 +399,8 @@ SimulationResult CascadeEngine::evaluate_internal(
     result.corridor_resilience_index =
         (total_weight > 0.0) ? std::clamp((total_weighted_cap / total_weight) * 100.0, 0.0, 100.0) : 100.0;
 
-    result.city_summaries.reserve(6);
-    for (std::size_t c = 0; c < 6; ++c) {
+    result.city_summaries.reserve(kCityCount);
+    for (std::size_t c = 0; c < kCityCount; ++c) {
         const auto& ca = city_accums[c];
         const double res = (ca.total_weight > 0.0) ? (ca.weighted_cap / ca.total_weight) * 100.0 : 100.0;
         result.city_summaries.push_back(CitySummary{
@@ -637,7 +637,7 @@ std::vector<PermanentBlueprint> CascadeEngine::generate_permanent_blueprints(
         const auto& raw = raw_nodes[outcome.node_index];
         const bool stressed = (outcome.status != NodeStatus::Operational);
 
-        if (raw.cyber_compromised || (raw.sub_type == "RailwayJunction" && stressed)) {
+        if (raw.cyber_compromised || ((raw.sector == Sector::Railway || raw.sub_type == "RailwayJunction") && stressed)) {
             cyber_rail_nodes.push_back(raw.id);
         }
         if (raw.sector == Sector::PowerGrid && outcome.flood_depth_m > 0.35) {
@@ -646,7 +646,7 @@ std::vector<PermanentBlueprint> CascadeEngine::generate_permanent_blueprints(
         if ((raw.sector == Sector::HospitalOxygenTank || raw.sector == Sector::Healthcare) && stressed) {
             oxygen_hospital_nodes.push_back(raw.id);
         }
-        if (raw.sub_type == "DeepCoalMine" && (stressed || outcome.flood_depth_m > 0.35)) {
+        if ((raw.sector == Sector::CoalMine || raw.sub_type == "DeepCoalMine") && (stressed || outcome.flood_depth_m > 0.35)) {
             coal_mine_nodes.push_back(raw.id);
         }
         if (raw.sector == Sector::TransportCorridor && outcome.flood_depth_m > 0.35) {

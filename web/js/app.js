@@ -6,14 +6,15 @@ import { TelemetrySimulator } from "./telemetry_simulator.js";
 import { WasmBridge } from "./wasm_bridge.js";
 
 const SECTORS = [
-    ["PowerGrid", "#f59e0b", "Power Grid"],
-    ["WaterSupply", "#38bdf8", "Water Supply"],
-    ["Telecom", "#a78bfa", "Telecom"],
-    ["Healthcare", "#f43f5e", "Healthcare"],
-    ["HospitalOxygenTank", "#fb7185", "O2 Tanks"],
-    ["EmergencyComms", "#2dd4bf", "Emergency EOC"],
-    ["TransportCorridor", "#facc15", "Roads & Bridges"],
-    ["RailwayAndMine", "#fb923c", "Rail & Mines"]
+    ["PowerGrid", "#f97316", "Power Grid"],
+    ["WaterSupply", "#facc15", "Water Supply"],
+    ["Telecom", "#a855f7", "Telecom"],
+    ["Healthcare", "#22c55e", "Hospitals"],
+    ["HospitalOxygenTank", "#ffffff", "O2/Gas Tankers"],
+    ["EmergencyComms", "#ef4444", "Emergency EOC"],
+    ["TransportCorridor", "#94a3b8", "Roads & Bridges", "#ec4899"],
+    ["Railway", "#b4692e", "Railways"],
+    ["CoalMine", "#090d16", "Coal Mines"]
 ];
 
 class GeoResQApp {
@@ -270,12 +271,15 @@ class GeoResQApp {
     renderSectorToggles() {
         const host = document.getElementById("sector-toggles");
         host.innerHTML = "";
-        for (const [sectorKey, color, label] of SECTORS) {
+        for (const [sectorKey, color, label, altColor] of SECTORS) {
             const lbl = document.createElement("label");
             lbl.className = "sector-item";
+            const secondDot = altColor
+                ? `<span class="dot" style="background:${altColor};${altColor === "#090d16" ? "border:1.5px solid #e2e8f0;" : ""}"></span>`
+                : "";
             lbl.innerHTML = `
                 <input type="checkbox" checked data-sector="${sectorKey}" />
-                <span class="dot" style="background:${color}"></span>
+                <span class="dot" style="background:${color}${color === "#090d16" ? ";border:1.5px solid #e2e8f0;" : ""}"></span>${secondDot}
                 <span>${label}</span>
             `;
             lbl.querySelector("input").addEventListener("change", (e) => {
@@ -395,7 +399,7 @@ class GeoResQApp {
                 Flood: <strong>${info.flood_depth_m.toFixed(2)}m</strong> ·
                 PGA: <strong>${info.pga_g.toFixed(2)}g</strong>
                 ${info.sector === "HospitalOxygenTank" ? `<br/>O₂ Left: <strong>${info.oxygen_hours_left.toFixed(1)}h</strong>` : ""}
-                ${info.sub_type === "DeepCoalMine" ? `<br/>Dewatering TTF: <strong>${info.time_to_failure_h.toFixed(1)}h</strong>` : ""}
+                ${(info.sector === "CoalMine" || info.sub_type === "DeepCoalMine") ? `<br/>Dewatering TTF: <strong>${info.time_to_failure_h.toFixed(1)}h</strong>` : ""}
             </div>
             <div class="muted">Upstream deps: ${info.upstream.length} · Downstream reach: ${info.downstream.length}</div>
             <div class="btn-row" style="margin-top:6px;">
@@ -450,7 +454,7 @@ class GeoResQApp {
         const steps = [
             {
                 title: "Step 1/5 — Nominal Corridor Baseline",
-                desc: "All 60 Paschim Bardhaman assets across 8 sectors & 6 cities are operational.",
+                desc: "All 57 corridor assets across 9 sectors & 7 zones (including Jharia Coalfield) are operational.",
                 run: () => {
                     bypassToggle.checked = false;
                     this.bridge.setGuardrailEnabled(true);
@@ -468,7 +472,7 @@ class GeoResQApp {
             },
             {
                 title: "Step 3/5 — Guardrail Bypass (Unprotected AI Panic)",
-                desc: "Simulating unprotected AI: GPS poisoning + fake Asansol Hospital flood + Andal Railway replay cause false hospital & rail collapse!",
+                desc: "Simulating unprotected AI: GPS poisoning + fake Asansol Hospital flood + Asansol Railway replay cause false hospital & rail collapse!",
                 run: () => {
                     bypassToggle.checked = true;
                     this.bridge.setGuardrailEnabled(false);

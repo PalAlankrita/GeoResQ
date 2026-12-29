@@ -158,14 +158,14 @@ export class TelemetrySimulator {
         }
 
         if (kind === "mine_dewatering_spoof") {
-            const mine = this.nodesById.get("mine-chinakuri");
-            const pwr = this.nodesById.get("pwr-iisco-burnpur");
+            const mine = this.nodesById.get("mine-asansol");
+            const pwr = this.nodesById.get("pwr-kanyapur-220");
             return this.pushBatch([
                 {
                     packet_id: this.nextPacketId++,
                     node_id: pwr.id, city: pwr.city,
                     reported_lat: pwr.lat, reported_lon: pwr.lon,
-                    flood_depth_m: 0.14, pga_g: 0.01, grid_voltage_kv: 132.0, timestamp_sec: ts()
+                    flood_depth_m: 0.14, pga_g: 0.01, grid_voltage_kv: 220.0, timestamp_sec: ts()
                 },
                 {
                     packet_id: this.nextPacketId++,
@@ -177,7 +177,7 @@ export class TelemetrySimulator {
         }
 
         if (kind === "railway_replay") {
-            const rail = this.nodesById.get("rly-andal-jn");
+            const rail = this.nodesById.get("rly-asansol-jn");
             const batch = [];
             for (let i = 0; i < 6; i++) {
                 batch.push({
@@ -186,9 +186,9 @@ export class TelemetrySimulator {
                     city: rail.city,
                     reported_lat: rail.lat,
                     reported_lon: rail.lon,
-                    flood_depth_m: 0.15,
+                    flood_depth_m: 0.10,
                     pga_g: 0.01,
-                    grid_voltage_kv: 0.0,
+                    grid_voltage_kv: 25.0,
                     timestamp_sec: i === 5 ? this.nextTs - 2 : ts()
                 });
             }

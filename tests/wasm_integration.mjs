@@ -18,7 +18,7 @@ const telemetryFeed = JSON.parse(
 
 const mod = await createGeoResQModule();
 
-// 1. Load datasets and validate 8 sectors / 6 cities
+// 1. Load datasets and validate 9 sectors / 7 zones
 assert.equal(mod.loadDatasets(nodesGeoJson, edgesGeoJson, floodZonesGeoJson), true);
 const nominal = JSON.parse(mod.runSimulation(JSON.stringify({
     river_surge_m: 0.0,
@@ -27,22 +27,24 @@ const nominal = JSON.parse(mod.runSimulation(JSON.stringify({
     city_filter: "All"
 })));
 
-assert.equal(nominal.nodes.length, 60);
-assert.equal(nominal.edges.length, 114);
-assert.equal(nominal.city_summaries.length, 6);
+assert.equal(nominal.nodes.length, 57);
+assert.equal(nominal.edges.length, 110);
+assert.equal(nominal.city_summaries.length, 7);
 assert.ok(nominal.corridor_resilience_index > 99.0);
 
 const sectors = new Set(nominal.nodes.map((n) => n.sector));
 const cities = new Set(nominal.nodes.map((n) => n.city));
-assert.equal(sectors.size, 8);
-assert.equal(cities.size, 6);
+assert.equal(sectors.size, 9);
+assert.ok(sectors.has("Railway") && sectors.has("CoalMine") && !sectors.has("RailwayAndMine"));
+assert.equal(cities.size, 7);
+assert.ok(cities.has("Jharia"));
 
 // 2. Shared Linear Memory (HEAPF64) zero-copy parity verification
 const ptrBytes = mod.getNodeStateBufferPtr();
 const stride = mod.getNodeStateBufferStrideDoubles();
 const count = mod.getNodeCount();
 assert.equal(stride, 8);
-assert.equal(count, 60);
+assert.equal(count, 57);
 const baseF64 = ptrBytes >> 3;
 for (let i = 0; i < count; i++) {
     const off = baseF64 + i * stride;
@@ -99,7 +101,7 @@ const panicSim = JSON.parse(mod.runSimulation(JSON.stringify({
     city_filter: "All"
 })));
 const panicHosp = panicSim.nodes.find((n) => n.id === "hlt-asansol-dh");
-const panicRail = panicSim.nodes.find((n) => n.id === "rly-andal-jn");
+const panicRail = panicSim.nodes.find((n) => n.id === "rly-asansol-jn");
 assert.ok(panicHosp.status_code >= 1);
 assert.equal(panicRail.status_code, 2);
 
@@ -111,7 +113,7 @@ const recoveredSim = JSON.parse(mod.runSimulation(JSON.stringify({
     city_filter: "All"
 })));
 const recHosp = recoveredSim.nodes.find((n) => n.id === "hlt-asansol-dh");
-const recRail = recoveredSim.nodes.find((n) => n.id === "rly-andal-jn");
+const recRail = recoveredSim.nodes.find((n) => n.id === "rly-asansol-jn");
 const guardStats = JSON.parse(mod.getGuardrailStats());
 assert.equal(recHosp.status_code, 0);
 assert.notEqual(recRail.status_code, 2);
@@ -131,7 +133,7 @@ assert.equal(bench.iterations, 25);
 assert.ok(bench.elapsed_ms > 0);
 
 console.log(
-    `[OK] Node WASM integration passed: 60 nodes, 8 sectors, 6 cities, HEAPF64 verified, ` +
+    `[OK] Node WASM integration passed: 57 nodes, 9 sectors, 7 zones, HEAPF64 verified, ` +
     `₹5Cr optimizer protected ${Math.round(opt.total_population_protected)} people, ` +
     `bench=${bench.elapsed_ms.toFixed(2)}ms (25 iters).`
 );

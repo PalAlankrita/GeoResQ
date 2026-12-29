@@ -17,7 +17,7 @@ export class MapController {
             scenario: { river_surge_m: 0, earthquake_mw: 0, epicenter_lat: 23.63, epicenter_lon: 87.05 },
             visibleSectors: new Set([
                 "PowerGrid", "WaterSupply", "Telecom", "Healthcare",
-                "HospitalOxygenTank", "EmergencyComms", "TransportCorridor", "RailwayAndMine"
+                "HospitalOxygenTank", "EmergencyComms", "TransportCorridor", "Railway", "CoalMine"
             ]),
             cityFilter: "All",
             selectedNodeId: null,
@@ -88,21 +88,29 @@ export class MapController {
                     type: "fill",
                     source: "corridor-context",
                     filter: ["==", ["get", "category"], "city_boundary"],
-                    paint: { "fill-color": "#1e3a5f", "fill-opacity": 0.14 }
+                    paint: {
+                        "fill-color": "#94a3b8",
+                        "fill-opacity": 0.07
+                    }
                 },
                 {
                     id: "city-zones-outline",
                     type: "line",
                     source: "corridor-context",
                     filter: ["==", ["get", "category"], "city_boundary"],
-                    paint: { "line-color": "#60a5fa", "line-opacity": 0.35, "line-dasharray": [3, 3] }
+                    paint: {
+                        "line-color": "#64748b",
+                        "line-width": 1.4,
+                        "line-opacity": 0.55,
+                        "line-dasharray": [4, 3]
+                    }
                 },
                 {
                     id: "flood-zones-fill",
                     type: "fill",
                     source: "flood-zones",
                     paint: {
-                        "fill-color": "#0ea5e9",
+                        "fill-color": "#3b82f6",
                         "fill-opacity": ["coalesce", ["get", "active_opacity"], 0.06]
                     }
                 },
@@ -110,21 +118,50 @@ export class MapController {
                     id: "flood-zones-outline",
                     type: "line",
                     source: "flood-zones",
-                    paint: { "line-color": "#38bdf8", "line-width": 1.4, "line-opacity": 0.45 }
+                    paint: {
+                        "line-color": "#3b82f6",
+                        "line-width": 1.6,
+                        "line-opacity": ["coalesce", ["get", "active_line_opacity"], 0.1]
+                    }
+                },
+                {
+                    id: "rivers-casing",
+                    type: "line",
+                    source: "corridor-context",
+                    filter: ["==", ["get", "category"], "river"],
+                    layout: { "line-cap": "round", "line-join": "round" },
+                    paint: { "line-color": "#172554", "line-width": 8.0, "line-opacity": 0.78 }
                 },
                 {
                     id: "rivers-line",
                     type: "line",
                     source: "corridor-context",
                     filter: ["==", ["get", "category"], "river"],
-                    paint: { "line-color": "#0ea5e9", "line-width": 3.5, "line-opacity": 0.72 }
+                    layout: { "line-cap": "round", "line-join": "round" },
+                    paint: { "line-color": "#3b82f6", "line-width": 4.4, "line-opacity": 0.92 }
+                },
+                {
+                    id: "nh19-casing",
+                    type: "line",
+                    source: "corridor-context",
+                    filter: ["==", ["get", "category"], "highway"],
+                    layout: { "line-cap": "round", "line-join": "round" },
+                    paint: { "line-color": "#1c2432", "line-width": 7.2, "line-opacity": 0.95 }
                 },
                 {
                     id: "nh19-line",
                     type: "line",
                     source: "corridor-context",
                     filter: ["==", ["get", "category"], "highway"],
-                    paint: { "line-color": "#facc15", "line-width": 2.2, "line-opacity": 0.55, "line-dasharray": [4, 3] }
+                    layout: { "line-cap": "round", "line-join": "round" },
+                    paint: { "line-color": "#94a3b8", "line-width": 3.4, "line-opacity": 0.92 }
+                },
+                {
+                    id: "nh19-lane-dash",
+                    type: "line",
+                    source: "corridor-context",
+                    filter: ["==", ["get", "category"], "highway"],
+                    paint: { "line-color": "#e2e8f0", "line-width": 1.0, "line-opacity": 0.62, "line-dasharray": [4, 4] }
                 },
                 {
                     id: "dep-edges-line",
@@ -135,10 +172,20 @@ export class MapController {
                             "case",
                             ["==", ["get", "severed"], true], "#ef4444",
                             ["<", ["get", "delivered_capacity"], 0.75], "#f59e0b",
-                            "#64748b"
+                            "#475569"
                         ],
-                        "line-width": ["case", ["==", ["get", "severed"], true], 2.2, 1.0],
-                        "line-opacity": ["case", ["==", ["get", "severed"], true], 0.85, 0.35]
+                        "line-width": [
+                            "case",
+                            ["==", ["get", "severed"], true], 2.5,
+                            ["<", ["get", "delivered_capacity"], 0.75], 1.8,
+                            0.7
+                        ],
+                        "line-opacity": [
+                            "case",
+                            ["==", ["get", "severed"], true], 0.88,
+                            ["<", ["get", "delivered_capacity"], 0.75], 0.72,
+                            0.12
+                        ]
                     }
                 },
                 {
@@ -163,20 +210,38 @@ export class MapController {
                     }
                 },
                 {
+                    id: "infra-nodes-shield",
+                    type: "circle",
+                    source: "infra-nodes",
+                    filter: ["==", ["get", "mitigated"], true],
+                    paint: {
+                        "circle-radius": 13.5,
+                        "circle-color": "rgba(255, 255, 255, 0.14)",
+                        "circle-stroke-width": 2.6,
+                        "circle-stroke-color": "#ffffff"
+                    }
+                },
+                {
                     id: "infra-nodes-circle",
                     type: "circle",
                     source: "infra-nodes",
                     paint: {
-                        "circle-radius": ["case", ["==", ["get", "is_critical_spof_candidate"], true], 7.5, 6.0],
+                        "circle-radius": ["case", ["==", ["get", "is_bridge"], true], 9.2, ["==", ["get", "is_critical_spof_candidate"], true], 8.4, 7.2],
                         "circle-color": ["get", "sector_color"],
                         "circle-opacity": ["coalesce", ["get", "node_opacity"], 1.0],
-                        "circle-stroke-width": 2.5,
+                        "circle-stroke-width": [
+                            "match",
+                            ["get", "status_code"],
+                            2, 3.4,
+                            1, 3.0,
+                            1.4
+                        ],
                         "circle-stroke-color": [
                             "match",
                             ["get", "status_code"],
-                            2, "#ef4444",
-                            1, "#f59e0b",
-                            "#22c55e"
+                            2, "#ff1e42",
+                            1, "#fbbf24",
+                            ["case", ["==", ["get", "is_coal_mine"], true], "#e2e8f0", "#0f172a"]
                         ]
                     }
                 }
@@ -189,8 +254,8 @@ export class MapController {
             const map = new window.maplibregl.Map({
                 container: this.container,
                 style: this.buildOfflineStyle(),
-                center: [87.11, 23.635],
-                zoom: 10.2,
+                center: [87.05, 23.635],
+                zoom: 9.85,
                 attributionControl: false
             });
 
@@ -202,6 +267,7 @@ export class MapController {
                 clearTimeout(timer);
                 this.map = map;
                 map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+                this.addOfflineContextLabels(map);
 
                 const popup = new window.maplibregl.Popup({ closeButton: false, closeOnClick: false });
                 map.on("mouseenter", "infra-nodes-circle", (e) => {
@@ -242,16 +308,62 @@ export class MapController {
         });
     }
 
+    addOfflineContextLabels(map) {
+        const cityColors = {
+            Jharia: "#e2e8f0",
+            Asansol: "#e2e8f0",
+            Burnpur: "#e2e8f0",
+            Jamuria: "#e2e8f0",
+            Raniganj: "#e2e8f0",
+            Andal: "#e2e8f0",
+            Durgapur: "#e2e8f0"
+        };
+        for (const feat of this.datasets.corridorContext.features) {
+            const p = feat.properties;
+            if (p.category === "city_boundary" && feat.geometry.type === "Polygon") {
+                const ring = feat.geometry.coordinates[0];
+                let lonSum = 0, latMax = -90;
+                for (let i = 0; i < ring.length - 1; i++) {
+                    lonSum += ring[i][0];
+                    if (ring[i][1] > latMax) latMax = ring[i][1];
+                }
+                const cLon = lonSum / (ring.length - 1);
+                const el = document.createElement("div");
+                el.className = "map-badge-city";
+                const col = cityColors[p.city] || "#93c5fd";
+                el.style.color = col;
+                el.style.border = `1px solid ${col}`;
+                el.textContent = p.city.toUpperCase();
+                new window.maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([cLon, latMax + 0.002]).addTo(map);
+            } else if (p.category === "river" && feat.geometry.type === "LineString") {
+                const coords = feat.geometry.coordinates;
+                const mid = coords[Math.floor(coords.length / 2)];
+                const el = document.createElement("div");
+                el.className = "map-badge-river";
+                el.textContent = p.name;
+                new window.maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([mid[0], mid[1] + 0.003]).addTo(map);
+            } else if (p.category === "highway" && feat.geometry.type === "LineString") {
+                const coords = feat.geometry.coordinates;
+                const mid = coords[Math.floor(coords.length * 0.45)];
+                const el = document.createElement("div");
+                el.className = "map-badge-road";
+                el.textContent = "NH-19 HIGHWAY";
+                new window.maplibregl.Marker({ element: el, anchor: "top" }).setLngLat([mid[0], mid[1] - 0.004]).addTo(map);
+            }
+        }
+    }
+
     buildStyledNodesGeoJson() {
         const colors = {
-            PowerGrid: "#f59e0b",
-            WaterSupply: "#38bdf8",
-            Telecom: "#a78bfa",
-            Healthcare: "#f43f5e",
-            HospitalOxygenTank: "#fb7185",
-            EmergencyComms: "#2dd4bf",
-            TransportCorridor: "#facc15",
-            RailwayAndMine: "#fb923c"
+            PowerGrid: "#f97316",
+            WaterSupply: "#facc15",
+            Telecom: "#a855f7",
+            Healthcare: "#22c55e",
+            HospitalOxygenTank: "#ffffff",
+            EmergencyComms: "#ef4444",
+            TransportCorridor: "#94a3b8",
+            Railway: "#b4692e",
+            CoalMine: "#090d16"
         };
         const outMap = new Map();
         if (this.lastState.simState?.nodes) {
@@ -259,23 +371,47 @@ export class MapController {
         }
         return {
             type: "FeatureCollection",
-            features: this.datasets.nodes.features
-                .filter((f) => this.lastState.visibleSectors.has(f.properties.sector))
-                .map((f) => {
-                    const p = f.properties;
-                    const o = outMap.get(p.id);
-                    const dimmed = this.lastState.cityFilter !== "All" && p.city !== this.lastState.cityFilter;
-                    return {
-                        ...f,
-                        properties: {
-                            ...p,
-                            sector_color: colors[p.sector] || "#38bdf8",
-                            status_code: o ? o.status_code : 0,
-                            capacity: o ? o.capacity : 1.0,
-                            node_opacity: dimmed ? 0.25 : 1.0
+            features: (() => {
+                const placed = [];
+                return this.datasets.nodes.features
+                    .filter((f) => this.lastState.visibleSectors.has(f.properties.sector))
+                    .map((f) => {
+                        const p = f.properties;
+                        const o = outMap.get(p.id);
+                        const isBridge = p.sub_type === "RiverBridge";
+                        const dimmed = this.lastState.cityFilter !== "All" && p.city !== this.lastState.cityFilter;
+                        let [lon, lat] = f.geometry.coordinates;
+                        if (!isBridge) {
+                            let bump = 0;
+                            for (const prev of placed) {
+                                if (Math.hypot(lon - prev[0], lat - prev[1]) < 0.0052) bump++;
+                            }
+                            if (bump > 0) {
+                                const ang = bump * 2.39996;
+                                const rad = 0.0028 + bump * 0.0014;
+                                lon += Math.cos(ang) * rad;
+                                lat += Math.sin(ang) * rad * 0.85;
+                            }
                         }
-                    };
-                })
+                        placed.push([lon, lat]);
+                        return {
+                            ...f,
+                            geometry: { type: "Point", coordinates: [lon, lat] },
+                            properties: {
+                                ...p,
+                                is_bridge: isBridge,
+                                mitigated: this.lastState.mitigatedNodeIds?.has(p.id) || false,
+                                sector_color: isBridge
+                                    ? "#ec4899"
+                                    : (p.sector === "CoalMine" || p.sub_type === "DeepCoalMine" ? "#090d16" : (colors[p.sector] || "#94a3b8")),
+                                is_coal_mine: p.sector === "CoalMine" || p.sub_type === "DeepCoalMine",
+                                status_code: o ? o.status_code : 0,
+                                capacity: o ? o.capacity : 1.0,
+                                node_opacity: dimmed ? 0.25 : 1.0
+                            }
+                        };
+                    });
+            })()
         };
     }
 
@@ -344,7 +480,8 @@ export class MapController {
         }
         if (this.map) {
             const centers = {
-                All: [[87.11, 23.635], 10.2],
+                All: [[87.05, 23.635], 9.85],
+                Jharia: [[86.79, 23.755], 11.7],
                 Asansol: [[86.968, 23.695], 11.7],
                 Burnpur: [[86.932, 23.652], 12.1],
                 Jamuria: [[87.072, 23.732], 11.5],
@@ -376,8 +513,9 @@ export class MapController {
             features: this.datasets.floodZones.features.map((f) => {
                 const trig = f.properties.trigger_surge_m || 1.8;
                 const active = surge > trig;
-                const op = active ? Math.min(0.45, 0.16 + 0.14 * (surge - trig)) : 0.05;
-                return { ...f, properties: { ...f.properties, active_opacity: op } };
+                const op = active ? Math.min(0.45, 0.16 + 0.14 * (surge - trig)) : 0.02;
+                const lineOp = active ? 0.65 : 0.10;
+                return { ...f, properties: { ...f.properties, active_opacity: op, active_line_opacity: lineOp } };
             })
         };
         this.map.getSource("flood-zones")?.setData(fz);

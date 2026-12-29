@@ -25,7 +25,7 @@ export function buildBriefPayload(state) {
     const { scenario, simState, guardStats, quarantineVault, defensePlan, benchmarkResult } = state;
     return {
         generated_at: new Date().toISOString(),
-        disclaimer: "SYNTHETIC CORRIDOR DATA · PRODUCTION ENGINE (Paschim Bardhaman Simulation)",
+        disclaimer: "Paschim Bardhaman Corridor Resilience Report · Production Engine",
         scenario,
         summary: {
             corridor_resilience_index: Number((simState?.corridor_resilience_index ?? 100).toFixed(2)),

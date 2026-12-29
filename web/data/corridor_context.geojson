@@ -4,6 +4,14 @@
       "geometry": {
         "coordinates": [
           [
+            86.715,
+            23.702
+          ],
+          [
+            86.785,
+            23.682
+          ],
+          [
             86.855,
             23.658
           ],
@@ -94,6 +102,14 @@
       "geometry": {
         "coordinates": [
           [
+            86.71,
+            23.778
+          ],
+          [
+            86.785,
+            23.76
+          ],
+          [
             86.865,
             23.748
           ],
@@ -136,6 +152,42 @@
         "category": "highway",
         "id": "highway-nh19",
         "name": "NH-19 (Grand Trunk Road)"
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              86.725,
+              23.715
+            ],
+            [
+              86.855,
+              23.715
+            ],
+            [
+              86.855,
+              23.795
+            ],
+            [
+              86.725,
+              23.795
+            ],
+            [
+              86.725,
+              23.715
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "category": "city_boundary",
+        "city": "Jharia",
+        "id": "city-jharia",
+        "name": "Jharia"
       },
       "type": "Feature"
     },

@@ -14,7 +14,7 @@ export class DataAdapter {
     }
 
     getModeLabel() {
-        return "SYNTHETIC CORRIDOR DATA · PRODUCTION ENGINE";
+        return "PASCHIM BARDHAMAN CORRIDOR · PRODUCTION ENGINE";
     }
 }
 

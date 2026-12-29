@@ -5,14 +5,25 @@
  */
 
 const SECTOR_COLORS = {
-    PowerGrid: "#f59e0b",
-    WaterSupply: "#38bdf8",
-    Telecom: "#a78bfa",
-    Healthcare: "#f43f5e",
-    HospitalOxygenTank: "#fb7185",
-    EmergencyComms: "#2dd4bf",
-    TransportCorridor: "#facc15",
-    RailwayAndMine: "#fb923c"
+    PowerGrid: "#f97316",
+    WaterSupply: "#facc15",
+    Telecom: "#a855f7",
+    Healthcare: "#22c55e",
+    HospitalOxygenTank: "#ffffff",
+    EmergencyComms: "#ef4444",
+    TransportCorridor: "#94a3b8",
+    Railway: "#b4692e",
+    CoalMine: "#090d16"
+};
+
+const CITY_PALETTE = {
+    Jharia: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" },
+    Asansol: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" },
+    Burnpur: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" },
+    Jamuria: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" },
+    Raniganj: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" },
+    Andal: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" },
+    Durgapur: { fill: "rgba(148, 163, 184, 0.08)", stroke: "#94a3b8", text: "#e2e8f0" }
 };
 
 const SECTOR_SHAPES = {
@@ -23,7 +34,8 @@ const SECTOR_SHAPES = {
     HospitalOxygenTank: "hex",
     EmergencyComms: "square",
     TransportCorridor: "ring",
-    RailwayAndMine: "square"
+    Railway: "square",
+    CoalMine: "square"
 };
 
 export class CanvasFallbackMap {
@@ -42,8 +54,8 @@ export class CanvasFallbackMap {
         this.tooltip.className = "map-hover-tooltip hidden";
         this.container.appendChild(this.tooltip);
 
-        // Geographic viewport bounds for Paschim Bardhaman corridor
-        this.centerLon = 87.11;
+        // Geographic viewport bounds for Paschim Bardhaman + Jharia coalfield corridor
+        this.centerLon = 87.05;
         this.centerLat = 23.635;
         this.zoom = 1.0;
 
@@ -79,7 +91,7 @@ export class CanvasFallbackMap {
 
     project(lon, lat) {
         const cosLat = Math.cos((23.635 * Math.PI) / 180);
-        const scale = Math.min(this.width / 0.56, this.height / 0.36) * this.zoom;
+        const scale = Math.min(this.width / 0.72, this.height / 0.38) * this.zoom;
         const x = this.width * 0.5 + (lon - this.centerLon) * cosLat * scale * 1.08;
         const y = this.height * 0.5 - (lat - this.centerLat) * scale;
         return [x, y];
@@ -87,7 +99,7 @@ export class CanvasFallbackMap {
 
     unproject(x, y) {
         const cosLat = Math.cos((23.635 * Math.PI) / 180);
-        const scale = Math.min(this.width / 0.56, this.height / 0.36) * this.zoom;
+        const scale = Math.min(this.width / 0.72, this.height / 0.38) * this.zoom;
         const lon = this.centerLon + (x - this.width * 0.5) / (cosLat * scale * 1.08);
         const lat = this.centerLat - (y - this.height * 0.5) / scale;
         return { lat, lon };
@@ -203,7 +215,8 @@ export class CanvasFallbackMap {
     focusCity(city) {
         this.cityFilter = city || "All";
         const centers = {
-            All: [87.11, 23.635, 1.0],
+            All: [87.05, 23.635, 1.0],
+            Jharia: [86.79, 23.755, 2.3],
             Asansol: [86.968, 23.695, 2.3],
             Burnpur: [86.932, 23.652, 2.6],
             Jamuria: [87.072, 23.732, 2.2],
@@ -278,19 +291,27 @@ export class CanvasFallbackMap {
         const ctx = this.ctx;
         if (!ctx) return;
 
-        // Tactical dark canvas backdrop + coordinate grid
-        ctx.fillStyle = "#060d18";
+        // Terrain & coordinate grid (subtle valley relief + road corridors)
+        ctx.fillStyle = "#080c12";
         ctx.fillRect(0, 0, this.width, this.height);
 
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+        // Subtle topographic northern ridge / river-valley terrain shading
+        const valleyGrad = ctx.createLinearGradient(0, 0, this.width, this.height);
+        valleyGrad.addColorStop(0, "rgba(22, 60, 46, 0.14)");
+        valleyGrad.addColorStop(0.55, "rgba(15, 23, 42, 0.02)");
+        valleyGrad.addColorStop(1, "rgba(30, 58, 138, 0.10)");
+        ctx.fillStyle = valleyGrad;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
         ctx.lineWidth = 1;
-        for (let lon = 86.85; lon <= 87.40; lon += 0.05) {
+        for (let lon = 86.70; lon <= 87.40; lon += 0.05) {
             const [x1, y1] = this.project(lon, 23.44);
             const [x2, y2] = this.project(lon, 23.86);
             ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         }
         for (let lat = 23.45; lat <= 23.85; lat += 0.05) {
-            const [x1, y1] = this.project(86.82, lat);
+            const [x1, y1] = this.project(86.66, lat);
             const [x2, y2] = this.project(87.42, lat);
             ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         }
@@ -301,6 +322,7 @@ export class CanvasFallbackMap {
             if (feat.geometry.type === "Polygon") {
                 const ring = feat.geometry.coordinates[0];
                 const isActive = this.cityFilter === "All" || this.cityFilter === p.city;
+                const cp = CITY_PALETTE[p.city] || { fill: "rgba(148, 163, 184, 0.08)", stroke: "#64748b", text: "#e2e8f0" };
                 ctx.beginPath();
                 ring.forEach(([lon, lat], idx) => {
                     const [x, y] = this.project(lon, lat);
@@ -308,70 +330,118 @@ export class CanvasFallbackMap {
                     else ctx.lineTo(x, y);
                 });
                 ctx.closePath();
-                ctx.fillStyle = isActive ? "rgba(30, 58, 95, 0.14)" : "rgba(15, 23, 42, 0.06)";
+                ctx.fillStyle = isActive ? cp.fill : "rgba(15, 23, 42, 0.05)";
                 ctx.fill();
-                ctx.strokeStyle = isActive ? "rgba(96, 165, 250, 0.35)" : "rgba(71, 85, 105, 0.18)";
-                ctx.setLineDash([4, 4]);
-                ctx.lineWidth = 1;
+                ctx.strokeStyle = isActive ? cp.stroke : "rgba(71, 85, 105, 0.2)";
+                ctx.setLineDash([4, 3]);
+                ctx.lineWidth = isActive ? 1.5 : 1;
                 ctx.stroke();
                 ctx.setLineDash([]);
 
-                // City label at polygon centroid
-                let cLon = 0, cLat = 0;
-                for (let k = 0; k < ring.length - 1; k++) { cLon += ring[k][0]; cLat += ring[k][1]; }
+                // City label at top edge
+                let cLon = 0, maxLat = -90;
+                for (let k = 0; k < ring.length - 1; k++) {
+                    cLon += ring[k][0];
+                    if (ring[k][1] > maxLat) maxLat = ring[k][1];
+                }
                 cLon /= ring.length - 1;
-                cLat /= ring.length - 1;
-                const [lx, ly] = this.project(cLon, cLat);
-                ctx.fillStyle = isActive ? "rgba(186, 230, 253, 0.72)" : "rgba(100, 116, 139, 0.45)";
-                ctx.font = "700 12px Inter, Segoe UI, sans-serif";
+                const [lx, ly] = this.project(cLon, maxLat);
+                ctx.fillStyle = isActive ? cp.text : "rgba(100, 116, 139, 0.45)";
+                ctx.font = "800 11px Inter, Segoe UI, sans-serif";
                 ctx.textAlign = "center";
-                ctx.fillText(p.city.toUpperCase(), lx, ly - 16);
+                ctx.fillText(p.city.toUpperCase(), lx, ly - 5);
             }
         }
 
-        // Flood zones (reactive to river_surge_m)
+        // Flood zones (reactive smooth river-basin contours, not sharp rigid boxes)
         const surge = this.scenario?.river_surge_m || 0;
         for (const feat of this.datasets.floodZones.features) {
             const p = feat.properties;
             const ring = feat.geometry.coordinates[0];
             const active = surge > (p.trigger_surge_m || 1.8);
             const intensity = active ? Math.min(1, (surge - p.trigger_surge_m) / 2.2) : 0;
-            ctx.beginPath();
-            ring.forEach(([lon, lat], idx) => {
-                const [x, y] = this.project(lon, lat);
-                if (idx === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            });
-            ctx.closePath();
+            const pts = ring.slice(0, -1).map(([lon, lat]) => this.project(lon, lat));
+            if (pts.length >= 3) {
+                ctx.beginPath();
+                const lastMidX = (pts[pts.length - 1][0] + pts[0][0]) / 2;
+                const lastMidY = (pts[pts.length - 1][1] + pts[0][1]) / 2;
+                ctx.moveTo(lastMidX, lastMidY);
+                for (let k = 0; k < pts.length; k++) {
+                    const nxt = pts[(k + 1) % pts.length];
+                    const mx = (pts[k][0] + nxt[0]) / 2;
+                    const my = (pts[k][1] + nxt[1]) / 2;
+                    ctx.quadraticCurveTo(pts[k][0], pts[k][1], mx, my);
+                }
+                ctx.closePath();
+            }
             ctx.fillStyle = active
-                ? `rgba(14, 165, 233, ${0.16 + 0.28 * intensity})`
-                : "rgba(56, 189, 248, 0.05)";
+                ? `rgba(59, 130, 246, ${0.20 + 0.28 * intensity})`
+                : "rgba(59, 130, 246, 0.04)";
             ctx.fill();
-            ctx.strokeStyle = active ? "rgba(56, 189, 248, 0.78)" : "rgba(56, 189, 248, 0.2)";
-            ctx.lineWidth = active ? 1.8 : 1;
+            ctx.strokeStyle = active ? "rgba(96, 165, 250, 0.85)" : "rgba(59, 130, 246, 0.22)";
+            ctx.lineWidth = active ? 1.8 : 0.9;
             ctx.stroke();
         }
 
-        // Rivers & NH-19 highway
+        // Rivers (with dark riverbed casing) & NH-19 realistic dual carriageway
         for (const feat of this.datasets.corridorContext.features) {
             if (feat.geometry.type !== "LineString") continue;
             const cat = feat.properties.category;
-            ctx.beginPath();
-            feat.geometry.coordinates.forEach(([lon, lat], idx) => {
-                const [x, y] = this.project(lon, lat);
-                if (idx === 0) ctx.moveTo(x, y);
-                else ctx.lineTo(x, y);
-            });
+            const pts = feat.geometry.coordinates.map(([lon, lat]) => this.project(lon, lat));
+            const traceSmooth = () => {
+                ctx.beginPath();
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                for (let i = 1; i < pts.length - 1; i++) {
+                    const xc = (pts[i][0] + pts[i + 1][0]) / 2;
+                    const yc = (pts[i][1] + pts[i + 1][1]) / 2;
+                    ctx.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc);
+                }
+                ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+            };
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
             if (cat === "river") {
-                ctx.strokeStyle = surge > 2.0 ? "rgba(56, 189, 248, 0.9)" : "rgba(14, 165, 233, 0.55)";
-                ctx.lineWidth = surge > 2.0 ? 5.5 : 3.5;
+                traceSmooth();
+                ctx.strokeStyle = "rgba(23, 37, 84, 0.82)";
+                ctx.lineWidth = surge > 2.0 ? 9.5 : 7.2;
+                ctx.stroke();
+
+                traceSmooth();
+                ctx.strokeStyle = surge > 2.0 ? "rgba(59, 130, 246, 0.98)" : "rgba(59, 130, 246, 0.88)";
+                ctx.lineWidth = surge > 2.0 ? 6.0 : 4.2;
+                ctx.stroke();
+                ctx.setLineDash([]);
+                const mid = feat.geometry.coordinates[Math.floor(feat.geometry.coordinates.length / 2)];
+                const [rx, ry] = this.project(mid[0], mid[1]);
+                ctx.fillStyle = "#60a5fa";
+                ctx.font = "italic 700 10.5px Segoe UI, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(feat.properties.name, rx, ry - 9);
             } else {
-                ctx.strokeStyle = "rgba(250, 204, 21, 0.45)";
-                ctx.lineWidth = 2.2;
-                ctx.setLineDash([7, 5]);
+                traceSmooth();
+                ctx.strokeStyle = "#1c2432";
+                ctx.lineWidth = 6.8;
+                ctx.stroke();
+
+                traceSmooth();
+                ctx.strokeStyle = "#94a3b8";
+                ctx.lineWidth = 3.2;
+                ctx.stroke();
+
+                traceSmooth();
+                ctx.strokeStyle = "rgba(241, 245, 249, 0.65)";
+                ctx.lineWidth = 1.0;
+                ctx.setLineDash([6, 6]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                const mid = feat.geometry.coordinates[Math.floor(feat.geometry.coordinates.length * 0.45)];
+                const [hx, hy] = this.project(mid[0], mid[1]);
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "700 10px Segoe UI, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("NH-19 HIGHWAY", hx, hy + 14);
             }
-            ctx.stroke();
-            ctx.setLineDash([]);
         }
 
         // Seismic epicenter & PGA rings
@@ -423,15 +493,15 @@ export class CanvasFallbackMap {
             ctx.moveTo(sx, sy);
             ctx.lineTo(dx, dy);
             if (severed) {
-                ctx.strokeStyle = "rgba(239, 68, 68, 0.85)";
-                ctx.lineWidth = 2.0;
+                ctx.strokeStyle = "rgba(239, 68, 68, 0.88)";
+                ctx.lineWidth = 2.2;
                 ctx.setLineDash([5, 4]);
             } else if (degraded) {
-                ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
-                ctx.lineWidth = 1.4;
+                ctx.strokeStyle = "rgba(245, 158, 11, 0.70)";
+                ctx.lineWidth = 1.6;
             } else {
-                ctx.strokeStyle = "rgba(100, 116, 139, 0.22)";
-                ctx.lineWidth = 0.9;
+                ctx.strokeStyle = "rgba(100, 116, 139, 0.11)";
+                ctx.lineWidth = 0.7;
             }
             ctx.stroke();
             ctx.setLineDash([]);
@@ -479,17 +549,24 @@ export class CanvasFallbackMap {
 
             const out = outcomeMap.get(p.id);
             const statusCode = out ? out.status_code : 0;
-            const statusColor = statusCode === 2 ? "#ef4444" : statusCode === 1 ? "#f59e0b" : "#22c55e";
-            const fillColor = SECTOR_COLORS[p.sector] || "#38bdf8";
+            const isCoal = p.sector === "CoalMine" || p.sub_type === "DeepCoalMine";
+            const statusColor = statusCode === 2 ? "#ff1e42" : statusCode === 1 ? "#fbbf24" : (isCoal ? "#e2e8f0" : "#0f172a");
+            const strokeW = statusCode >= 1 ? 3.2 : (isCoal ? 2.0 : 1.5);
+            const fillColor = p.sub_type === "RiverBridge"
+                ? "#ec4899"
+                : (isCoal ? "#090d16" : (SECTOR_COLORS[p.sector] || "#94a3b8"));
+            const shapeName = p.sub_type === "RiverBridge" ? "diamond" : (SECTOR_SHAPES[p.sector] || "circle");
 
             ctx.globalAlpha = cityDimmed ? 0.25 : 1.0;
 
             if (this.mitigatedNodeIds.has(p.id)) {
                 ctx.beginPath();
                 ctx.arc(nx, ny, 13, 0, Math.PI * 2);
-                ctx.strokeStyle = "#38bdf8";
-                ctx.lineWidth = 2.2;
+                ctx.setLineDash([4, 2]);
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 2.4;
                 ctx.stroke();
+                ctx.setLineDash([]);
             }
 
             if (this.selectedNodeId === p.id) {
@@ -508,8 +585,8 @@ export class CanvasFallbackMap {
                 ctx.stroke();
             }
 
-            const r = p.is_critical_spof_candidate ? 7.2 : 5.6;
-            this.drawShape(ctx, SECTOR_SHAPES[p.sector] || "circle", nx, ny, r, fillColor, statusColor, 2.4);
+            const r = p.sub_type === "RiverBridge" ? 8.6 : (p.is_critical_spof_candidate ? 7.8 : 6.4);
+            this.drawShape(ctx, shapeName, nx, ny, r, fillColor, statusColor, strokeW);
         }
         ctx.globalAlpha = 1.0;
     }
