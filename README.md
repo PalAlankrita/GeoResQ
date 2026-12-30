@@ -87,6 +87,13 @@ All infrastructure nodes carry a `"city"` tag (`Jharia`, `Asansol`, `Burnpur`, `
 
 ---
 
+# Documentation & Schema
+
+- **Telemetry Packet Schema:** [schemas/telemetry_packet.schema.json](schemas/telemetry_packet.schema.json) — JSON Schema (Draft 2020-12) defining required fields, corridor geofence bounds, and physical limits for incoming telemetry packets.
+- **Threat & Failure Model:** [docs/threat_and_failure_model.md](docs/threat_and_failure_model.md) — Maps the six-stage anomaly detection checks, false-positive traps, browser/WASM failure modes, and safe quarantine fallback behavior.
+
+---
+
 # License
 
 **Copyright © 2026 Alankrita. All Rights Reserved.**
