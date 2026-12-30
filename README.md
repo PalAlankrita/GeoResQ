@@ -81,16 +81,36 @@ All infrastructure nodes carry a `"city"` tag (`Jharia`, `Asansol`, `Burnpur`, `
 
 ---
 
-# Tech Stack
+# Threat and Failure
 
-![GeoResQ Tech Stack](assets/tech-stack-table.svg)
+GeoResQ validates every incoming telemetry packet against strict corridor bounds and a six-stage anomaly detection pipeline before updating live infrastructure state.
+
+### Telemetry Validation Bounds
+- **Required Fields:** `packet_id` (`≥ 1`), `node_id`, `timestamp_sec` (`≥ 0`, strictly increasing), `reported_lat`, `reported_lon`, `flood_depth_m`, `pga_g`, `grid_voltage_kv`
+- **Corridor Geofence:** Latitude `23.44°N – 23.86°N`, Longitude `86.66°E – 87.42°E` across the 7 corridor zones (`Asansol`, `Burnpur`, `Jamuria`, `Raniganj`, `Andal`, `Durgapur`, `Jharia`)
+- **Physical Limits:** Flood depth `0.0 – 6.5 m`, seismic PGA `0.0 – 1.5 g`, grid voltage `0.0 – 400.0 kV`
+
+### Six-Stage Telemetry Guardrail
+
+| Stage | Check | Threshold / Logic | Quarantine Tag |
+| :---: | :--- | :--- | :--- |
+| **1** | Schema & Geofence Envelope | Finite numeric fields, registered `node_id`, inside `23.44°N–23.86°N`, `86.66°E–87.42°E` | `GEOFENCE_BREACH` |
+| **2** | GPS Anchor Drift | Haversine distance from registered asset anchor `> 120.0 m` | `GPS_POISONING` |
+| **3** | Replay / Frozen Sensor | Non-monotonic `timestamp_sec` or `≥ 4` identical consecutive payloads | `REPLAY_FROZEN` |
+| **4** | Hard Physics & Terrain | Outside `0.0–6.5 m` flood / `0.0–1.5 g` PGA, or `> 1.8 m` flood on dry terrain (`≥ 105.0 m` elevation) | `PHYSICS_IMPLAUSIBLE` |
+| **5** | 2D R-Tree Spatial Consensus | Weighted neighbors within `4,500 m`; rejects `> 1.50 m` flood delta or `> 0.25 g` PGA delta | `SPATIAL_CONSENSUS_MISMATCH` |
+| **6** | MAD Z-Score & Slew Rate | Sliding window (`32` samples): MAD Z-score `> 4.5` without neighbor match, or `> 3.5 m` jump at `> 0.8 m/s` | `ZSCORE_SPIKE` / `RATE_OF_CHANGE_VIOLATION` |
+
+### False-Positive Traps & Safe Quarantine Fallback
+- **False-Positive Traps:** Calm nominal sensors repeating identical quantized values (`≥ 4` ticks), isolated edge nodes with zero neighbors within `4,500 m`, localized flash floods on high terrain without neighbor corroboration, or mobile GNSS drift `> 120 m`.
+- **Browser & WASM Fallbacks:** If `MapLibre GL JS` WebGL/tiles fail offline, the dashboard switches automatically to the Canvas2D fallback renderer; `WasmBridge` re-reads `Module.HEAPF64` fresh after memory growth (`ALLOW_MEMORY_GROWTH=1`).
+- **Safe Quarantine:** Rejected packets never overwrite live flood or seismic asset state—the node is flagged quarantined with a reduced trust score, stored in the Quarantine Vault, and toggling Guardrail back on after Bypass mode replays clean history to purge poisoned state.
 
 ---
 
-# Documentation & Schema
+# Tech Stack
 
-- **Telemetry Packet Schema:** [schemas/telemetry_packet.schema.json](schemas/telemetry_packet.schema.json) — JSON Schema (Draft 2020-12) defining required fields, corridor geofence bounds, and physical limits for incoming telemetry packets.
-- **Threat & Failure Model:** [docs/threat_and_failure_model.md](docs/threat_and_failure_model.md) — Maps the six-stage anomaly detection checks, false-positive traps, browser/WASM failure modes, and safe quarantine fallback behavior.
+![GeoResQ Tech Stack](assets/tech-stack-table.svg)
 
 ---
 
