@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PalAlankrita/GeoResQ/schemas/telemetry_packet.schema.json",
+  "title": "GeoResQ Telemetry Packet",
+  "description": "Strict input contract for a single sensor telemetry packet ingested via web/js/data_adapter.js and evaluated by the 6-stage C++20 AnomalyGuardrail.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_id",
+    "node_id",
+    "timestamp_sec",
+    "reported_lat",
+    "reported_lon",
+    "flood_depth_m",
+    "pga_g",
+    "grid_voltage_kv"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing packet sequence identifier."
+    },
+    "node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Registered infrastructure asset identifier in infrastructure_nodes.geojson."
+    },
+    "city": {
+      "type": "string",
+      "enum": [
+        "Asansol",
+        "Burnpur",
+        "Jamuria",
+        "Raniganj",
+        "Andal",
+        "Durgapur",
+        "Jharia"
+      ],
+      "description": "Corridor zone tag (7 zones across Paschim Bardhaman and Jharia)."
+    },
+    "timestamp_sec": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sensor reading timestamp in seconds; must advance monotonically per node."
+    },
+    "reported_lat": {
+      "type": "number",
+      "minimum": 23.44,
+      "maximum": 23.86,
+      "description": "Reported WGS-84 latitude within CorridorBounds (23.44 to 23.86 N)."
+    },
+    "reported_lon": {
+      "type": "number",
+      "minimum": 86.66,
+      "maximum": 87.42,
+      "description": "Reported WGS-84 longitude within CorridorBounds (86.66 to 87.42 E)."
+    },
+    "flood_depth_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6.5,
+      "description": "Measured surface flood depth in meters (Stage 4 physics bound: 0.0 to 6.5 m)."
+    },
+    "pga_g": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.5,
+      "description": "Peak Ground Acceleration in g (Stage 4 physics bound: 0.0 to 1.5 g)."
+    },
+    "grid_voltage_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 400.0,
+      "description": "Substation/asset bus voltage in kilovolts (0.0 indicates de-energized)."
+    },
+    "scenario_tag": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Optional synthetic scenario or feed label (e.g., nominal, monsoon)."
+    },
+    "expected_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Optional synthetic benchmark label for offline guardrail evaluation."
+    }
+  }
+}
