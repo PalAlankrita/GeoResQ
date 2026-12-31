@@ -3,10 +3,11 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;padding:14px 18px;background:#0a0d12;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;}
-  .layout{width:100%;max-width:100%;display:flex;flex-direction:column;gap:14px;}
+  .layout{width:100%;max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
   .player-card{background:#0f141c;border:1px solid #1e293b;border-radius:12px;overflow:hidden;}
-  .video-wrap{position:relative;background:#000;aspect-ratio:16/9;cursor:pointer;}
-  video{width:100%;height:100%;display:block;}
+  .video-wrap{position:relative;background:#000;width:100%;height:min(56.25vw,calc(100vh - 210px));cursor:pointer;}
+  .video-wrap:fullscreen{width:100vw;height:100vh;max-height:100vh;}
+  video{width:100%;height:100%;object-fit:contain;display:block;}
   #video-hitbox{position:absolute;inset:0;z-index:2;}
   #cc-box{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;pointer-events:none;background:rgba(10,14,20,0.86);color:#fff;padding:7px 16px;border-radius:8px;font-size:17px;font-weight:600;max-width:86%;text-align:center;display:none;}
   .controls{display:flex;flex-direction:column;gap:8px;padding:10px 14px;background:#0d121a;border-top:1px solid #1e293b;}
