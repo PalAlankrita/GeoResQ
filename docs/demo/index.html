@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><title>GeoResQ — Walkthrough Demo Player</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px 18px;background:#0a0d12;color:#e2e8f0;font-family:'Segoe UI',system-ui,sans-serif;}
+  .layout{width:100%;max-width:100%;display:flex;flex-direction:column;gap:14px;}
+  .player-card{background:#0f141c;border:1px solid #1e293b;border-radius:12px;overflow:hidden;}
+  .video-wrap{position:relative;background:#000;aspect-ratio:16/9;cursor:pointer;}
+  video{width:100%;height:100%;display:block;}
+  #video-hitbox{position:absolute;inset:0;z-index:2;}
+  #cc-box{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;pointer-events:none;background:rgba(10,14,20,0.86);color:#fff;padding:7px 16px;border-radius:8px;font-size:17px;font-weight:600;max-width:86%;text-align:center;display:none;}
+  .controls{display:flex;flex-direction:column;gap:8px;padding:10px 14px;background:#0d121a;border-top:1px solid #1e293b;}
+  .seek{width:100%;accent-color:#10b981;cursor:pointer;}
+  .bar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;}
+  .btn{background:#182130;color:#e2e8f0;border:1px solid #2d3b52;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:12.5px;font-weight:600;white-space:nowrap;}
+  #watch-again-overlay{position:absolute;inset:0;z-index:6;display:none;align-items:flex-end;justify-content:center;padding-bottom:36px;background:rgba(4,8,15,0.22);}
+  #watch-again-btn{background:#047857;color:#fff;border:2px solid #10b981;border-radius:10px;padding:12px 26px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.55);}
+  #watch-again-btn:hover{background:#059669;}
+  .btn:hover{border-color:#10b981;}
+  .btn.active{background:#064e3b;border-color:#10b981;color:#fff;}
+  .spacer{flex:1;}
+  .time{font-size:13px;color:#94a3b8;font-variant-numeric:tabular-nums;}
+  .meta{padding:14px 16px;border-top:1px solid #1e293b;}
+  .meta h1{margin:0 0 6px;font-size:20px;}
+  .meta .sub{font-size:13px;color:#94a3b8;line-height:1.45;}
+  .chapters-panel{padding:14px 16px;border-top:1px solid #1e293b;background:#0c1118;}
+  .chapters-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;}
+  #chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;}
+  .ch-btn{width:100%;text-align:left;background:#131a25;color:#cbd5e1;border:1px solid #1e293b;border-radius:8px;padding:9px 11px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;}
+  .ch-btn.active{background:#064e3b;border-color:#10b981;color:#fff;}
+</style></head>
+<body>
+  <div class="layout">
+    <div class="player-card">
+      <div class="video-wrap" id="wrap">
+        <video id="vid" src="./georesq_demo.mp4?v=26" preload="metadata"></video>
+        <div id="video-hitbox"></div>
+        <div id="cc-box"><span id="cc-text"></span></div>
+        <div id="watch-again-overlay"><button id="watch-again-btn">↻ Watch Again</button></div>
+      </div>
+      <div class="controls">
+        <input class="seek" id="seek" type="range" min="0" max="1000" value="0" />
+        <div class="bar">
+          <button class="btn" id="btn-play">▶ Play</button>
+          <button class="btn" data-jump="-300">⏮ 5m</button>
+          <button class="btn" data-jump="-10">↺ 10s</button>
+          <button class="btn" data-jump="-5">‹ 5s</button>
+          <button class="btn" data-jump="5">5s ›</button>
+          <button class="btn" data-jump="10">10s ↻</button>
+          <button class="btn" data-jump="300">5m ⏭</button>
+          <span class="time" id="time">0:00 / 6:16</span>
+          <span class="spacer"></span>
+          <input id="vol" type="range" min="0" max="1" step="0.05" value="1" style="width:76px;accent-color:#10b981;cursor:pointer;" title="Volume" />
+          <select class="btn" id="speed">
+            <option value="0.5">0.5x</option><option value="0.75">0.75x</option>
+            <option value="1" selected>1x (Normal)</option><option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option><option value="2">2x</option>
+          </select>
+          <button class="btn active" id="btn-cc">CC</button>
+          <button class="btn" id="btn-fs">⛶</button>
+        </div>
+      </div>
+      <div class="meta">
+        <h1>Geo<span style="color:#ff4f00;">ResQ</span> — Disaster &amp; Cyber-Physical Resilience Demo</h1>
+      </div>
+      <div class="chapters-panel">
+        <div class="chapters-head"><span>Chapters</span><span style="color:#94a3b8">12 parts</span></div>
+        <div id="chapters"></div>
+      </div>
+    </div>
+  </div>
+<script>
+  const vid = document.getElementById("vid"), seek = document.getElementById("seek"), timeEl = document.getElementById("time");
+  const playBtn = document.getElementById("btn-play"), ccBtn = document.getElementById("btn-cc"), ccBox = document.getElementById("cc-box"), ccText = document.getElementById("cc-text");
+  const chapters = [{"title":"01. Opening","startSec":0,"endSec":25.17},{"title":"02. One Region, Interconnected Risks","startSec":25.17,"endSec":35.44},{"title":"03. Introducing GeoResQ","startSec":35.44,"endSec":49.57},{"title":"04. 9 Infrastructure Sectors & Map Colors","startSec":49.57,"endSec":84.07},{"title":"05. City Filter, Sectors & Flood Surge","startSec":84.07,"endSec":115.2},{"title":"06. 24h Impact & ₹5 Crore Optimizer","startSec":115.2,"endSec":152.37},{"title":"07. Identifying & Handling Cyber Attacks Live","startSec":152.37,"endSec":191.44},{"title":"08. Technology Behind GeoResQ","startSec":191.44,"endSec":206.94},{"title":"09. How GeoResQ Helps Us","startSec":206.94,"endSec":221.31},{"title":"10. Cyberattack Propagation & Precautions","startSec":221.31,"endSec":247.78},{"title":"11. Without vs. With GeoResQ","startSec":247.78,"endSec":279.31},{"title":"12. Closing","startSec":279.31,"endSec":375.81}], subs = [{"start":25.42,"end":30.245,"text":"Critical infrastructure systems are interconnected. A disruption in"},{"start":30.245,"end":34.35,"text":"one sector can create consequences across several others."},{"start":35.69,"end":39.969,"text":"Introducing GeoResQ, a geospatial intelligence platform built to"},{"start":39.969,"end":44.783,"text":"analyze infrastructure vulnerabilities, assess risks from both disasters"},{"start":44.783,"end":48.46,"text":"and cyber attacks, and support fast emergency response."},{"start":49.82,"end":54.533,"text":"GeoResQ brings nine critical infrastructure sectors into one"},{"start":54.533,"end":57.754,"text":"live map view. Blue shows rivers and grey"},{"start":57.754,"end":62.31,"text":"shows highways. Pink marks bridges, green marks hospitals,"},{"start":62.31,"end":66.159,"text":"white marks oxygen tankers, orange is power grid,"},{"start":66.159,"end":70.087,"text":"and red is emergency command centers. Purple marks"},{"start":70.087,"end":74.015,"text":"telecom, yellow is water supply, brown marks major"},{"start":74.015,"end":77.864,"text":"railways at Asansol and Durgapur, and black marks"},{"start":77.864,"end":82.184,"text":"major deep coal mines across Asansol, Jharia, Raniganj,"},{"start":82.184,"end":82.97,"text":"and Andal."},{"start":84.32,"end":87.282,"text":"At the top, City Filter lets us choose"},{"start":87.282,"end":91.882,"text":"any zone across Asansol, Burnpur, Jamuria, Raniganj, Andal,"},{"start":91.882,"end":95.468,"text":"Durgapur, or Jharia to inspect that area right"},{"start":95.468,"end":99.522,"text":"away. Under Nine Infrastructure Sectors, we can tick"},{"start":99.522,"end":102.64,"text":"or untick any layer. For example, we can"},{"start":102.64,"end":107.084,"text":"isolate only hospitals and oxygen tankers. Next, clicking"},{"start":107.084,"end":111.606,"text":"Damodar Monsoon Surge floods Raniganj, pushing power rooms"},{"start":111.606,"end":114.1,"text":"and deep coal mines into danger."},{"start":115.45,"end":119.894,"text":"Playing the twenty-four-hour timeline shows flooded bridges blocking"},{"start":119.894,"end":123.488,"text":"oxygen tankers from hospitals, while clicking any asset"},{"start":123.488,"end":126.429,"text":"opens the Node Inspector. Within a five crore"},{"start":126.429,"end":130.023,"text":"rupee, or five hundred lakh rupee budget, Auto-Optimize"},{"start":130.023,"end":133.421,"text":"Defense deploys four flood barriers: eighty lakhs at"},{"start":133.421,"end":136.623,"text":"Durgapur Barrage, plus one hundred and five lakhs"},{"start":136.623,"end":139.956,"text":"each at Raniganj Bridge, Dishergarh Bridge, and the"},{"start":139.956,"end":144.269,"text":"Raniganj-Andal corridor. That spends three hundred and ninety-five"},{"start":144.269,"end":147.275,"text":"lakh rupees, leaves one hundred and five lakhs"},{"start":147.275,"end":150.281,"text":"in reserve, and protects over eleven point two"},{"start":150.281,"end":151.26,"text":"lakh residents."},{"start":152.62,"end":156.514,"text":"Teams can also run live performance checks, inspect"},{"start":156.514,"end":160.332,"text":"earthquake zones, and save Markdown, JSON, and PDF"},{"start":160.332,"end":163.692,"text":"reports. What happens if a cyber attack hits"},{"start":163.692,"end":168.197,"text":"these sensors? Without protection, fake hospital floods and"},{"start":168.197,"end":172.397,"text":"GPS poisoning crash the safety score. Turning Telemetry"},{"start":172.397,"end":175.68,"text":"Guard on runs six checks — geofence, anchor"},{"start":175.68,"end":180.567,"text":"drift, replay detection, physics bounds, neighbor consensus, and"},{"start":180.567,"end":184.079,"text":"outlier spikes — locking forged packets in the"},{"start":184.079,"end":188.508,"text":"Quarantine Vault within seconds so roads, bridges, rivers,"},{"start":188.508,"end":190.34,"text":"and hospitals stay safe."},{"start":191.69,"end":195.72,"text":"Behind the dashboard, geospatial data enters our C++20"},{"start":195.72,"end":200.048,"text":"simulation engine, runs inside WebAssembly in the browser,"},{"start":200.048,"end":203.929,"text":"drives MapLibre GL JS, and delivers live interactive"},{"start":203.929,"end":205.72,"text":"geospatial intelligence."},{"start":207.19,"end":212.226,"text":"By connecting geospatial intelligence with infrastructure analysis, GeoResQ"},{"start":212.226,"end":216.121,"text":"helps teams spot risks early, take preventive precautions,"},{"start":216.121,"end":220.15,"text":"and protect essential roads, bridges, rivers, and hospitals."},{"start":221.56,"end":224.674,"text":"How does a cyber attack propagate across the"},{"start":224.674,"end":228.637,"text":"corridor? Attackers target remote field sensors at river"},{"start":228.637,"end":232.812,"text":"gauges, power substations, and railway signals by injecting"},{"start":232.812,"end":236.987,"text":"forged flood readings, spoofed GPS coordinates, or replayed"},{"start":236.987,"end":240.737,"text":"packets. GeoResQ stops this by verifying every packet"},{"start":240.737,"end":244.487,"text":"against corridor bounds and nearby sensors before any"},{"start":244.487,"end":246.61,"text":"automated shutdown can spread."},{"start":248.03,"end":251.047,"text":"Let us compare both workflows live side by"},{"start":251.047,"end":254.711,"text":"side. Without GeoResQ, teams rely on manual checks,"},{"start":254.711,"end":258.877,"text":"struggle to coordinate emergency resources, and react only"},{"start":258.877,"end":262.971,"text":"after power substations, water pumps, and hospital oxygen"},{"start":262.971,"end":266.563,"text":"lines fail across the corridor. With GeoResQ, live"},{"start":266.563,"end":270.729,"text":"simulation spots cascading risks early, allocates the five"},{"start":270.729,"end":274.752,"text":"crore rupee defense budget accurately, and blocks forged"},{"start":274.752,"end":278.2,"text":"telemetry before any critical service goes down."}];
+  let ccOn = true;
+  function fmt(sec){ const s = Math.max(0, Math.floor(sec)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function togglePlay(){ if(vid.paused) vid.play(); else vid.pause(); }
+  document.getElementById("video-hitbox").addEventListener("click", togglePlay);
+  playBtn.addEventListener("click", togglePlay);
+  vid.addEventListener("play", () => { playBtn.textContent = "⏸ Pause"; document.getElementById("watch-again-overlay").style.display = "none"; });
+  vid.addEventListener("pause", () => playBtn.textContent = "▶ Play");
+  vid.addEventListener("ended", () => { playBtn.textContent = "▶ Play"; document.getElementById("watch-again-overlay").style.display = "flex"; });
+  document.getElementById("watch-again-btn").addEventListener("click", () => { vid.currentTime = 0; vid.play(); });
+  document.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => { vid.currentTime = Math.max(0, Math.min(vid.duration||0, vid.currentTime + Number(b.dataset.jump))); }));
+  document.getElementById("speed").addEventListener("change", e => vid.playbackRate = Number(e.target.value));
+  document.getElementById("vol").addEventListener("input", e => vid.volume = Number(e.target.value));
+  ccBtn.addEventListener("click", () => { ccOn = !ccOn; ccBtn.classList.toggle("active", ccOn); if(!ccOn) ccBox.style.display="none"; });
+  document.getElementById("btn-fs").addEventListener("click", () => { const w = document.getElementById("wrap"); if(document.fullscreenElement) document.exitFullscreen(); else w.requestFullscreen(); });
+  document.addEventListener("keydown", e => {
+    if (["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)) return;
+    if (e.code === "Space" || e.key.toLowerCase() === "k") { e.preventDefault(); togglePlay(); }
+    else if (e.key === "ArrowLeft" && e.shiftKey) { e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime - 300); }
+    else if (e.key === "ArrowRight" && e.shiftKey) { e.preventDefault(); vid.currentTime = Math.min(vid.duration||0, vid.currentTime + 300); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); vid.currentTime = Math.max(0, vid.currentTime - 5); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); vid.currentTime = Math.min(vid.duration||0, vid.currentTime + 5); }
+    else if (e.key.toLowerCase() === "j") { vid.currentTime = Math.max(0, vid.currentTime - 10); }
+    else if (e.key.toLowerCase() === "l") { vid.currentTime = Math.min(vid.duration||0, vid.currentTime + 10); }
+    else if (e.key.toLowerCase() === "c") { ccBtn.click(); }
+    else if (e.key.toLowerCase() === "f") { document.getElementById("btn-fs").click(); }
+    else if (e.key === ">" || e.key === "<") {
+      const sel = document.getElementById("speed");
+      sel.selectedIndex = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + (e.key === ">" ? 1 : -1)));
+      vid.playbackRate = Number(sel.value);
+    }
+  });
+  seek.addEventListener("input", () => { if(vid.duration) vid.currentTime = (seek.value / 1000) * vid.duration; });
+  const chContainer = document.getElementById("chapters");
+  const chBtns = chapters.map(ch => {
+    const b = document.createElement("button"); b.className = "ch-btn";
+    b.innerHTML = "<span>"+ch.title+"</span><span style='color:#94a3b8'>"+fmt(ch.startSec)+"</span>";
+    b.addEventListener("click", () => { vid.currentTime = ch.startSec; vid.play(); });
+    chContainer.appendChild(b); return { ch, b };
+  });
+  vid.addEventListener("timeupdate", () => {
+    const t = vid.currentTime, d = vid.duration || (375810/1000);
+    seek.value = Math.round((t / d) * 1000);
+    timeEl.textContent = fmt(t) + " / " + fmt(d);
+    chBtns.forEach(({ch, b}) => b.classList.toggle("active", t >= ch.startSec && t < ch.endSec));
+    if (ccOn) {
+      const s = subs.find(x => t >= x.start && t <= x.end);
+      if (s) { ccText.textContent = s.text; ccBox.style.display = "block"; } else ccBox.style.display = "none";
+    }
+  });
+</script></body></html>

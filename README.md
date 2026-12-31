@@ -75,6 +75,36 @@ All infrastructure nodes carry a `"city"` tag (`Jharia`, `Asansol`, `Burnpur`, `
 
 ---
 
+# Live Demo
+
+> **Interactive Walkthrough (`6m 15s` · `12 Chapters` · `CC Captions`)** — Click below to watch in the interactive YouTube-style player with clickable chapters, captions, playback speed, and skip controls.
+
+[![Watch GeoResQ Interactive Demo](assets/demo-thumbnail.png)](https://alankritaics.github.io/GeoResQ/demo/)
+
+**[▶ Launch Interactive Demo Player (12 Chapters · Captions · Controls)](https://alankritaics.github.io/GeoResQ/demo/)**
+
+<details>
+<summary><strong>Video Chapters (12 Parts)</strong></summary>
+
+| Time | Chapter |
+| :---: | :--- |
+| `0:00` | `01. Opening` |
+| `0:25` | `02. One Region, Interconnected Risks` |
+| `0:35` | `03. Introducing GeoResQ` |
+| `0:49` | `04. 9 Infrastructure Sectors & Map Colors` |
+| `1:24` | `05. City Filter, Sectors & Flood Surge` |
+| `1:55` | `06. 24h Impact & ₹5 Crore Optimizer` |
+| `2:32` | `07. Identifying & Handling Cyber Attacks Live` |
+| `3:11` | `08. Technology Behind GeoResQ` |
+| `3:26` | `09. How GeoResQ Helps Us` |
+| `3:41` | `10. Cyberattack Propagation & Precautions` |
+| `4:07` | `11. Without vs. With GeoResQ` |
+| `4:39` | `12. Closing` |
+
+</details>
+
+---
+
 # System Architecture
 
 ![GeoResQ System Architecture](assets/system-architecture.svg)

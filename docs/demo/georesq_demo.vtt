@@ -1,0 +1,261 @@
+WEBVTT
+
+1
+00:00:25.420 --> 00:00:30.245
+Critical infrastructure systems are interconnected. A disruption in
+
+2
+00:00:30.245 --> 00:00:34.350
+one sector can create consequences across several others.
+
+3
+00:00:35.690 --> 00:00:39.969
+Introducing GeoResQ, a geospatial intelligence platform built to
+
+4
+00:00:39.969 --> 00:00:44.783
+analyze infrastructure vulnerabilities, assess risks from both disasters
+
+5
+00:00:44.783 --> 00:00:48.460
+and cyber attacks, and support fast emergency response.
+
+6
+00:00:49.820 --> 00:00:54.533
+GeoResQ brings nine critical infrastructure sectors into one
+
+7
+00:00:54.533 --> 00:00:57.754
+live map view. Blue shows rivers and grey
+
+8
+00:00:57.754 --> 00:01:02.310
+shows highways. Pink marks bridges, green marks hospitals,
+
+9
+00:01:02.310 --> 00:01:06.159
+white marks oxygen tankers, orange is power grid,
+
+10
+00:01:06.159 --> 00:01:10.087
+and red is emergency command centers. Purple marks
+
+11
+00:01:10.087 --> 00:01:14.015
+telecom, yellow is water supply, brown marks major
+
+12
+00:01:14.015 --> 00:01:17.864
+railways at Asansol and Durgapur, and black marks
+
+13
+00:01:17.864 --> 00:01:22.184
+major deep coal mines across Asansol, Jharia, Raniganj,
+
+14
+00:01:22.184 --> 00:01:22.970
+and Andal.
+
+15
+00:01:24.320 --> 00:01:27.282
+At the top, City Filter lets us choose
+
+16
+00:01:27.282 --> 00:01:31.882
+any zone across Asansol, Burnpur, Jamuria, Raniganj, Andal,
+
+17
+00:01:31.882 --> 00:01:35.468
+Durgapur, or Jharia to inspect that area right
+
+18
+00:01:35.468 --> 00:01:39.522
+away. Under Nine Infrastructure Sectors, we can tick
+
+19
+00:01:39.522 --> 00:01:42.640
+or untick any layer. For example, we can
+
+20
+00:01:42.640 --> 00:01:47.084
+isolate only hospitals and oxygen tankers. Next, clicking
+
+21
+00:01:47.084 --> 00:01:51.606
+Damodar Monsoon Surge floods Raniganj, pushing power rooms
+
+22
+00:01:51.606 --> 00:01:54.100
+and deep coal mines into danger.
+
+23
+00:01:55.450 --> 00:01:59.894
+Playing the twenty-four-hour timeline shows flooded bridges blocking
+
+24
+00:01:59.894 --> 00:02:03.488
+oxygen tankers from hospitals, while clicking any asset
+
+25
+00:02:03.488 --> 00:02:06.429
+opens the Node Inspector. Within a five crore
+
+26
+00:02:06.429 --> 00:02:10.023
+rupee, or five hundred lakh rupee budget, Auto-Optimize
+
+27
+00:02:10.023 --> 00:02:13.421
+Defense deploys four flood barriers: eighty lakhs at
+
+28
+00:02:13.421 --> 00:02:16.623
+Durgapur Barrage, plus one hundred and five lakhs
+
+29
+00:02:16.623 --> 00:02:19.956
+each at Raniganj Bridge, Dishergarh Bridge, and the
+
+30
+00:02:19.956 --> 00:02:24.269
+Raniganj-Andal corridor. That spends three hundred and ninety-five
+
+31
+00:02:24.269 --> 00:02:27.275
+lakh rupees, leaves one hundred and five lakhs
+
+32
+00:02:27.275 --> 00:02:30.281
+in reserve, and protects over eleven point two
+
+33
+00:02:30.281 --> 00:02:31.260
+lakh residents.
+
+34
+00:02:32.620 --> 00:02:36.514
+Teams can also run live performance checks, inspect
+
+35
+00:02:36.514 --> 00:02:40.332
+earthquake zones, and save Markdown, JSON, and PDF
+
+36
+00:02:40.332 --> 00:02:43.692
+reports. What happens if a cyber attack hits
+
+37
+00:02:43.692 --> 00:02:48.197
+these sensors? Without protection, fake hospital floods and
+
+38
+00:02:48.197 --> 00:02:52.397
+GPS poisoning crash the safety score. Turning Telemetry
+
+39
+00:02:52.397 --> 00:02:55.680
+Guard on runs six checks — geofence, anchor
+
+40
+00:02:55.680 --> 00:03:00.567
+drift, replay detection, physics bounds, neighbor consensus, and
+
+41
+00:03:00.567 --> 00:03:04.079
+outlier spikes — locking forged packets in the
+
+42
+00:03:04.079 --> 00:03:08.508
+Quarantine Vault within seconds so roads, bridges, rivers,
+
+43
+00:03:08.508 --> 00:03:10.340
+and hospitals stay safe.
+
+44
+00:03:11.690 --> 00:03:15.720
+Behind the dashboard, geospatial data enters our C++20
+
+45
+00:03:15.720 --> 00:03:20.048
+simulation engine, runs inside WebAssembly in the browser,
+
+46
+00:03:20.048 --> 00:03:23.929
+drives MapLibre GL JS, and delivers live interactive
+
+47
+00:03:23.929 --> 00:03:25.720
+geospatial intelligence.
+
+48
+00:03:27.190 --> 00:03:32.226
+By connecting geospatial intelligence with infrastructure analysis, GeoResQ
+
+49
+00:03:32.226 --> 00:03:36.121
+helps teams spot risks early, take preventive precautions,
+
+50
+00:03:36.121 --> 00:03:40.150
+and protect essential roads, bridges, rivers, and hospitals.
+
+51
+00:03:41.560 --> 00:03:44.674
+How does a cyber attack propagate across the
+
+52
+00:03:44.674 --> 00:03:48.637
+corridor? Attackers target remote field sensors at river
+
+53
+00:03:48.637 --> 00:03:52.812
+gauges, power substations, and railway signals by injecting
+
+54
+00:03:52.812 --> 00:03:56.987
+forged flood readings, spoofed GPS coordinates, or replayed
+
+55
+00:03:56.987 --> 00:04:00.737
+packets. GeoResQ stops this by verifying every packet
+
+56
+00:04:00.737 --> 00:04:04.487
+against corridor bounds and nearby sensors before any
+
+57
+00:04:04.487 --> 00:04:06.610
+automated shutdown can spread.
+
+58
+00:04:08.030 --> 00:04:11.047
+Let us compare both workflows live side by
+
+59
+00:04:11.047 --> 00:04:14.711
+side. Without GeoResQ, teams rely on manual checks,
+
+60
+00:04:14.711 --> 00:04:18.877
+struggle to coordinate emergency resources, and react only
+
+61
+00:04:18.877 --> 00:04:22.971
+after power substations, water pumps, and hospital oxygen
+
+62
+00:04:22.971 --> 00:04:26.563
+lines fail across the corridor. With GeoResQ, live
+
+63
+00:04:26.563 --> 00:04:30.729
+simulation spots cascading risks early, allocates the five
+
+64
+00:04:30.729 --> 00:04:34.752
+crore rupee defense budget accurately, and blocks forged
+
+65
+00:04:34.752 --> 00:04:38.200
+telemetry before any critical service goes down.
