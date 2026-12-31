@@ -79,9 +79,9 @@ All infrastructure nodes carry a `"city"` tag (`Jharia`, `Asansol`, `Burnpur`, `
 
 > **Interactive Walkthrough (`6m 15s` · `12 Chapters` · `CC Captions`)** — Click below to watch in the interactive YouTube-style player with clickable chapters, captions, playback speed, and skip controls.
 
-[![Watch GeoResQ Interactive Demo](assets/demo-thumbnail.png)](https://palalankrita.github.io/GeoResQ/demo/)
+[![Watch GeoResQ Interactive Demo](assets/demo-thumbnail.png)](https://alankritaics.github.io/GeoResQ/demo/)
 
-**[▶ Launch Interactive Demo Player (12 Chapters · Captions · Controls)](https://palalankrita.github.io/GeoResQ/demo/)**
+**[▶ Launch Interactive Demo Player (12 Chapters · Captions · Controls)](https://alankritaics.github.io/GeoResQ/demo/)**
 
 <details>
 <summary><strong>Video Chapters (12 Parts)</strong></summary>
