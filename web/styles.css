@@ -4,7 +4,7 @@
     --panel-border: #253041;
     --text: #e2e8f0;
     --muted: #94a3b8;
-    --accent: #ff4f00;
+    --accent: #10b981;
     --ok: #22c55e;
     --warn: #f59e0b;
     --danger: #ef4444;
@@ -129,9 +129,9 @@ body {
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
 }
-.btn:hover { background: #232d3f; border-color: #ff4f00; }
-.btn-primary { background: #c2410c; border-color: #ff4f00; color: #fff; }
-.btn-primary:hover { background: #9a3412; }
+.btn:hover { background: #232d3f; border-color: #10b981; }
+.btn-primary { background: #047857; border-color: #10b981; color: #fff; }
+.btn-primary:hover { background: #065f46; }
 .btn-accent { background: #15803d; border-color: #22c55e; color: #fff; }
 .btn-accent:hover { background: #166534; }
 .btn-danger { background: rgba(153, 27, 27, 0.72); border-color: #ef4444; }
@@ -222,7 +222,7 @@ body {
     margin-bottom: 6px;
     font-size: 11.5px;
 }
-.control-row input[type="range"] { width: 100%; accent-color: #ff4f00; }
+.control-row input[type="range"] { width: 100%; accent-color: #10b981; }
 .scrubber-row { display: flex; align-items: center; gap: 8px; }
 
 .defense-box, .inspector-box {
@@ -247,7 +247,7 @@ body {
     cursor: pointer;
 }
 .sector-item input[type="checkbox"] {
-    accent-color: #ff4f00;
+    accent-color: #10b981;
     cursor: pointer;
 }
 
